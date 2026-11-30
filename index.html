@@ -22,14 +22,59 @@
       --text-dark: #2C2C2C;
       --text-muted: #555555;
 
+      /* Variables dinámicas de identidad por Nivel de Gobierno */
+      --level-accent: #C69C43;
+      --level-accent-soft: rgba(198, 156, 67, 0.12);
+      --level-accent-border: rgba(198, 156, 67, 0.35);
+      --level-accent-glow: rgba(198, 156, 67, 0.28);
+      --level-on-accent: #FFFFFF;
+
       /* Curva de animación solicitada */
       --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 
-      /* Variables dinámicas para reubicación exacta del mapa */
+      /* Variables dinámicas para reubicación exacta del mapa y órbita */
       --map-tx: 0px;
       --map-ty: 0px;
       --map-scale: 1;
       --content-top: 56vh;
+      --hub-cx: 50vw;
+      --hub-cy: 50vh;
+      --orbit-rx: 230px;
+      --orbit-ry: 130px;
+      --halo-size: 310px;
+    }
+
+    /* Temas cromáticos diferenciados por Nivel de Gobierno dentro de la paleta oficial */
+    body[data-level="GAD"] {
+      --level-accent: #D92738;
+      --level-accent-soft: rgba(217, 39, 56, 0.09);
+      --level-accent-border: rgba(217, 39, 56, 0.34);
+      --level-accent-glow: rgba(217, 39, 56, 0.24);
+      --level-on-accent: #FFFFFF;
+    }
+
+    body[data-level="GAM"] {
+      --level-accent: #18A54B;
+      --level-accent-soft: rgba(24, 165, 75, 0.10);
+      --level-accent-border: rgba(24, 165, 75, 0.34);
+      --level-accent-glow: rgba(24, 165, 75, 0.24);
+      --level-on-accent: #FFFFFF;
+    }
+
+    body[data-level="GAR"] {
+      --level-accent: #F7B928;
+      --level-accent-soft: rgba(247, 185, 40, 0.14);
+      --level-accent-border: rgba(247, 185, 40, 0.48);
+      --level-accent-glow: rgba(247, 185, 40, 0.30);
+      --level-on-accent: #2C2C2C;
+    }
+
+    body[data-level="GAIOC"] {
+      --level-accent: #C69C43;
+      --level-accent-soft: rgba(198, 156, 67, 0.12);
+      --level-accent-border: rgba(198, 156, 67, 0.40);
+      --level-accent-glow: rgba(198, 156, 67, 0.28);
+      --level-on-accent: #FFFFFF;
     }
 
     *, *::before, *::after {
@@ -50,7 +95,7 @@
       overflow-x: hidden;
     }
 
-    /* Escenario Principal 100vh */
+    /* Escenario Principal */
     .stage {
       position: relative;
       width: 100%;
@@ -63,10 +108,216 @@
       overflow: hidden;
     }
 
-    /* Contenedor interactivo del Isologo */
+    /* Ambientación sutil superior por nivel de gobierno activo */
+    .stage::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--level-accent);
+      opacity: 0;
+      transform: scaleX(0.2);
+      transition:
+        opacity 0.6s var(--ease-out-expo),
+        transform 0.8s var(--ease-out-expo),
+        background-color 0.45s ease;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    body.is-level-mode .stage::before {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    /* ==========================================================================
+       CABECERA DE CONTEXTO Y CONTROLES SUPERIORES
+       ========================================================================== */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: clamp(12px, 2vh, 22px) clamp(16px, 3vw, 34px);
+      pointer-events: none;
+    }
+
+    /* Badge Institucional del Nivel de Gobierno Activo */
+    .level-context-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid var(--level-accent-border);
+      border-radius: 999px;
+      padding: 6px 18px 6px 8px;
+      box-shadow: 0 8px 24px rgba(44, 44, 44, 0.06);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-12px);
+      pointer-events: none;
+      transition:
+        opacity 0.55s var(--ease-out-expo),
+        transform 0.55s var(--ease-out-expo),
+        border-color 0.4s ease,
+        visibility 0.55s;
+    }
+
+    body.is-level-mode .level-context-badge {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .level-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: var(--level-accent);
+      color: var(--level-on-accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .level-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: currentColor;
+      opacity: 0.85;
+    }
+
+    .level-badge-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .level-badge-kicker {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+
+    .level-badge-fullname {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
+    }
+
+    /* Acciones de Navegación Derecha ("Cambiar nivel" + "Volver al inicio") */
+    .top-actions {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .nav-action-btn {
+      appearance: none;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(198, 156, 67, 0.45);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition:
+        opacity 0.5s var(--ease-out-expo),
+        transform 0.5s var(--ease-out-expo),
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        visibility 0.5s;
+    }
+
+    .nav-action-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      flex-shrink: 0;
+      transition: transform 0.45s var(--ease-out-expo);
+    }
+
+    .nav-action-btn:hover,
+    .nav-action-btn:focus-visible {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: var(--bg-pure);
+      outline: none;
+    }
+
+    #change-level-btn {
+      border-color: var(--level-accent-border);
+      color: var(--text-dark);
+    }
+
+    #change-level-btn:hover,
+    #change-level-btn:focus-visible {
+      background-color: var(--level-accent);
+      border-color: var(--level-accent);
+      color: var(--level-on-accent);
+    }
+
+    #change-level-btn:hover svg {
+      transform: translateX(-3px);
+    }
+
+    #reset-btn:hover svg {
+      transform: rotate(-180deg);
+    }
+
+    body.show-content #reset-btn,
+    body.is-level-mode #reset-btn {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    body.is-level-mode #change-level-btn {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       CONTENEDOR INTERACTIVO DEL ISOLOGO Y MAPA VECTORIAL
+       ========================================================================== */
     .isologo-wrapper {
       position: relative;
-      z-index: 10;
+      z-index: 15;
       width: min(86vw, 760px);
       display: flex;
       flex-direction: column;
@@ -90,7 +341,6 @@
       pointer-events: none;
     }
 
-    /* SVG Inline con overflow visible para no recortar escalados ni resplandores */
     #isologo-svg {
       width: 100%;
       height: auto;
@@ -99,13 +349,11 @@
       shape-rendering: geometricPrecision;
     }
 
-    /* Colores estrictos de la paleta aplicados al SVG */
     .cls-gold { fill: var(--gold); transition: fill 0.4s ease; }
     .cls-red { fill: var(--red); }
     .cls-amber { fill: var(--amber); }
     .cls-green { fill: var(--green); }
 
-    /* Orígenes de transformación exactos (transform-origin: center sobre cada grupo <g>) */
     .dispersable {
       transform-box: fill-box;
       transform-origin: center;
@@ -121,6 +369,11 @@
       transition:
         transform 1.38s var(--ease-out-expo),
         filter 0.6s ease;
+    }
+
+    body.is-level-transition #bolivia-relocator,
+    body.is-level-transition #bolivia-scaler {
+      transition-duration: 0.92s;
     }
 
     body.is-active #bolivia-relocator {
@@ -139,16 +392,14 @@
       transform-origin: center;
     }
 
-    /* Desactivar transiciones momentáneamente al recalcular en resize */
     body.is-resizing #bolivia-relocator,
     body.is-resizing #bolivia-scaler,
-    body.is-resizing .content-panel {
+    body.is-resizing .content-panel,
+    body.is-resizing .orbital-hub {
       transition: none !important;
     }
 
-    /* ==========================================================================
-       MICRO-INTERACCIÓN HOVER EN ESTADO INICIAL
-       ========================================================================== */
+    /* Micro-interacción Hover Inicial */
     body:not(.is-active) .isologo-wrapper:hover #ring-outer,
     body:not(.is-active) .isologo-wrapper:focus-visible #ring-outer {
       transform: rotate(4.5deg) scale(1.03);
@@ -183,7 +434,6 @@
       transform: scale(1.06);
     }
 
-    /* Indicador sutil inferior en Estado Inicial */
     .click-hint {
       margin-top: clamp(22px, 3.5vh, 38px);
       display: inline-flex;
@@ -222,78 +472,60 @@
       50% { transform: scale(1.45); opacity: 1; }
     }
 
-    /* ==========================================================================
-       COREOGRAFÍA DE TRANSICIÓN AL HACER CLIC (1.2s - 1.45s)
-       ========================================================================== */
+    /* Coreografía de dispersión al hacer clic */
     body.is-active #ring-inner {
       opacity: 0;
       transform: scale(1.38) rotate(14deg);
-      transition:
-        transform 1.18s var(--ease-out-expo),
-        opacity 0.95s var(--ease-out-expo);
+      transition: transform 1.18s var(--ease-out-expo), opacity 0.95s var(--ease-out-expo);
       pointer-events: none;
     }
 
     body.is-active #ring-middle {
       opacity: 0;
       transform: scale(1.46) rotate(-16deg);
-      transition:
-        transform 1.28s var(--ease-out-expo) 0.04s,
-        opacity 1.02s var(--ease-out-expo) 0.04s;
+      transition: transform 1.28s var(--ease-out-expo) 0.04s, opacity 1.02s var(--ease-out-expo) 0.04s;
       pointer-events: none;
     }
 
     body.is-active #ring-outer {
       opacity: 0;
       transform: scale(1.54) rotate(18deg);
-      transition:
-        transform 1.38s var(--ease-out-expo) 0.08s,
-        opacity 1.1s var(--ease-out-expo) 0.08s;
+      transition: transform 1.38s var(--ease-out-expo) 0.08s, opacity 1.1s var(--ease-out-expo) 0.08s;
       pointer-events: none;
     }
 
     body.is-active #wordmark-agenda {
       opacity: 0;
       transform: translate(26px, -20px) scale(1.08);
-      transition:
-        transform 1.2s var(--ease-out-expo) 0.04s,
-        opacity 0.92s var(--ease-out-expo) 0.04s;
+      transition: transform 1.2s var(--ease-out-expo) 0.04s, opacity 0.92s var(--ease-out-expo) 0.04s;
       pointer-events: none;
     }
 
     body.is-active #wordmark-50-left {
       opacity: 0;
       transform: translate(16px, 4px) scale(1.07);
-      transition:
-        transform 1.22s var(--ease-out-expo) 0.07s,
-        opacity 0.95s var(--ease-out-expo) 0.07s;
+      transition: transform 1.22s var(--ease-out-expo) 0.07s, opacity 0.95s var(--ease-out-expo) 0.07s;
       pointer-events: none;
     }
 
     body.is-active #divider-drops {
       opacity: 0;
       transform: scale(1.36);
-      transition:
-        transform 1.15s var(--ease-out-expo) 0.06s,
-        opacity 0.9s var(--ease-out-expo) 0.06s;
+      transition: transform 1.15s var(--ease-out-expo) 0.06s, opacity 0.9s var(--ease-out-expo) 0.06s;
       pointer-events: none;
     }
 
     body.is-active #wordmark-50-right {
       opacity: 0;
       transform: translate(40px, 4px) scale(1.09);
-      transition:
-        transform 1.28s var(--ease-out-expo) 0.1s,
-        opacity 0.98s var(--ease-out-expo) 0.1s;
+      transition: transform 1.28s var(--ease-out-expo) 0.1s, opacity 0.98s var(--ease-out-expo) 0.1s;
       pointer-events: none;
     }
 
     body.is-active #wordmark-lema {
       opacity: 0;
       transform: translate(22px, 18px) scale(1.05);
-      transition:
-        transform 1.25s var(--ease-out-expo) 0.12s,
-        opacity 0.96s var(--ease-out-expo) 0.12s;
+      transition: transform 1.25s var(--ease-out-expo) 0.12s, opacity 0.96s var(--ease-out-expo) 0.12s;
       pointer-events: none;
     }
 
@@ -302,9 +534,7 @@
       pointer-events: none;
     }
 
-    /* ==========================================================================
-       LATIDO / TITILEO INFINITO DEL MAPA DE BOLIVIA (~2.5s)
-       ========================================================================== */
+    /* Latido / Titileo Infinito (~2.5s) del Mapa de Bolivia */
     body.is-pulsing #bolivia-pulse {
       animation: boliviaScaleBeat 2.5s ease-in-out infinite;
     }
@@ -314,17 +544,13 @@
     }
 
     @keyframes boliviaScaleBeat {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.04);
-      }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
     }
 
     @keyframes boliviaGlowBeat {
       0%, 100% {
-        filter: drop-shadow(0 4px 10px rgba(198, 156, 67, 0.18));
+        filter: drop-shadow(0 4px 10px rgba(198, 156, 67, 0.20));
       }
       50% {
         filter:
@@ -334,10 +560,10 @@
     }
 
     /* ==========================================================================
-       CONTENIDOS Y SELECTOR DE NIVEL DE GOBIERNO
+       ETAPA 2: SELECTOR INICIAL DE NIVEL DE GOBIERNO (GAD, GAM, GAR, GAIOC)
        ========================================================================== */
     .content-panel {
-      position: fixed;
+      position: absolute;
       left: 50%;
       top: var(--content-top);
       transform: translateX(-50%);
@@ -346,53 +572,65 @@
       text-align: center;
       pointer-events: none;
       visibility: hidden;
+      transition:
+        opacity 0.45s var(--ease-out-expo),
+        transform 0.55s var(--ease-out-expo),
+        visibility 0.45s;
     }
 
-    body.show-content .content-panel {
+    body.show-content:not(.is-level-mode) .content-panel {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
       pointer-events: auto;
       visibility: visible;
     }
 
-    /* Elementos internos con fade-in + translateY(15px -> 0) escalonado */
+    /* Ocultamiento limpio cuando se entra a un nivel de gobierno */
+    body.is-level-mode .content-panel {
+      opacity: 0;
+      transform: translateX(-50%) translateY(18px) scale(0.97);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
     .reveal-item {
       opacity: 0;
       transform: translateY(15px);
       transition:
-        opacity 0.72s var(--ease-out-expo),
-        transform 0.72s var(--ease-out-expo);
+        opacity 0.68s var(--ease-out-expo),
+        transform 0.68s var(--ease-out-expo);
     }
 
-    body.show-content .reveal-item:nth-child(1) {
+    body.show-content:not(.is-level-mode) .reveal-item:nth-child(1) {
       opacity: 1;
       transform: translateY(0);
       transition-delay: 0.02s;
     }
 
-    body.show-content .reveal-item:nth-child(2) {
+    body.show-content:not(.is-level-mode) .reveal-item:nth-child(2) {
       opacity: 1;
       transform: translateY(0);
-      transition-delay: 0.10s;
+      transition-delay: 0.09s;
     }
 
-    body.show-content .reveal-item:nth-child(3) {
+    body.show-content:not(.is-level-mode) .reveal-item:nth-child(3) {
       opacity: 1;
       transform: translateY(0);
-      transition-delay: 0.18s;
+      transition-delay: 0.16s;
     }
 
-    body.show-content .reveal-item:nth-child(4) {
+    body.show-content:not(.is-level-mode) .reveal-item:nth-child(4) {
       opacity: 1;
       transform: translateY(0);
-      transition-delay: 0.26s;
+      transition-delay: 0.23s;
     }
 
-    body.show-content .reveal-item:nth-child(5) {
+    body.show-content:not(.is-level-mode) .reveal-item:nth-child(5) {
       opacity: 1;
       transform: translateY(0);
-      transition-delay: 0.34s;
+      transition-delay: 0.30s;
     }
 
-    /* Detalle tricolor institucional minimalista */
     .tricolor-accent {
       display: inline-flex;
       align-items: center;
@@ -433,7 +671,6 @@
       letter-spacing: 0.01em;
     }
 
-    /* Fila de 4 Botones Interactivos (Selector) */
     .gov-selector {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -466,7 +703,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Punto cromático sutil de la paleta por nivel */
     .gov-dot {
       width: 8px;
       height: 8px;
@@ -476,8 +712,8 @@
     }
 
     .gov-btn[data-level="GAD"] .gov-dot { background-color: var(--red); }
-    .gov-btn[data-level="GAM"] .gov-dot { background-color: var(--amber); }
-    .gov-btn[data-level="GAR"] .gov-dot { background-color: var(--green); }
+    .gov-btn[data-level="GAM"] .gov-dot { background-color: var(--green); }
+    .gov-btn[data-level="GAR"] .gov-dot { background-color: var(--amber); }
     .gov-btn[data-level="GAIOC"] .gov-dot { background-color: var(--gold); }
 
     .gov-acronym {
@@ -488,10 +724,8 @@
       transition: color 0.35s var(--ease-out-expo);
     }
 
-    /* Hover, Focus y Estado Activo del Botón */
     .gov-btn:hover,
-    .gov-btn:focus-visible,
-    .gov-btn.is-selected {
+    .gov-btn:focus-visible {
       background-color: var(--gold);
       border-color: var(--gold);
       color: var(--bg-pure);
@@ -500,23 +734,16 @@
     }
 
     .gov-btn:hover .gov-acronym,
-    .gov-btn:focus-visible .gov-acronym,
-    .gov-btn.is-selected .gov-acronym {
+    .gov-btn:focus-visible .gov-acronym {
       color: var(--bg-pure);
     }
 
     .gov-btn:hover .gov-dot,
-    .gov-btn:focus-visible .gov-dot,
-    .gov-btn.is-selected .gov-dot {
+    .gov-btn:focus-visible .gov-dot {
       background-color: var(--bg-pure);
       transform: scale(1.2);
     }
 
-    .gov-btn:active {
-      transform: translateY(-1px);
-    }
-
-    /* Tooltip flotante en Hover / Focus con el significado de cada sigla */
     .gov-tooltip {
       position: absolute;
       bottom: calc(100% + 12px);
@@ -560,7 +787,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Subtítulo dinámico inferior (garantiza lectura inmediata en pantallas táctiles y al seleccionar) */
     .gov-meaning-bar {
       min-height: 30px;
       margin-top: 16px;
@@ -570,8 +796,6 @@
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--gold);
-      letter-spacing: 0.01em;
-      transition: opacity 0.3s ease;
     }
 
     .gov-meaning-bar .meaning-pill {
@@ -598,72 +822,678 @@
     }
 
     /* ==========================================================================
-       BOTÓN DISCRETO DE REINICIAR / VOLVER AL INICIO (ESQUINA SUPERIOR DERECHA)
+       ETAPA 3: ESCENARIO ORBITAL POR NIVEL DE GOBIERNO + DETALLE POR EJE
        ========================================================================== */
-    .reset-btn {
-      position: fixed;
-      top: clamp(16px, 2.6vh, 28px);
-      right: clamp(16px, 2.8vw, 32px);
-      z-index: 40;
+    .orbital-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    body.is-level-mode .orbital-stage {
+      visibility: visible;
+    }
+
+    /* Centro Orbital sincronizado exactamente con el centro del Mapa de Bolivia */
+    .orbital-hub {
+      position: absolute;
+      left: var(--hub-cx);
+      top: var(--hub-cy);
+      width: 0;
+      height: 0;
+      transition:
+        left 0.92s var(--ease-out-expo),
+        top 0.92s var(--ease-out-expo);
+    }
+
+    /* Halo ambiental y anillos orbitales alrededor del mapa */
+    .orbital-aura {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--halo-size);
+      height: var(--halo-size);
+      transform: translate(-50%, -50%) scale(0.75);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        var(--level-accent-soft) 0%,
+        rgba(255, 255, 255, 0) 70%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 0.8s var(--ease-out-expo),
+        transform 0.9s var(--ease-out-expo),
+        background 0.5s ease;
+    }
+
+    body.is-level-mode .orbital-aura {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Aro / Halo Orbital concéntrico con el acento del Nivel de Gobierno */
+    .orbital-ring-decor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: calc(var(--halo-size) * 0.86);
+      height: calc(var(--halo-size) * 0.86);
+      transform: translate(-50%, -50%) scale(0.8);
+      border-radius: 50%;
+      border: 1.5px dashed var(--level-accent-border);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 0.8s var(--ease-out-expo) 0.1s,
+        border-color 0.45s ease;
+    }
+
+    body.is-level-mode .orbital-ring-decor {
+      opacity: 0.9;
+      animation: slowOrbitSpin 54s linear infinite;
+    }
+
+    @keyframes slowOrbitSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Conectores radiales sutiles entre el mapa y los 4 botones orbitales */
+    .orbital-connectors-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 800px;
+      height: 600px;
+      transform: translate(-50%, -50%);
+      overflow: visible;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.7s var(--ease-out-expo) 0.15s;
+    }
+
+    body.is-level-mode .orbital-connectors-svg {
+      opacity: 1;
+    }
+
+    .orbit-spoke {
+      stroke: var(--level-accent);
+      stroke-width: 1.4;
+      stroke-dasharray: 4 6;
+      opacity: 0.22;
+      transition: opacity 0.35s ease, stroke-width 0.35s ease, stroke 0.4s ease;
+    }
+
+    .orbit-spoke.is-highlighted {
+      opacity: 0.72;
+      stroke-width: 2.1;
+      stroke-dasharray: none;
+    }
+
+    /* Contenedor de los 4 Botones Circulares Orbitales */
+    .orbital-buttons-group {
+      position: relative;
+    }
+
+    /* Posicionamiento radial por cuadrante en Escritorio / Tablet (>= 768px) */
+    .orbital-btn {
+      --btn-x: 0px;
+      --btn-y: 0px;
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(calc(-50% + var(--btn-x) * 0.55), calc(-50% + var(--btn-y) * 0.55)) scale(0.62);
+      opacity: 0;
       appearance: none;
-      background-color: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(198, 156, 67, 0.45);
-      color: var(--text-muted);
-      border-radius: 999px;
-      padding: 8px 16px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
       font-family: inherit;
-      font-size: 0.80rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      display: inline-flex;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 7px;
-      cursor: pointer;
+      width: 148px;
+      outline: none;
+      pointer-events: none;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        transform 0.78s var(--ease-out-expo),
+        opacity 0.65s var(--ease-out-expo);
+    }
+
+    .orbital-btn[data-quadrant="nw"] {
+      --btn-x: calc(var(--orbit-rx) * -1);
+      --btn-y: calc(var(--orbit-ry) * -1);
+    }
+
+    .orbital-btn[data-quadrant="ne"] {
+      --btn-x: var(--orbit-rx);
+      --btn-y: calc(var(--orbit-ry) * -1);
+    }
+
+    .orbital-btn[data-quadrant="sw"] {
+      --btn-x: calc(var(--orbit-rx) * -1);
+      --btn-y: var(--orbit-ry);
+    }
+
+    .orbital-btn[data-quadrant="se"] {
+      --btn-x: var(--orbit-rx);
+      --btn-y: var(--orbit-ry);
+    }
+
+    /* Entrada escalonada (stagger) de los 4 botones orbitales */
+    body.is-level-mode .orbital-btn {
+      opacity: 1;
+      transform: translate(calc(-50% + var(--btn-x)), calc(-50% + var(--btn-y))) scale(1);
+      pointer-events: auto;
+    }
+
+    body.is-level-mode:not(.is-orbit-settled) .orbital-btn:nth-child(1) { transition-delay: 0.10s; }
+    body.is-level-mode:not(.is-orbit-settled) .orbital-btn:nth-child(2) { transition-delay: 0.19s; }
+    body.is-level-mode:not(.is-orbit-settled) .orbital-btn:nth-child(3) { transition-delay: 0.28s; }
+    body.is-level-mode:not(.is-orbit-settled) .orbital-btn:nth-child(4) { transition-delay: 0.37s; }
+
+    /* Medallón Circular con Corona de Pétalos reutilizada del isologo.svg */
+    .orbital-medallion {
+      position: relative;
+      width: 98px;
+      height: 98px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.42s var(--ease-out-expo);
+    }
+
+    /* SVG que clona los 3 anillos de pétalos reales del isologo.svg alrededor del botón */
+    .orbital-crown-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      opacity: 0.82;
+      transition:
+        transform 0.55s var(--ease-out-expo),
+        opacity 0.4s ease,
+        filter 0.4s ease;
+    }
+
+    .orbital-crown-svg .crown-ring {
+      transform-box: view-box;
+      transform-origin: 97.65px 97.85px;
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    /* Escalado concéntrico para que los 3 anillos (verde, ámbar, rojo) asomen en el perímetro exterior */
+    .orbital-crown-svg .crown-ring-inner {
+      transform: scale(1.78);
+    }
+
+    .orbital-crown-svg .crown-ring-middle {
+      transform: scale(1.30);
+    }
+
+    .orbital-crown-svg .crown-ring-outer {
+      transform: scale(1.0);
+    }
+
+    /* Círculo interior limpio del botón */
+    .orbital-core {
+      position: relative;
+      z-index: 2;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: var(--bg-pure);
+      border: 2px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(44, 44, 44, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+      transition:
+        background-color 0.38s var(--ease-out-expo),
+        border-color 0.38s var(--ease-out-expo),
+        color 0.38s var(--ease-out-expo),
+        box-shadow 0.38s var(--ease-out-expo),
+        transform 0.38s var(--ease-out-expo);
+    }
+
+    .orbital-core svg {
+      width: 26px;
+      height: 26px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      transition: transform 0.38s var(--ease-out-expo), stroke 0.38s ease;
+    }
+
+    /* Etiqueta legible debajo del círculo */
+    .orbital-label {
+      position: relative;
+      z-index: 3;
+      background-color: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid rgba(198, 156, 67, 0.38);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-dark);
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(44, 44, 44, 0.05);
+      transition:
+        background-color 0.35s var(--ease-out-expo),
+        border-color 0.35s var(--ease-out-expo),
+        color 0.35s var(--ease-out-expo),
+        transform 0.35s var(--ease-out-expo);
+    }
+
+    /* Hover y Focus de cada Botón Circular Orbital */
+    .orbital-btn:hover .orbital-medallion,
+    .orbital-btn:focus-visible .orbital-medallion {
+      transform: translateY(-5px);
+    }
+
+    .orbital-btn:hover .orbital-crown-svg,
+    .orbital-btn:focus-visible .orbital-crown-svg,
+    .orbital-btn.is-active-axis .orbital-crown-svg {
+      opacity: 1;
+      filter: drop-shadow(0 4px 10px rgba(198, 156, 67, 0.28));
+    }
+
+    .orbital-btn:hover .crown-ring-outer,
+    .orbital-btn:focus-visible .crown-ring-outer,
+    .orbital-btn.is-active-axis .crown-ring-outer {
+      transform: scale(1.07) rotate(12deg);
+    }
+
+    .orbital-btn:hover .crown-ring-middle,
+    .orbital-btn:focus-visible .crown-ring-middle,
+    .orbital-btn.is-active-axis .crown-ring-middle {
+      transform: scale(1.36) rotate(-11deg);
+    }
+
+    .orbital-btn:hover .crown-ring-inner,
+    .orbital-btn:focus-visible .crown-ring-inner,
+    .orbital-btn.is-active-axis .crown-ring-inner {
+      transform: scale(1.86) rotate(15deg);
+    }
+
+    .orbital-btn:hover .orbital-core,
+    .orbital-btn:focus-visible .orbital-core {
+      border-color: var(--level-accent);
+      color: var(--level-accent);
+      box-shadow: 0 10px 24px var(--level-accent-glow);
+      transform: scale(1.05);
+    }
+
+    .orbital-btn:hover .orbital-label,
+    .orbital-btn:focus-visible .orbital-label {
+      border-color: var(--level-accent);
+      color: var(--text-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Estado Activo Seleccionado del Eje Orbital */
+    .orbital-btn.is-active-axis .orbital-core {
+      background-color: var(--level-accent);
+      border-color: var(--level-accent);
+      color: var(--level-on-accent);
+      box-shadow: 0 12px 28px var(--level-accent-glow);
+      transform: scale(1.08);
+    }
+
+    .orbital-btn.is-active-axis .orbital-label {
+      background-color: var(--level-accent);
+      border-color: var(--level-accent);
+      color: var(--level-on-accent);
+    }
+
+    /* Instrucción discreta inferior cuando aún no se ha elegido un eje orbital */
+    .orbital-prompt {
+      position: fixed;
+      bottom: clamp(16px, 3vh, 28px);
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--level-accent-border);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translateY(-8px);
       transition:
-        opacity 0.5s var(--ease-out-expo),
-        transform 0.5s var(--ease-out-expo),
-        background-color 0.3s ease,
-        border-color 0.3s ease,
-        color 0.3s ease,
+        opacity 0.5s var(--ease-out-expo) 0.35s,
+        transform 0.5s var(--ease-out-expo) 0.35s,
         visibility 0.5s;
+      z-index: 26;
+      white-space: nowrap;
     }
 
-    body.show-content .reset-btn {
+    body.is-level-mode:not(.has-active-section) .orbital-prompt {
       opacity: 1;
       visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    .reset-btn:hover,
-    .reset-btn:focus-visible {
-      background-color: var(--gold);
-      border-color: var(--gold);
-      color: var(--bg-pure);
-      outline: none;
-    }
-
-    .reset-btn svg {
-      width: 14px;
-      height: 14px;
-      stroke: currentColor;
-      transition: transform 0.45s var(--ease-out-expo);
-    }
-
-    .reset-btn:hover svg {
-      transform: rotate(-180deg);
+      transform: translateX(-50%) translateY(0);
     }
 
     /* ==========================================================================
-       RESPONSIVIDAD MÓVIL Y TABLET
+       PANEL / TARJETA ESTRUCTURADA DE DETALLE ([nivelDeGobierno][seccion])
        ========================================================================== */
-    @media (max-width: 768px) {
+    .detail-panel {
+      position: fixed;
+      right: clamp(24px, 4.5vw, 64px);
+      top: 50%;
+      transform: translateY(-46%) translateX(28px);
+      width: min(470px, 41vw);
+      max-height: calc(100dvh - 120px);
+      overflow-y: auto;
+      background-color: var(--bg-pure);
+      border: 1.5px solid var(--level-accent-border);
+      border-top: 4px solid var(--level-accent);
+      border-radius: 20px;
+      padding: 24px 26px;
+      box-shadow: 0 20px 48px rgba(44, 44, 44, 0.09);
+      z-index: 35;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 0.55s var(--ease-out-expo),
+        transform 0.55s var(--ease-out-expo),
+        border-color 0.4s ease,
+        visibility 0.55s;
+    }
+
+    body.is-level-mode.has-active-section .detail-panel {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(-46%) translateX(0);
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .detail-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .detail-level-tag {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background-color: var(--level-accent);
+      color: var(--level-on-accent);
+      font-weight: 800;
+    }
+
+    .detail-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .detail-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--level-accent-soft);
+      color: var(--level-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    body[data-level="GAR"] .detail-icon-box {
+      color: var(--gold);
+    }
+
+    .detail-icon-box svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .detail-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .detail-level-fullname {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .detail-close-btn {
+      appearance: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(198, 156, 67, 0.35);
+      background-color: var(--bg-ivory);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .detail-close-btn:hover,
+    .detail-close-btn:focus-visible {
+      background-color: var(--level-accent);
+      border-color: var(--level-accent);
+      color: var(--level-on-accent);
+      outline: none;
+    }
+
+    .detail-close-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+
+    .detail-summary {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .detail-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .metric-card {
+      background-color: var(--bg-ivory);
+      border: 1px solid rgba(198, 156, 67, 0.22);
+      border-radius: 12px;
+      padding: 10px 13px;
+      text-align: left;
+    }
+
+    .metric-value {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.15;
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .detail-item {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background-color: var(--bg-pure);
+      border: 1px solid rgba(44, 44, 44, 0.08);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.25s ease;
+    }
+
+    .detail-item:hover {
+      border-color: var(--level-accent-border);
+    }
+
+    .detail-item-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .detail-item-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .detail-item-status {
+      font-size: 0.70rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--level-accent-soft);
+      color: var(--text-dark);
+      border: 1px solid var(--level-accent-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .detail-api-footnote {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(198, 156, 67, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .detail-api-footnote code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDAD TABLET (< 1080px) Y MÓVIL (< 768px)
+       ========================================================================== */
+    @media (max-width: 1079px) {
+      .detail-panel {
+        right: auto;
+        left: 50%;
+        top: auto;
+        bottom: 18px;
+        width: min(92vw, 560px);
+        max-height: 46dvh;
+        transform: translateX(-50%) translateY(24px);
+      }
+
+      body.is-level-mode.has-active-section .detail-panel {
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    @media (max-width: 767px) {
+      body.is-level-mode .stage {
+        overflow-y: auto;
+        align-items: flex-start;
+      }
+
+      .top-bar {
+        padding: 10px 12px;
+        background: rgba(250, 250, 250, 0.88);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      .level-context-badge {
+        padding: 5px 12px 5px 6px;
+        gap: 8px;
+        max-width: calc(100vw - 135px);
+      }
+
+      .level-badge-kicker {
+        display: none;
+      }
+
+      .level-badge-fullname {
+        font-size: 0.75rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .nav-action-btn {
+        padding: 7px 11px;
+        font-size: 0.74rem;
+      }
+
+      #reset-btn span {
+        display: none;
+      }
+
+      #reset-btn {
+        padding: 8px;
+      }
+
       .isologo-wrapper {
         width: min(90vw, 520px);
       }
@@ -684,49 +1514,124 @@
         max-width: 190px;
         text-align: center;
       }
+
+      /* Disposición orbital adaptativa en móvil: mapa arriba + cuadrícula orbital 2x2 debajo + panel */
+      .orbital-stage {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        min-height: 100%;
+      }
+
+      .orbital-connectors-svg {
+        display: none;
+      }
+
+      .orbital-buttons-group {
+        position: fixed;
+        left: 50%;
+        top: var(--mobile-grid-top, 265px);
+        transform: translateX(-50%);
+        width: min(92vw, 370px);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 12px;
+        justify-items: center;
+        z-index: 28;
+        transition: top 0.55s var(--ease-out-expo), width 0.55s var(--ease-out-expo);
+      }
+
+      /* Cuando hay sección activa en móvil, compacta los 4 botones en fila superior para seguir cambiando con 1 toque sin solaparse */
+      body.has-active-section .orbital-buttons-group {
+        width: min(96vw, 440px);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      body.has-active-section .orbital-medallion {
+        width: 58px;
+        height: 58px;
+      }
+
+      body.has-active-section .orbital-core {
+        width: 40px;
+        height: 40px;
+      }
+
+      body.has-active-section .orbital-core svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      body.has-active-section .orbital-label {
+        font-size: 0.65rem;
+        padding: 3px 6px;
+      }
+
+      .orbital-btn {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 100%;
+        transform: translateY(16px) scale(0.88);
+      }
+
+      body.is-level-mode .orbital-btn {
+        transform: translateY(0) scale(1);
+      }
+
+      .orbital-medallion {
+        width: 82px;
+        height: 82px;
+      }
+
+      .orbital-core {
+        width: 54px;
+        height: 54px;
+      }
+
+      .orbital-core svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .orbital-label {
+        font-size: 0.74rem;
+        padding: 4px 10px;
+        white-space: normal;
+        line-height: 1.18;
+      }
+
+      .orbital-prompt {
+        display: none;
+      }
+
+      .detail-panel {
+        position: fixed;
+        left: 50%;
+        top: var(--mobile-detail-top, auto);
+        bottom: 12px;
+        width: min(94vw, 440px);
+        max-height: calc(100dvh - var(--mobile-detail-top, 290px) - 12px);
+        padding: 18px 18px;
+        border-radius: 18px;
+        z-index: 55;
+      }
     }
 
-    /* En dispositivos puramente táctiles el significado se muestra limpio en la barra inferior sin cubrir botones */
     @media (hover: none) {
       .gov-tooltip {
         display: none;
       }
     }
 
-    @media (max-width: 400px) {
-      .gov-btn {
-        padding: 10px 12px;
-      }
-
-      .gov-acronym {
-        font-size: 0.94rem;
-      }
-
-      .reset-btn span {
+    @media (max-width: 390px) {
+      #change-level-btn span {
         display: none;
       }
-
-      .reset-btn {
-        padding: 9px;
-      }
-    }
-
-    /* Soporte para pantallas con muy poca altura vertical (ej. móvil horizontal) */
-    @media (max-height: 560px) {
-      .subtitle {
-        margin-bottom: 12px;
-      }
-
-      .tricolor-accent {
-        display: none;
-      }
-
-      .gov-btn {
-        padding: 8px 14px;
-      }
-
-      .gov-meaning-bar {
-        margin-top: 8px;
+      #change-level-btn {
+        padding: 8px;
       }
     }
 
@@ -739,17 +1644,40 @@
   </style>
 </head>
 <body>
-  <!-- Botón Discreto de Reinicio -->
-  <button type="button" id="reset-btn" class="reset-btn" aria-label="Volver al inicio">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-      <path d="M3 3v5h5" />
-    </svg>
-    <span>Volver al inicio</span>
-  </button>
+  <!-- Cabecera Contextual Superior y Controles de Estado -->
+  <header class="top-bar">
+    <div id="level-context-badge" class="level-context-badge" aria-live="polite">
+      <span class="level-badge-pill">
+        <span class="level-badge-dot" aria-hidden="true"></span>
+        <span id="badge-acronym">GAD</span>
+      </span>
+      <div class="level-badge-text">
+        <span class="level-badge-kicker">Nivel de Gobierno Activo</span>
+        <span id="badge-fullname" class="level-badge-fullname">Gobierno Autónomo Departamental</span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" id="change-level-btn" class="nav-action-btn" aria-label="Cambiar nivel de gobierno">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+        <span>Cambiar nivel</span>
+      </button>
+
+      <button type="button" id="reset-btn" class="nav-action-btn" aria-label="Volver al inicio">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>Volver al inicio</span>
+      </button>
+    </div>
+  </header>
 
   <main class="stage">
-    <!-- Isologo Interactivo Inline -->
+    <!-- Isologo Interactivo Inline (Etapa 1 -> Protagonismo continuo del Mapa en Etapas 2 y 3) -->
     <div
       id="isologo-trigger"
       class="isologo-wrapper"
@@ -952,7 +1880,6 @@
             </g>
 
             <!-- Silueta Protagonista: Mapa de Bolivia (#C69C43) -->
-            <!-- Renderizado al final del árbol SVG para máxima nitidez vectorial y superposición limpia -->
             <g id="bolivia-relocator">
               <g id="bolivia-scaler">
                 <g id="bolivia-pulse">
@@ -969,7 +1896,7 @@
       </div>
     </div>
 
-    <!-- Jerarquía de Contenidos y Selector de Nivel de Gobierno -->
+    <!-- Etapa 2: Selector Inicial de Nivel de Gobierno -->
     <section id="content-panel" class="content-panel" aria-live="polite">
       <div class="reveal-item">
         <div class="tricolor-accent" aria-hidden="true">
@@ -1047,10 +1974,423 @@
         <div id="meaning-pill" class="meaning-pill" aria-live="polite"></div>
       </div>
     </section>
+
+    <!-- Etapa 3: Sistema Orbital de 4 Botones Circulares + Panel de Detalle -->
+    <section id="orbital-stage" class="orbital-stage" aria-label="Ejes de seguimiento por nivel de gobierno">
+      <div id="orbital-hub" class="orbital-hub">
+        <div class="orbital-aura" aria-hidden="true"></div>
+        <div class="orbital-ring-decor" aria-hidden="true"></div>
+
+        <!-- Líneas radiales dinámicas hacia los 4 ejes -->
+        <svg id="orbital-connectors-svg" class="orbital-connectors-svg" viewBox="-400 -300 800 600" aria-hidden="true">
+          <line id="spoke-reuniones" class="orbit-spoke" x1="0" y1="0" x2="-220" y2="-125" />
+          <line id="spoke-compromisos" class="orbit-spoke" x1="0" y1="0" x2="220" y2="-125" />
+          <line id="spoke-resultados" class="orbit-spoke" x1="0" y1="0" x2="-220" y2="125" />
+          <line id="spoke-actividades" class="orbit-spoke" x1="0" y1="0" x2="220" y2="125" />
+        </svg>
+
+        <!-- 4 Botones Circulares Orbitales -->
+        <div class="orbital-buttons-group" role="group" aria-label="Secciones del nivel de gobierno">
+          <!-- 1. Reuniones (Cuadrante Superior Izquierdo) -->
+          <button
+            type="button"
+            class="orbital-btn"
+            data-section="reuniones"
+            data-quadrant="nw"
+            aria-pressed="false"
+          >
+            <span class="orbital-medallion">
+              <svg class="orbital-crown-svg" viewBox="-6 -6 208 208" aria-hidden="true"></svg>
+              <span class="orbital-core">
+                <!-- Icono Outline: Sala de reuniones / Usuarios en diálogo -->
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+            </span>
+            <span class="orbital-label">Reuniones</span>
+          </button>
+
+          <!-- 2. Compromisos (Cuadrante Superior Derecho) -->
+          <button
+            type="button"
+            class="orbital-btn"
+            data-section="compromisos"
+            data-quadrant="ne"
+            aria-pressed="false"
+          >
+            <span class="orbital-medallion">
+              <svg class="orbital-crown-svg" viewBox="-6 -6 208 208" aria-hidden="true"></svg>
+              <span class="orbital-core">
+                <!-- Icono Outline: Documento con check / Acuerdo firmado -->
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6" />
+                  <path d="m9 15 2 2 4-4" />
+                </svg>
+              </span>
+            </span>
+            <span class="orbital-label">Compromisos</span>
+          </button>
+
+          <!-- 3. Resultados Obtenidos (Cuadrante Inferior Izquierdo) -->
+          <button
+            type="button"
+            class="orbital-btn"
+            data-section="resultados"
+            data-quadrant="sw"
+            aria-pressed="false"
+          >
+            <span class="orbital-medallion">
+              <svg class="orbital-crown-svg" viewBox="-6 -6 208 208" aria-hidden="true"></svg>
+              <span class="orbital-core">
+                <!-- Icono Outline: Gráfico de barras e indicador de logro -->
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 3v18h18" />
+                  <path d="M7 16v-4" />
+                  <path d="M12 16v-7" />
+                  <path d="M17 16V6" />
+                </svg>
+              </span>
+            </span>
+            <span class="orbital-label">Resultados Obtenidos</span>
+          </button>
+
+          <!-- 4. Próximas Actividades (Cuadrante Inferior Derecho) -->
+          <button
+            type="button"
+            class="orbital-btn"
+            data-section="actividades"
+            data-quadrant="se"
+            aria-pressed="false"
+          >
+            <span class="orbital-medallion">
+              <svg class="orbital-crown-svg" viewBox="-6 -6 208 208" aria-hidden="true"></svg>
+              <span class="orbital-core">
+                <!-- Icono Outline: Calendario con reloj / Avance temporal -->
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4" />
+                  <path d="M8 2v4" />
+                  <path d="M3 10h18" />
+                  <path d="M12 14v3l2 1" />
+                </svg>
+              </span>
+            </span>
+            <span class="orbital-label">Próximas Actividades</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="orbital-prompt" aria-hidden="true">
+        Seleccione uno de los 4 ejes alrededor del mapa para ver el detalle
+      </div>
+
+      <!-- Tarjeta / Panel de Detalle Estructurado por [nivelDeGobierno][seccion] -->
+      <aside id="detail-panel" class="detail-panel" aria-live="polite">
+        <div class="detail-header">
+          <div>
+            <div class="detail-breadcrumb">
+              <span id="detail-level-tag" class="detail-level-tag">GAD</span>
+              <span>·</span>
+              <span>Agenda 50/50</span>
+            </div>
+            <div class="detail-title-row">
+              <span id="detail-icon-box" class="detail-icon-box" aria-hidden="true"></span>
+              <div>
+                <h2 id="detail-title" class="detail-title">Reuniones</h2>
+                <p id="detail-level-fullname" class="detail-level-fullname">
+                  Gobierno Autónomo Departamental
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="detail-close-btn" class="detail-close-btn" aria-label="Cerrar panel de detalle">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <p id="detail-summary" class="detail-summary"></p>
+
+        <div id="detail-metrics" class="detail-metrics"></div>
+
+        <ul id="detail-list" class="detail-list"></ul>
+
+        <div class="detail-api-footnote">
+          <span>Estructura activa:</span>
+          <code id="detail-data-path">AGENDA_DATA["GAD"]["reuniones"]</code>
+        </div>
+      </aside>
+    </section>
   </main>
 
   <script>
     (function () {
+      /**
+       * ========================================================================
+       * ESTRUCTURA DE DATOS MODULAR POR [nivelDeGobierno][seccion]
+       * Lista para conectar directamente con endpoints REST / GraphQL o CMS.
+       * ========================================================================
+       */
+      const LEVELS_META = {
+        GAD: {
+          code: 'GAD',
+          name: 'Gobierno Autónomo Departamental',
+          accent: '#D92738'
+        },
+        GAM: {
+          code: 'GAM',
+          name: 'Gobierno Autónomo Municipal',
+          accent: '#18A54B'
+        },
+        GAR: {
+          code: 'GAR',
+          name: 'Gobierno Autónomo Regional',
+          accent: '#F7B928'
+        },
+        GAIOC: {
+          code: 'GAIOC',
+          name: 'Gobierno Autónomo Indígena Originario Campesino',
+          accent: '#C69C43'
+        }
+      };
+
+      const SECTIONS_META = {
+        reuniones: {
+          key: 'reuniones',
+          title: 'Reuniones',
+          iconSvg: '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
+        },
+        compromisos: {
+          key: 'compromisos',
+          title: 'Compromisos',
+          iconSvg: '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>'
+        },
+        resultados: {
+          key: 'resultados',
+          title: 'Resultados Obtenidos',
+          iconSvg: '<svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16v-7"/><path d="M17 16V6"/></svg>'
+        },
+        actividades: {
+          key: 'actividades',
+          title: 'Próximas Actividades',
+          iconSvg: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M12 14v3l2 1"/></svg>'
+        }
+      };
+
+      const AGENDA_DATA = {
+        GAD: {
+          reuniones: {
+            summary: 'Mesas técnicas intergubernamentales con los 9 Gobiernos Autónomos Departamentales para la corresponsabilidad fiscal y competencial 50/50.',
+            metrics: [
+              { value: '9 / 9', label: 'Departamentos articulados' },
+              { value: '18', label: 'Mesas técnicas instaladas' }
+            ],
+            items: [
+              { title: 'Consejo Técnico de Coordinación Departamental', meta: 'Plenario nacional de Gobernaciones · Eje Fiscal', status: 'Realizada' },
+              { title: 'Mesa de Armonización de Inversiones Concurrentes', meta: 'Equipos técnicos de planificación GAD', status: 'En curso' },
+              { title: 'Comisión de Descentralización Administrativa', meta: 'Revisión normativa departamental', status: 'Programada' }
+            ]
+          },
+          compromisos: {
+            summary: 'Acuerdos suscritos con los niveles departamentales orientados a eficiencia del gasto, inversión productiva y transferencia directa.',
+            metrics: [
+              { value: '27', label: 'Acuerdos suscritos' },
+              { value: '84%', label: 'Avance de cumplimiento' }
+            ],
+            items: [
+              { title: 'Pacto de Reasignación Progresiva de Recursos 50/50', meta: 'Acta interinstitucional departamental', status: 'Vigente' },
+              { title: 'Transparencia Presupuestaria y Datos Abiertos', meta: 'Tablero único de ejecución GAD', status: 'En ejecución' },
+              { title: 'Priorización en Salud, Educación e Infraestructura Vial', meta: 'Cartera estratégica departamental', status: 'Firmado' }
+            ]
+          },
+          resultados: {
+            summary: 'Hitos verificables alcanzados por las Gobernaciones dentro de la hoja de ruta técnica de la Agenda 50/50.',
+            metrics: [
+              { value: '100%', label: 'Diagnósticos financieros listos' },
+              { value: '9', label: 'Matrices competenciales validadas' }
+            ],
+            items: [
+              { title: 'Línea base fiscal consolidada en los 9 departamentos', meta: 'Informe técnico validado', status: 'Completado' },
+              { title: 'Reducción de cuellos de botella en convenios concurrentes', meta: 'Simplificación administrativa', status: 'Logrado' },
+              { title: 'Catálogo departamental de proyectos estratégicos', meta: 'Priorización territorial', status: 'Consolidado' }
+            ]
+          },
+          actividades: {
+            summary: 'Cronograma inmediato de sesiones, talleres técnicos y seguimiento de metas con los Gobiernos Autónomos Departamentales.',
+            metrics: [
+              { value: '6', label: 'Sesiones programadas' },
+              { value: 'Trimestral', label: 'Ciclo de evaluación' }
+            ],
+            items: [
+              { title: 'Cumbre Técnica de Secretarías de Hacienda GAD', meta: 'Revisión de fórmula de distribución', status: 'Próxima' },
+              { title: 'Taller de Fortalecimiento de Recaudación Propia', meta: 'Asistencia técnica especializada', status: 'En agenda' },
+              { title: 'Presentación del Reporte Semestral de Avances GAD', meta: 'Sesión pública informativa', status: 'Planificada' }
+            ]
+          }
+        },
+        GAM: {
+          reuniones: {
+            summary: 'Espacios de diálogo federalista y autonómico con sistemas asociativos municipales (FAM, AMB y AMDEs) en todo el país.',
+            metrics: [
+              { value: '336+', label: 'Municipios convocados' },
+              { value: '24', label: 'Encuentros macrorregionales' }
+            ],
+            items: [
+              { title: 'Encuentro Nacional de Alcaldesas y Alcaldes por el 50/50', meta: 'Ciudades capitales e intermedias', status: 'Realizada' },
+              { title: 'Mesas Departamentales con Asociaciones Municipales', meta: ' Municipios rurales y urbanos', status: 'En curso' },
+              { title: 'Diálogo Técnico de Liquidez y Coparticipación Municipal', meta: 'Equipos financieros GAM', status: 'Activa' }
+            ]
+          },
+          compromisos: {
+            summary: 'Compromisos municipales para fortalecer servicios básicos locales, catastro moderno y sostenibilidad financiera.',
+            metrics: [
+              { value: '42', label: 'Compromisos operativos' },
+              { value: '79%', label: 'En tramo de ejecución' }
+            ],
+            items: [
+              { title: 'Fortalecimiento directo de liquidez para inversión local', meta: 'Prioridad en servicios ciudadanos', status: 'Vigente' },
+              { title: 'Modernización catastral y tributaria municipal', meta: 'Programa de gestión digital GAM', status: 'En ejecución' },
+              { title: 'Agilización de contrapartes locales y compras públicas', meta: 'Acuerdo técnico municipal', status: 'Firmado' }
+            ]
+          },
+          resultados: {
+            summary: 'Avances tangibles logrados junto a los Gobiernos Autónomos Municipales categorizados por población y capacidad institucional.',
+            metrics: [
+              { value: '4', label: 'Tipologías municipales mapeadas' },
+              { value: '91%', label: 'Cobertura de relevamiento' }
+            ],
+            items: [
+              { title: 'Clasificación técnica de necesidades fiscales por categoría GAM', meta: 'Metodología equitativa validada', status: 'Completado' },
+              { title: 'Guía rápida de programación presupuestaria plurianual', meta: 'Adoptada en municipios piloto', status: 'Logrado' },
+              { title: 'Plataforma de seguimiento de compromisos municipales', meta: 'Integración de indicadores', status: 'Consolidado' }
+            ]
+          },
+          actividades: {
+            summary: 'Próximos talleres territoriales y jornadas de asistencia técnica directa para Gobiernos Autónomos Municipales.',
+            metrics: [
+              { value: '9', label: 'Rutas departamentales GAM' },
+              { value: '120', label: 'Equipos técnicos a capacitar' }
+            ],
+            items: [
+              { title: 'Rueda Macrorregional de Planificación Municipal 50/50', meta: 'Valles, Altiplano y Llanos', status: 'Próxima' },
+              { title: 'Clínica de Proyectos de Agua, Saneamiento y Salud Local', meta: 'Municipios pequeños e intermedios', status: 'En agenda' },
+              { title: 'Evaluación de Ejecución Física y Financiera Municipal', meta: 'Corte de seguimiento', status: 'Planificada' }
+            ]
+          }
+        },
+        GAR: {
+          reuniones: {
+            summary: 'Sesiones focalizadas con el Gobierno Autónomo Regional para consolidar su modelo de gestión territorial y desarrollo económico.',
+            metrics: [
+              { value: '5', label: 'Mesas bilaterales instaladas' },
+              { value: '100%', label: 'Representación ejecutiva' }
+            ],
+            items: [
+              { title: 'Mesa de Consolidación Competencial Regional', meta: 'Ejecutivo Regional y equipo técnico', status: 'Realizada' },
+              { title: 'Comisión de Articulación Departamental–Regional', meta: 'Coordinación multinivel', status: 'En curso' },
+              { title: 'Sesión de Planificación Productiva del Chaco', meta: 'Desarrollo económico regional', status: 'Activa' }
+            ]
+          },
+          compromisos: {
+            summary: 'Acuerdos específicos orientados al ejercicio pleno de la autonomía regional y la sostenibilidad de sus recursos.',
+            metrics: [
+              { value: '8', label: 'Compromisos estratégicos' },
+              { value: '88%', label: 'Cumplimiento en plazo' }
+            ],
+            items: [
+              { title: ' blindaje y optimización de transferencias regionales', meta: 'Estabilidad programática GAR', status: 'Vigente' },
+              { title: 'Impulso a cadenas productivas e infraestructura hídrica', meta: 'Prioridad regional concertada', status: 'En ejecución' },
+              { title: 'Armonización normativa de administración regional', meta: 'Seguridad jurídica institucional', status: 'Firmado' }
+            ]
+          },
+          resultados: {
+            summary: 'Resultados alcanzados en la consolidación administrativa, presupuestaria y operativa de la autonomía regional.',
+            metrics: [
+              { value: '100%', label: 'Estatuto y cartera revisados' },
+              { value: '3', label: 'Instrumentos técnicos aprobados' }
+            ],
+            items: [
+              { title: 'Diagnóstico integral de fuentes y usos financieros GAR', meta: 'Documento técnico concluido', status: 'Completado' },
+              { title: 'Protocolo de coordinación directa con nivel central', meta: 'Ventanilla técnica habilitada', status: 'Logrado' },
+              { title: 'Matriz de inversiones estratégicas plurianuales', meta: 'Validada con actores regionales', status: 'Consolidado' }
+            ]
+          },
+          actividades: {
+            summary: 'Agenda próxima de trabajo conjunto con autoridades y equipos técnicos del Gobierno Autónomo Regional.',
+            metrics: [
+              { value: '3', label: 'Hitos en calendario' },
+              { value: 'Mensual', label: 'Seguimiento operativo' }
+            ],
+            items: [
+              { title: 'Mesa de Seguimiento a Proyectos de Desarrollo Regional', meta: 'Sesión en territorio', status: 'Próxima' },
+              { title: 'Taller de Gestión por Resultados para Equipos GAR', meta: 'Fortalecimiento institucional', status: 'En agenda' },
+              { title: 'Revisión Anual de Metas Fiscales Regionales', meta: 'Informe conjunto', status: 'Planificada' }
+            ]
+          }
+        },
+        GAIOC: {
+          reuniones: {
+            summary: 'Encuentros interculturales con autoridades originarias de las GAIOC constituidas y territorios en proceso de conversión autonómica.',
+            metrics: [
+              { value: '7+', label: 'GAIOC vigentes articuladas' },
+              { value: '14', label: 'Diálogos interculturales' }
+            ],
+            items: [
+              { title: 'Mesa Nacional de Autonomías Indígena Originario Campesinas', meta: 'CONAIOC y autoridades propias', status: 'Realizada' },
+              { title: 'Diálogo sobre Gestión Territorial Comunitaria y 50/50', meta: 'Respeto a normas y procedimientos propios', status: 'En curso' },
+              { title: 'Comisión de Acompañamiento a Nuevos Procesos GAIOC', meta: 'Transición institucional ágil', status: 'Activa' }
+            ]
+          },
+          compromisos: {
+            summary: 'Compromisos orientados a desburocratizar la gestión pública comunitaria y garantizar acceso directo a recursos.',
+            metrics: [
+              { value: '12', label: 'Acuerdos interculturales' },
+              { value: '82%', label: 'Avance concertado' }
+            ],
+            items: [
+              { title: 'Adecuación de requisitos administrativos a realidades GAIOC', meta: 'Gestión pública con identidad', status: 'Vigente' },
+              { title: 'Acceso directo a fondos de desarrollo productivo comunitario', meta: 'Economía comunitaria sostenible', status: 'En ejecución' },
+              { title: 'Asistencia técnica permanente en sistemas de gestión', meta: 'Acompañamiento desconcentrado', status: 'Firmado' }
+            ]
+          },
+          resultados: {
+            summary: 'Logros alcanzados en inclusión financiera autonómica, simplificación administrativa y fortalecimiento de gobiernos propios.',
+            metrics: [
+              { value: '100%', label: 'GAIOC vigentes incorporadas' },
+              { value: '5', label: 'Guías operativas interculturales' }
+            ],
+            items: [
+              { title: ' Incorporación plena del nivel GAIOC en la matriz 50/50', meta: 'Reconocimiento equitativo', status: 'Completado' },
+              { title: 'Simplificación de trámites de registro y firma autorizada', meta: 'Reducción de tiempos operativos', status: 'Logrado' },
+              { title: 'Sistematización de modelos exitosos de inversión comunitaria', meta: 'Memoria institucional', status: 'Consolidado' }
+            ]
+          },
+          actividades: {
+            summary: 'Próximas jornadas territoriales y encuentros de fortalecimiento con las Autonomías Indígena Originario Campesinas.',
+            metrics: [
+              { value: '4', label: 'Encuentros territoriales' },
+              { value: 'Bimestral', label: 'Mesa de coordinación' }
+            ],
+            items: [
+              { title: 'Encuentro Plurinacional de Autoridades y Técnicos GAIOC', meta: 'Intercambio de experiencias', status: 'Próxima' },
+              { title: 'Jornadas Móviles de Capacitación Presupuestaria Comunitaria', meta: 'Atención en territorio', status: 'En agenda' },
+              { title: 'Balance de Avances Normativos para Autonomías Indígenas', meta: 'Mesa interinstitucional', status: 'Planificada' }
+            ]
+          }
+        }
+      };
+
+      /* Exponer datos globalmente para facilitar integración con API externa */
+      window.AGENDA_5050_DATA = AGENDA_DATA;
+
       const body = document.body;
       const rootStyle = document.documentElement.style;
       const trigger = document.getElementById('isologo-trigger');
@@ -1058,16 +2398,40 @@
       const boliviaPath = document.getElementById('bolivia-path');
       const contentPanel = document.getElementById('content-panel');
       const resetBtn = document.getElementById('reset-btn');
+      const changeLevelBtn = document.getElementById('change-level-btn');
       const govButtons = document.querySelectorAll('.gov-btn');
       const meaningPill = document.getElementById('meaning-pill');
 
-      /* Coordenadas exactas de origen del mapa de Bolivia en el viewBox (0 0 442.18 195.7) */
+      const badgeAcronym = document.getElementById('badge-acronym');
+      const badgeFullname = document.getElementById('badge-fullname');
+      const orbitalButtons = document.querySelectorAll('.orbital-btn');
+      const detailPanel = document.getElementById('detail-panel');
+      const detailCloseBtn = document.getElementById('detail-close-btn');
+      const detailLevelTag = document.getElementById('detail-level-tag');
+      const detailIconBox = document.getElementById('detail-icon-box');
+      const detailTitle = document.getElementById('detail-title');
+      const detailLevelFullname = document.getElementById('detail-level-fullname');
+      const detailSummary = document.getElementById('detail-summary');
+      const detailMetrics = document.getElementById('detail-metrics');
+      const detailList = document.getElementById('detail-list');
+      const detailDataPath = document.getElementById('detail-data-path');
+
+      const spokes = {
+        reuniones: document.getElementById('spoke-reuniones'),
+        compromisos: document.getElementById('spoke-compromisos'),
+        resultados: document.getElementById('spoke-resultados'),
+        actividades: document.getElementById('spoke-actividades')
+      };
+
+      /* Coordenadas geométricas originales del mapa de Bolivia en el viewBox (0 0 442.18 195.7) */
       const MAP_BBOX = boliviaPath.getBBox();
       const MAP_CX = MAP_BBOX.x + MAP_BBOX.width / 2;
       const MAP_CY = MAP_BBOX.y + MAP_BBOX.height / 2;
 
-      let isActive = false;
-      let selectedLevel = null;
+      /* Estados: 'initial' | 'selector' | 'level' */
+      let currentStage = 'initial';
+      let currentLevel = null;
+      let currentSection = null;
       let timers = [];
 
       function clearTimers() {
@@ -1076,73 +2440,167 @@
       }
 
       /**
-       * Calcula con precisión geométrica la traslación (en unidades SVG) y el factor de escala
-       * para que el mapa de Bolivia quede centrado horizontalmente en el viewport, ubicado
-       * armónicamente por encima del bloque de texto, con altura objetivo de ~220px-265px
-       * (adaptándose limpiamente a pantallas móviles sin solaparse jamás con los botones).
+       * Reutiliza y clona directamente los trazos vectoriales de pétalos (#ring-outer, #ring-middle, #ring-inner)
+       * del isologo.svg inline para coronar cada uno de los 4 botones circulares orbitales.
        */
-      function computeAndApplyMapTransform() {
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
+      function populateOrbitalPetalCrowns() {
+        const srcOuter = document.getElementById('ring-outer');
+        const srcMiddle = document.getElementById('ring-middle');
+        const srcInner = document.getElementById('ring-inner');
+        const crownSvgs = document.querySelectorAll('.orbital-crown-svg');
 
+        crownSvgs.forEach((crownSvg) => {
+          const cloneRing = (srcNode, ringClass) => {
+            const g = srcNode.cloneNode(true);
+            g.removeAttribute('id');
+            g.setAttribute('class', `crown-ring ${ringClass}`);
+            return g;
+          };
+
+          crownSvg.appendChild(cloneRing(srcOuter, 'crown-ring-outer'));
+          crownSvg.appendChild(cloneRing(srcMiddle, 'crown-ring-middle'));
+          crownSvg.appendChild(cloneRing(srcInner, 'crown-ring-inner'));
+        });
+      }
+
+      populateOrbitalPetalCrowns();
+
+      /**
+       * Aplica traslación y escala exactas al mapa de Bolivia hacia cualquier coordenada objetivo (targetX, targetY)
+       * con la altura en píxeles deseada, manteniendo nitidez vectorial absoluta.
+       */
+      function moveBoliviaMapTo(targetX, targetY, targetHeightPx) {
         const svgRect = svg.getBoundingClientRect();
         const pxPerSvgUnit = svgRect.width / 442.18;
-
         if (!pxPerSvgUnit) return;
 
-        const panelHeight = contentPanel.offsetHeight || 220;
-        const gap = Math.max(20, Math.min(36, vh * 0.035));
-        const topSafePadding = vh < 600 ? 44 : 62;
-        const bottomSafePadding = vh < 600 ? 18 : 32;
+        const originX = svgRect.left + MAP_CX * pxPerSvgUnit;
+        const originY = svgRect.top + MAP_CY * pxPerSvgUnit;
 
-        /* Altura disponible para el mapa garantizando que mapa + textos + botones quepan en 100vh */
-        const maxAvailableForMap = vh - panelHeight - gap - topSafePadding - bottomSafePadding;
-
-        /* En escritorio apunta a 225px - 265px; en móvil/pantallas bajas se ajusta con elegancia */
-        const idealMapPx = Math.min(265, Math.max(220, vh * 0.29));
-        const targetMapHeightPx = Math.max(125, Math.min(idealMapPx, maxAvailableForMap));
-
-        const totalCompositionHeight = targetMapHeightPx + gap + panelHeight;
-        const compositionTop = Math.max(
-          topSafePadding,
-          (vh - totalCompositionHeight) / 2
-        );
-
-        const targetScreenX = vw / 2;
-        const targetScreenY = compositionTop + targetMapHeightPx / 2;
-        const contentTopPx = compositionTop + targetMapHeightPx + gap;
-
-        /* Posición actual en pantalla del centro original del mapa (sin transformar) */
-        const originScreenX = svgRect.left + MAP_CX * pxPerSvgUnit;
-        const originScreenY = svgRect.top + MAP_CY * pxPerSvgUnit;
-
-        /* Conversión exacta del desplazamiento en píxeles al espacio de coordenadas del SVG */
-        const txSvg = (targetScreenX - originScreenX) / pxPerSvgUnit;
-        const tySvg = (targetScreenY - originScreenY) / pxPerSvgUnit;
-        const scaleFactor = targetMapHeightPx / (MAP_BBOX.height * pxPerSvgUnit);
+        const txSvg = (targetX - originX) / pxPerSvgUnit;
+        const tySvg = (targetY - originY) / pxPerSvgUnit;
+        const scaleFactor = targetHeightPx / (MAP_BBOX.height * pxPerSvgUnit);
 
         rootStyle.setProperty('--map-tx', `${txSvg.toFixed(3)}px`);
         rootStyle.setProperty('--map-ty', `${tySvg.toFixed(3)}px`);
         rootStyle.setProperty('--map-scale', scaleFactor.toFixed(4));
-        rootStyle.setProperty('--content-top', `${Math.round(contentTopPx)}px`);
       }
 
-      function activateExperience() {
-        if (isActive) return;
-        isActive = true;
+      /**
+       * Calcula el layout para Etapa 2 (Selector GAD / GAM / GAR / GAIOC) o Etapa 3 (Modo Nivel + Órbita).
+       */
+      function updateStageGeometry() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        if (currentStage === 'selector') {
+          const panelHeight = contentPanel.offsetHeight || 220;
+          const gap = Math.max(20, Math.min(36, vh * 0.035));
+          const topSafePadding = vh < 600 ? 48 : 66;
+          const bottomSafePadding = vh < 600 ? 18 : 32;
+
+          const maxAvailableForMap = vh - panelHeight - gap - topSafePadding - bottomSafePadding;
+          const idealMapPx = Math.min(265, Math.max(220, vh * 0.29));
+          const targetMapHeightPx = Math.max(125, Math.min(idealMapPx, maxAvailableForMap));
+
+          const totalCompositionHeight = targetMapHeightPx + gap + panelHeight;
+          const compositionTop = Math.max(topSafePadding, (vh - totalCompositionHeight) / 2);
+
+          const targetX = vw / 2;
+          const targetY = compositionTop + targetMapHeightPx / 2;
+          const contentTopPx = compositionTop + targetMapHeightPx + gap;
+
+          rootStyle.setProperty('--content-top', `${Math.round(contentTopPx)}px`);
+          moveBoliviaMapTo(targetX, targetY, targetMapHeightPx);
+          return;
+        }
+
+        if (currentStage === 'level') {
+          const hasSection = Boolean(currentSection);
+
+          /* Móvil (< 768px): Mapa centrado arriba + botones orbitales debajo + panel sin solapamiento */
+          if (vw < 768) {
+            const topHeaderH = 62;
+            const mapH = hasSection
+              ? Math.max(88, Math.min(115, vh * 0.145))
+              : Math.max(125, Math.min(168, vh * 0.215));
+            const hubCx = vw / 2;
+            const hubCy = topHeaderH + (hasSection ? 12 : 20) + mapH / 2;
+            const gridTop = Math.round(hubCy + mapH / 2 + (hasSection ? 12 : 22));
+            const detailTop = gridTop + 98;
+
+            rootStyle.setProperty('--hub-cx', `${Math.round(hubCx)}px`);
+            rootStyle.setProperty('--hub-cy', `${Math.round(hubCy)}px`);
+            rootStyle.setProperty('--halo-size', `${Math.round(mapH * 1.42)}px`);
+            rootStyle.setProperty('--mobile-grid-top', `${gridTop}px`);
+            rootStyle.setProperty('--mobile-detail-top', `${detailTop}px`);
+
+            moveBoliviaMapTo(hubCx, hubCy, mapH);
+            return;
+          }
+
+          /* Escritorio y Tablet (>= 768px): Órbita radial de 4 cuadrantes alrededor del mapa */
+          let hubCx = vw / 2;
+          let hubCy = vh * 0.52;
+          let mapH = Math.min(245, Math.max(195, vh * 0.27));
+          let rx = Math.min(255, Math.max(185, vw * 0.19));
+          let ry = Math.min(142, Math.max(104, vh * 0.155));
+
+          if (hasSection && vw >= 1080) {
+            /* En escritorio ancho, desplaza suavemente la constelación a la izquierda para dar aire al panel derecho */
+            const detailWidth = Math.min(470, vw * 0.41);
+            const rightMargin = Math.max(24, Math.min(64, vw * 0.045));
+            const availableLeftWidth = vw - detailWidth - rightMargin - 24;
+            hubCx = Math.max(280, availableLeftWidth * 0.52);
+            hubCy = vh * 0.53;
+            mapH = Math.min(220, Math.max(175, vh * 0.245));
+            rx = Math.min(215, Math.max(162, availableLeftWidth * 0.29));
+            ry = Math.min(132, Math.max(98, vh * 0.145));
+          } else if (hasSection && vw < 1080) {
+            /* En tablet con detalle inferior abierto, sube ligeramente la órbita */
+            hubCy = Math.max(205, vh * 0.34);
+            mapH = Math.min(175, Math.max(135, vh * 0.19));
+            rx = Math.min(210, Math.max(165, vw * 0.23));
+            ry = Math.min(96, Math.max(76, vh * 0.105));
+          }
+
+          rootStyle.setProperty('--hub-cx', `${Math.round(hubCx)}px`);
+          rootStyle.setProperty('--hub-cy', `${Math.round(hubCy)}px`);
+          rootStyle.setProperty('--orbit-rx', `${Math.round(rx)}px`);
+          rootStyle.setProperty('--orbit-ry', `${Math.round(ry)}px`);
+          rootStyle.setProperty('--halo-size', `${Math.round(mapH * 1.46)}px`);
+
+          /* Actualizar coordenadas de las líneas conectoras radiales */
+          spokes.reuniones.setAttribute('x2', (-rx).toFixed(1));
+          spokes.reuniones.setAttribute('y2', (-ry).toFixed(1));
+          spokes.compromisos.setAttribute('x2', rx.toFixed(1));
+          spokes.compromisos.setAttribute('y2', (-ry).toFixed(1));
+          spokes.resultados.setAttribute('x2', (-rx).toFixed(1));
+          spokes.resultados.setAttribute('y2', ry.toFixed(1));
+          spokes.actividades.setAttribute('x2', rx.toFixed(1));
+          spokes.actividades.setAttribute('y2', ry.toFixed(1));
+
+          moveBoliviaMapTo(hubCx, hubCy, mapH);
+        }
+      }
+
+      /* ========================================================================
+         TRANSICIONES DE FLUJO INTERACTIVO
+         ======================================================================== */
+      function activateSelectorFromInitial() {
+        if (currentStage !== 'initial') return;
+        currentStage = 'selector';
         clearTimers();
 
-        computeAndApplyMapTransform();
+        updateStageGeometry();
         body.classList.add('is-active');
 
-        /* Aparición escalonada de textos y botones cuando el mapa se estabiliza */
         timers.push(
           setTimeout(() => {
             body.classList.add('show-content');
           }, 980)
         );
 
-        /* Ocultar completamente del flujo puntero/visibilidad los elementos dispersados e iniciar latido */
         timers.push(
           setTimeout(() => {
             body.classList.add('dispersed-hidden', 'is-pulsing');
@@ -1150,22 +2608,82 @@
         );
       }
 
-      function resetExperience() {
-        if (!isActive) return;
-        isActive = false;
-        selectedLevel = null;
+      function enterLevelMode(levelCode) {
+        const meta = LEVELS_META[levelCode];
+        if (!meta) return;
+
+        clearTimers();
+        currentStage = 'level';
+        currentLevel = levelCode;
+        currentSection = null;
+
+        /* Limpiar eje activo previo */
+        clearActiveSectionUI();
+
+        /* Configurar identidad visual del nivel seleccionado */
+        body.setAttribute('data-level', levelCode);
+        badgeAcronym.textContent = meta.code;
+        badgeFullname.textContent = meta.name;
+
+        body.classList.remove('is-orbit-settled');
+        body.classList.add('is-level-transition', 'is-level-mode', 'dispersed-hidden', 'is-pulsing');
+        updateStageGeometry();
+
+        timers.push(
+          setTimeout(() => {
+            body.classList.add('is-orbit-settled');
+          }, 950)
+        );
+
+        window.dispatchEvent(
+          new CustomEvent('agenda5050:select-level', {
+            detail: { level: meta.code, fullname: meta.name }
+          })
+        );
+      }
+
+      function returnToLevelSelector() {
+        if (currentStage !== 'level') return;
         clearTimers();
 
-        govButtons.forEach((btn) => {
-          btn.classList.remove('is-selected');
-          btn.setAttribute('aria-pressed', 'false');
-        });
+        currentStage = 'selector';
+        currentLevel = null;
+        currentSection = null;
+
+        clearActiveSectionUI();
         meaningPill.classList.remove('is-visible');
         meaningPill.innerHTML = '';
 
-        body.classList.remove('show-content', 'is-pulsing', 'dispersed-hidden');
+        body.classList.remove('is-level-mode', 'has-active-section', 'is-orbit-settled');
+        body.removeAttribute('data-level');
+        body.classList.add('show-content', 'is-level-transition');
 
-        /* Pequeño frame para permitir que visibility se restaure antes de animar de regreso */
+        updateStageGeometry();
+      }
+
+      function resetToInitialIsologo() {
+        if (currentStage === 'initial') return;
+        clearTimers();
+
+        currentStage = 'initial';
+        currentLevel = null;
+        currentSection = null;
+
+        clearActiveSectionUI();
+        meaningPill.classList.remove('is-visible');
+        meaningPill.innerHTML = '';
+
+        body.classList.remove(
+          'show-content',
+          'is-level-mode',
+          'has-active-section',
+          'is-orbit-settled',
+          'is-pulsing',
+          'dispersed-hidden',
+          'is-level-transition'
+        );
+        body.removeAttribute('data-level');
+
         requestAnimationFrame(() => {
           rootStyle.setProperty('--map-tx', '0px');
           rootStyle.setProperty('--map-ty', '0px');
@@ -1174,88 +2692,182 @@
         });
       }
 
-      /* Eventos del Isologo (Clic + Teclado accesible) */
-      trigger.addEventListener('click', activateExperience);
+      /* ========================================================================
+         SELECCIÓN DE EJE ORBITAL Y RENDERIZADO DEL PANEL DE DETALLE
+         ======================================================================== */
+      function clearActiveSectionUI() {
+        orbitalButtons.forEach((btn) => {
+          btn.classList.remove('is-active-axis');
+          btn.setAttribute('aria-pressed', 'false');
+        });
+        Object.values(spokes).forEach((line) => line.classList.remove('is-highlighted'));
+        body.classList.remove('has-active-section');
+      }
+
+      function selectOrbitalSection(sectionKey) {
+        if (!currentLevel || !SECTIONS_META[sectionKey]) return;
+
+        /* Si hace clic nuevamente en el mismo eje activo, permite contraer el panel */
+        if (currentSection === sectionKey) {
+          currentSection = null;
+          clearActiveSectionUI();
+          updateStageGeometry();
+          return;
+        }
+
+        currentSection = sectionKey;
+        const levelMeta = LEVELS_META[currentLevel];
+        const sectionMeta = SECTIONS_META[sectionKey];
+        const record = AGENDA_DATA[currentLevel][sectionKey];
+
+        /* Estado visual en los botones orbitales y radio conector */
+        orbitalButtons.forEach((btn) => {
+          const active = btn.dataset.section === sectionKey;
+          btn.classList.toggle('is-active-axis', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        Object.entries(spokes).forEach(([key, line]) => {
+          line.classList.toggle('is-highlighted', key === sectionKey);
+        });
+
+        /* Poblar datos estructurados de [nivelDeGobierno][seccion] */
+        detailLevelTag.textContent = levelMeta.code;
+        detailIconBox.innerHTML = sectionMeta.iconSvg;
+        detailTitle.textContent = sectionMeta.title;
+        detailLevelFullname.textContent = levelMeta.name;
+        detailSummary.textContent = record.summary;
+        detailDataPath.textContent = `AGENDA_DATA["${currentLevel}"]["${sectionKey}"]`;
+
+        detailMetrics.innerHTML = record.metrics
+          .map(
+            (m) => `
+              <div class="metric-card">
+                <div class="metric-value">${m.value}</div>
+                <div class="metric-label">${m.label}</div>
+              </div>
+            `
+          )
+          .join('');
+
+        detailList.innerHTML = record.items
+          .map(
+            (item) => `
+              <li class="detail-item">
+                <div>
+                  <div class="detail-item-title">${item.title}</div>
+                  <div class="detail-item-meta">${item.meta}</div>
+                </div>
+                <span class="detail-item-status">${item.status}</span>
+              </li>
+            `
+          )
+          .join('');
+
+        body.classList.add('has-active-section');
+        updateStageGeometry();
+
+        window.dispatchEvent(
+          new CustomEvent('agenda5050:select-section', {
+            detail: {
+              level: currentLevel,
+              levelName: levelMeta.name,
+              section: sectionKey,
+              sectionTitle: sectionMeta.title,
+              data: record
+            }
+          })
+        );
+      }
+
+      /* ========================================================================
+         EVENT LISTENERS
+         ======================================================================== */
+      trigger.addEventListener('click', activateSelectorFromInitial);
       trigger.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          activateExperience();
+          activateSelectorFromInitial();
         }
       });
 
-      /* Botón Reiniciar / Volver al inicio */
-      resetBtn.addEventListener('click', resetExperience);
+      resetBtn.addEventListener('click', resetToInitialIsologo);
+      changeLevelBtn.addEventListener('click', returnToLevelSelector);
 
-      /* Interacción con los 4 Botones de Nivel de Gobierno */
-      function updateMeaningDisplay(acronym, fullname, prefix) {
+      detailCloseBtn.addEventListener('click', () => {
+        currentSection = null;
+        clearActiveSectionUI();
+        updateStageGeometry();
+      });
+
+      /* Hover y Clic en los 4 botones de Nivel de Gobierno (GAD, GAM, GAR, GAIOC) */
+      function updateMeaningDisplay(acronym, fullname) {
         if (!acronym || !fullname) {
           meaningPill.classList.remove('is-visible');
           return;
         }
-        meaningPill.innerHTML = `${prefix ? prefix + ' ' : ''}<strong>${acronym}</strong> · ${fullname}`;
+        meaningPill.innerHTML = `<strong>${acronym}</strong> · ${fullname}`;
         meaningPill.classList.add('is-visible');
       }
 
       govButtons.forEach((btn) => {
-        btn.setAttribute('aria-pressed', 'false');
         const level = btn.dataset.level;
         const fullname = btn.dataset.fullname;
 
-        btn.addEventListener('mouseenter', () => {
-          if (!selectedLevel) {
-            updateMeaningDisplay(level, fullname, '');
-          }
-        });
+        btn.addEventListener('mouseenter', () => updateMeaningDisplay(level, fullname));
+        btn.addEventListener('focus', () => updateMeaningDisplay(level, fullname));
+        btn.addEventListener('mouseleave', () => meaningPill.classList.remove('is-visible'));
+        btn.addEventListener('blur', () => meaningPill.classList.remove('is-visible'));
 
-        btn.addEventListener('focus', () => {
-          if (!selectedLevel) {
-            updateMeaningDisplay(level, fullname, '');
+        btn.addEventListener('click', () => {
+          enterLevelMode(level);
+        });
+      });
+
+      /* Hover y Clic en los 4 botones circulares orbitales */
+      orbitalButtons.forEach((btn) => {
+        const sectionKey = btn.dataset.section;
+
+        btn.addEventListener('mouseenter', () => {
+          if (!currentSection && spokes[sectionKey]) {
+            spokes[sectionKey].classList.add('is-highlighted');
           }
         });
 
         btn.addEventListener('mouseleave', () => {
-          if (!selectedLevel) {
-            meaningPill.classList.remove('is-visible');
-          } else {
-            updateMeaningDisplay(selectedLevel.level, selectedLevel.fullname, 'Nivel seleccionado:');
-          }
-        });
-
-        btn.addEventListener('blur', () => {
-          if (!selectedLevel) {
-            meaningPill.classList.remove('is-visible');
-          } else {
-            updateMeaningDisplay(selectedLevel.level, selectedLevel.fullname, 'Nivel seleccionado:');
+          if (currentSection !== sectionKey && spokes[sectionKey]) {
+            spokes[sectionKey].classList.remove('is-highlighted');
           }
         });
 
         btn.addEventListener('click', () => {
-          selectedLevel = { level, fullname };
-          govButtons.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle('is-selected', active);
-            b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          });
-          updateMeaningDisplay(level, fullname, 'Nivel seleccionado:');
-
-          /* Evento personalizado listo para conectar rutas o módulos externos */
-          window.dispatchEvent(
-            new CustomEvent('agenda5050:select-level', {
-              detail: { level, fullname }
-            })
-          );
+          selectOrbitalSection(sectionKey);
         });
       });
 
-      /* Recalcular geometría de forma fluida y sin parpadeos en redimensionado / rotación móvil */
+      /* Navegación intuitiva con tecla Escape */
+      window.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (currentStage === 'level' && currentSection) {
+          currentSection = null;
+          clearActiveSectionUI();
+          updateStageGeometry();
+        } else if (currentStage === 'level') {
+          returnToLevelSelector();
+        } else if (currentStage === 'selector') {
+          resetToInitialIsologo();
+        }
+      });
+
+      /* Recalcular geometría al redimensionar o rotar dispositivo */
       let resizeRaf = null;
       let resizeEndTimer = null;
       window.addEventListener('resize', () => {
-        if (!isActive) return;
+        if (currentStage === 'initial') return;
         body.classList.add('is-resizing');
         if (resizeRaf) cancelAnimationFrame(resizeRaf);
         resizeRaf = requestAnimationFrame(() => {
-          computeAndApplyMapTransform();
+          updateStageGeometry();
         });
         clearTimeout(resizeEndTimer);
         resizeEndTimer = setTimeout(() => {
