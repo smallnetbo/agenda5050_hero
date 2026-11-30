@@ -73,24 +73,32 @@
       code: 'GAD',
       name: 'Gobierno Autónomo Departamental',
       shortContext: '9 Gobernaciones Departamentales',
+      territorialLabel: 'Vista territorial: 9 Departamentos',
+      holoColor: '#F7B928',
       accent: '#D92738'
     },
     GAM: {
       code: 'GAM',
       name: 'Gobierno Autónomo Municipal',
       shortContext: 'Sistema Asociativo y Gobiernos Municipales',
+      territorialLabel: 'Vista territorial: División Municipal',
+      holoColor: '#8CD84E',
       accent: '#18A54B'
     },
     GAR: {
       code: 'GAR',
       name: 'Gobierno Autónomo Regional',
       shortContext: 'Autonomía Regional del Gran Chaco',
+      territorialLabel: 'Vista territorial: Región Autónoma del Gran Chaco',
+      holoColor: '#47C1B5',
       accent: '#F7B928'
     },
     GAIOC: {
       code: 'GAIOC',
       name: 'Gobierno Autónomo Indígena Originario Campesino',
       shortContext: 'Gobiernos Indígenas Constituidos y en Conversión',
+      territorialLabel: 'Vista territorial: Territorios Indígena Originario Campesinos',
+      holoColor: '#F59326',
       accent: '#C69C43'
     }
   };
