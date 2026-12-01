@@ -59,6 +59,14 @@
     }
 
     /* Identidad cromática de UI por Nivel de Gobierno */
+    body[data-level="NCE"] {
+      --level-accent: #C69C43;
+      --level-accent-soft: rgba(198, 156, 67, 0.12);
+      --level-accent-border: rgba(198, 156, 67, 0.42);
+      --level-accent-glow: rgba(198, 156, 67, 0.28);
+      --level-on-accent: #FFFFFF;
+    }
+
     body[data-level="GAD"] {
       --level-accent: #D92738;
       --level-accent-soft: rgba(217, 39, 56, 0.09);
@@ -84,14 +92,20 @@
     }
 
     body[data-level="GAIOC"] {
-      --level-accent: #C69C43;
-      --level-accent-soft: rgba(198, 156, 67, 0.12);
-      --level-accent-border: rgba(198, 156, 67, 0.40);
-      --level-accent-glow: rgba(198, 156, 67, 0.28);
+      --level-accent: #F59326;
+      --level-accent-soft: rgba(245, 147, 38, 0.12);
+      --level-accent-border: rgba(245, 147, 38, 0.42);
+      --level-accent-glow: rgba(245, 147, 38, 0.28);
       --level-on-accent: #FFFFFF;
     }
 
     /* Resplandor Holográfico (drop-shadow) sincronizado con cada Mapa Territorial SVG */
+    body[data-holo-map="NCE"] {
+      --map-glow-rest: rgba(198, 156, 67, 0.38);
+      --map-glow-peak-1: rgba(216, 178, 92, 0.82);
+      --map-glow-peak-2: rgba(217, 39, 56, 0.26);
+      --holo-tag-color: var(--gold);
+    }
     body[data-holo-map="GAD"] {
       --map-glow-rest: rgba(247, 185, 40, 0.34);
       --map-glow-peak-1: rgba(247, 185, 40, 0.76);
@@ -449,11 +463,18 @@
       transform-origin: 99.935px 96.965px;
       transition:
         opacity 0.35s var(--ease-out-expo),
+        transform 0.40s var(--ease-out-expo),
         fill 0.35s ease;
     }
 
-    body[data-holo-map] #bolivia-path {
+    body[data-holo-map]:not([data-holo-map="NCE"]) #bolivia-path {
       opacity: 0.08;
+    }
+
+    body[data-holo-map="NCE"] #bolivia-path {
+      opacity: 1;
+      fill: var(--gold-light);
+      transform: scale(1.025);
     }
 
     .holo-layer-wrap {
@@ -704,7 +725,7 @@
       left: 50%;
       top: var(--content-top);
       transform: translateX(-50%);
-      width: min(92vw, 880px);
+      width: min(94vw, 940px);
       z-index: 20;
       text-align: center;
       pointer-events: none;
@@ -785,9 +806,9 @@
 
     .gov-selector {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      max-width: 780px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
@@ -797,7 +818,7 @@
       background-color: var(--bg-pure);
       border: 2px solid var(--gold);
       border-radius: 999px;
-      padding: 13px 20px;
+      padding: 13px 16px;
       cursor: pointer;
       font-family: inherit;
       display: flex;
@@ -823,6 +844,7 @@
       transition: transform 0.35s var(--ease-out-expo), background-color 0.35s ease;
     }
 
+    .gov-btn[data-level="NCE"] .gov-dot { background-color: var(--gold); }
     .gov-btn[data-level="GAD"] .gov-dot { background-color: var(--holo-gad); }
     .gov-btn[data-level="GAM"] .gov-dot { background-color: var(--holo-gam); }
     .gov-btn[data-level="GAR"] .gov-dot { background-color: var(--holo-gar); }
@@ -2117,13 +2139,18 @@
       }
 
       .gov-selector {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 11px;
-        max-width: 440px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        max-width: 460px;
       }
 
       .gov-btn {
-        padding: 12px 16px;
+        flex: 1 1 calc(50% - 10px);
+        max-width: calc(50% - 5px);
+        min-width: 130px;
+        padding: 12px 14px;
       }
 
       .gov-tooltip {
@@ -2976,6 +3003,20 @@
         <button
           type="button"
           class="gov-btn"
+          data-level="NCE"
+          data-fullname="Nivel Central del Estado"
+          aria-describedby="tooltip-nce"
+        >
+          <span class="gov-dot" aria-hidden="true"></span>
+          <span class="gov-acronym">NCE</span>
+          <span id="tooltip-nce" class="gov-tooltip" role="tooltip">
+            Nivel Central del Estado
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="gov-btn"
           data-level="GAD"
           data-fullname="Gobierno Autónomo Departamental"
           aria-describedby="tooltip-gad"
@@ -3163,6 +3204,7 @@
 
             <div class="detail-header-Controls">
               <div class="quick-level-pills" role="group" aria-label="Cambiar rápidamente de nivel de gobierno">
+                <button type="button" class="quick-level-btn" data-quick-level="NCE" title="Nivel Central del Estado">NCE</button>
                 <button type="button" class="quick-level-btn" data-quick-level="GAD" title="Gobierno Autónomo Departamental">GAD</button>
                 <button type="button" class="quick-level-btn" data-quick-level="GAM" title="Gobierno Autónomo Municipal">GAM</button>
                 <button type="button" class="quick-level-btn" data-quick-level="GAR" title="Gobierno Autónomo Regional">GAR</button>

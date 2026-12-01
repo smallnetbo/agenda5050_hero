@@ -23,6 +23,14 @@
   'use strict';
 
   const LEVELS_META = {
+    NCE: {
+      code: 'NCE',
+      name: 'Nivel Central del Estado',
+      shortContext: 'Órgano Ejecutivo Nacional y Ministerios · Articulación con ETA',
+      territorialLabel: 'Vista territorial: Nivel Central del Estado · Alcance Nacional',
+      holoColor: '#C69C43',
+      accent: '#C69C43'
+    },
     GAD: {
       code: 'GAD',
       name: 'Gobierno Autónomo Departamental',
@@ -53,7 +61,7 @@
       shortContext: 'Coordinadora Nacional de Autonomías Indígena Originario Campesinas (CONAIOC)',
       territorialLabel: 'Vista territorial: Territorios Indígena Originario Campesinos',
       holoColor: '#F59326',
-      accent: '#C69C43'
+      accent: '#F59326'
     }
   };
 
@@ -616,18 +624,21 @@
       docRef: `Compromisos.docx · Tabla ${levelCode}`
     }));
 
-    const nceRows = COMMITMENTS_DOCX.NCE.filter((r) => r.levels.includes(levelCode)).map((r) => ({
-      id: `#${String(r.num).padStart(2, '0')} · ${r.tematica}`,
-      tematica: r.tematica,
-      title: r.entregable,
-      subtitle: `Temática: ${r.tematica}`,
-      responsible: r.quienes,
-      date: 'Nivel Central del Estado (NCE ↔ ETA)',
-      status: r.estado,
-      tone: r.tone,
-      progress: r.progress,
-      docRef: 'Compromisos.docx · Tabla NCE'
-    }));
+    const nceRows =
+      levelCode === 'NCE'
+        ? []
+        : COMMITMENTS_DOCX.NCE.filter((r) => r.levels.includes(levelCode)).map((r) => ({
+            id: `#${String(r.num).padStart(2, '0')} · ${r.tematica}`,
+            tematica: r.tematica,
+            title: r.entregable,
+            subtitle: `Temática: ${r.tematica}`,
+            responsible: r.quienes,
+            date: 'Nivel Central del Estado (NCE ↔ ETA)',
+            status: r.estado,
+            tone: r.tone,
+            progress: r.progress,
+            docRef: 'Compromisos.docx · Tabla NCE'
+          }));
 
     const jointRows = COMMITMENTS_DOCX.CONJUNTOS.map((r) => ({
       id: `#${String(r.num).padStart(2, '0')} · ${r.tematica}`,
@@ -645,12 +656,227 @@
     return [...directRows, ...nceRows, ...jointRows];
   }
 
+  const nceCommitments = buildLevelCommitments('NCE', 'Compromiso directo · Tabla NCE');
   const gadCommitments = buildLevelCommitments('GAD', 'Compromiso directo · Tabla GAD');
   const gamCommitments = buildLevelCommitments('GAM', 'Compromiso directo · Tabla AMB / FAM / AMDE');
   const garCommitments = buildLevelCommitments('GAR', 'Compromiso directo · Tabla 2.6 GAR Gran Chaco');
   const gaiocCommitments = buildLevelCommitments('GAIOC', 'Compromiso directo · Tabla CONAIOC');
 
   const AGENDA_5050_DATA = {
+    /* ========================================================================
+       0. NCE — NIVEL CENTRAL DEL ESTADO
+       ======================================================================== */
+    NCE: {
+      reuniones: {
+        sectionTitle: 'Encuentros Nacionales Conducidos por el Nivel Central del Estado',
+        subtitle: 'Articulación del Órgano Ejecutivo y Ministerios con todas las Entidades Territoriales Autónomas',
+        executiveSummary:
+          'Despliegue de diálogo nacional liderado por la Presidencia del Estado, Ministerio de la Presidencia, MEFP, Viceministerio de Autonomías y Tierras y el SEA con las 9 Gobernaciones, el Sistema Asociativo Municipal, la CONAIOC y el GAR Gran Chaco.',
+        metrics: [
+          { label: 'Acuerdos nacionales', value: '001 y 002', helper: 'Sucre (GAD) y Capitales + El Alto (GAM)', tone: 'verde' },
+          { label: 'Mesas con todas las ETA', value: '9 hitos', helper: 'Sucre, La Paz, Vinto, Cobija y Yacuiba', tone: 'dorado' },
+          { label: 'Cronograma público', value: 'Continuo', helper: 'Compromiso #08 activo con las ETA', tone: 'verde' }
+        ],
+        items: [
+          {
+            id: 'NCE-REU-01',
+            title: 'Firma del Acuerdo N° 001/2026 en la Casa de la Libertad (Sucre) con los 9 Gobernadores',
+            subtitle: 'Apertura histórica de la Agenda 50/50 sobre autonomía fiscal, alivio financiero y competencias',
+            responsible: 'Presidente Rodrigo Paz Pereira + Gabinete Ministerial + 9 GAD',
+            date: '05/08/2026',
+            status: 'Cumplido',
+            tone: 'verde',
+            docRef: 'Acuerdo N° 001/2026 - Agenda 50/50'
+          },
+          {
+            id: 'NCE-REU-02',
+            title: 'Encuentros y Mesas Técnicas del Ejecutivo Nacional con la FAM-Bolivia y las AMDEs',
+            subtitle: 'Sesiones en La Paz y Casa Grande del Pueblo sobre ejes autonómico, económico e hidrocarburífero',
+            responsible: 'Presidente del Estado + Min. Presidencia + MEFP + VAT + SEA + FAM',
+            date: '27/08, 09/09 y 23/09/2026',
+            status: 'Cumplido',
+            tone: 'verde',
+            docRef: 'Actas SAM – Gobierno Nacional (Ago–Sep 2026)'
+          },
+          {
+            id: 'NCE-REU-03',
+            title: 'Encuentro Técnico entre el Viceministerio de Autonomías y Tierras, el SEA y la CONAIOC en Vinto',
+            subtitle: 'Construcción de hoja de ruta con los 9 GAIOC consolidados y territorios en conversión',
+            responsible: 'Viceministerio de Autonomías y Tierras + SEA + CONAIOC',
+            date: '12/09/2026',
+            status: 'Cumplido',
+            tone: 'verde',
+            docRef: 'Acta Oficial VAT – CONAIOC (12/09/2026)'
+          },
+          {
+            id: 'NCE-REU-04',
+            title: 'Firma del Acuerdo N° 002/2026 con Alcaldes de Ciudades Capitales y El Alto (AMB)',
+            subtitle: 'Pacto de tres ejes estratégicos para modernizar la gestión y finanzas municipales',
+            responsible: 'Presidente del Estado + Min. Presidencia + Alcaldes AMB',
+            date: '29/09/2026',
+            status: 'Cumplido',
+            tone: 'verde',
+            docRef: 'Acuerdo N° 002/2026 - Agenda 50/50'
+          },
+          {
+            id: 'NCE-REU-05',
+            title: 'Plenarias Territoriales de Seguimiento: Cobija (GAD), Yacuiba (GAR Gran Chaco) y La Paz (SAM)',
+            subtitle: 'Evaluación de avances del Acuerdo 001, propuesta de 4 ejes del GAR y acta de 4 pilares municipales',
+            responsible: 'Min. Presidencia + MEFP + Min. Hidrocarburos + VAT + SEA + ETA',
+            date: '12/10, 06/11 y 16/11/2026',
+            status: 'Cumplido',
+            tone: 'verde',
+            docRef: 'Actas de Cobija, Yacuiba y SAM (Oct–Nov 2026)'
+          }
+        ],
+        sourceRef: {
+          document: 'Registro Nacional de Actas y Acuerdos Intergubernamentales 2026',
+          code: 'REG-NCE-5050',
+          entity: 'Ministerio de la Presidencia · Viceministerio de Autonomías · SEA',
+          updatedAt: 'Noviembre 2026'
+        }
+      },
+
+      compromisos: {
+        sectionTitle: 'Compromisos Oficiales — Nivel Central del Estado (NCE)',
+        subtitle: '32 compromisos directos de la Tabla NCE + 2 Compromisos Conjuntos (Compromisos.docx)',
+        executiveSummary:
+          'Transcripción literal e íntegra de los 32 compromisos de la primera tabla de Compromisos.docx ("Nivel Central del Estado (NCE). Algunos compromisos involucran la participación de las Entidades Territoriales Autónomas (ETA)") más los 2 compromisos conjuntos.',
+        metrics: [
+          { label: 'Tabla NCE (directos)', value: '32', helper: '6 cumplidos · 8 en proceso · 6 prog./cont. · 12 sin plazo', tone: 'dorado' },
+          { label: 'Compromisos cumplidos', value: '6', helper: 'Ley 154, Ley 699, PRFT, Condic., Techo 2027, Diésel', tone: 'verde' },
+          { label: 'Total vista NCE', value: String(nceCommitments.length), helper: '32 Tabla NCE + 2 Conjuntos', tone: 'amarillo' }
+        ],
+        items: nceCommitments,
+        sourceRef: {
+          document: 'Compromisos.docx — Tabla Nivel Central del Estado (NCE) y Conjuntos',
+          code: 'COMPROMISOS-DOCX-NCE',
+          entity: 'Presidencia · MEFP · Min. Hidrocarburos · Min. Salud · Min. Gobierno · VAT · SEA',
+          updatedAt: 'Noviembre 2026'
+        }
+      },
+
+      resultados: {
+        sectionTitle: 'Resultados Obtenidos y Normativa Nacional Promulgada (NCE)',
+        subtitle: 'Leyes, Decretos Supremos, anteproyectos concluidos y plataformas de datos abiertos',
+        executiveSummary:
+          'Entregables ya cumplidos por el Nivel Central del Estado: promulgación de las Leyes N° 1755, 1763 y 1771, aprobación de los Decretos Supremos N° 5686 (PRFT), 5716 (mitigación diésel) y 5738 (bachiller digital), anteproyectos de Ley 154 y 699, y puesta en línea del CEDIA.',
+        metrics: [
+          { label: 'Leyes y DS vigentes', value: '6 normas', helper: 'Leyes 1755, 1763, 1771 · DS 5686, 5716, 5738', tone: 'verde' },
+          { label: 'Compromisos cumplidos NCE', value: '6 / 32', helper: 'Filas #6, #11, #16, #18, #21 y #26', tone: 'verde' },
+          { label: 'Datos abiertos', value: '3 portales', helper: 'Agenda 50/50, CEDIA y Presupuesto Abierto', tone: 'dorado' }
+        ],
+        items: [
+          {
+            id: 'LEYES-1755-1763-1771',
+            title: 'Promulgación de las Leyes N° 1755 (PGE 2026), N° 1763 (Reforma Ley 492) y N° 1771 (Obligaciones Públicas)',
+            subtitle: 'Inyección de liquidez a ETAs, destrabe de convenios concurrentes y absorción nacional de Bs. 228M en prediarios y vacunación',
+            responsible: 'Órgano Ejecutivo + Asamblea Legislativa Plurinacional',
+            date: 'Jul – Sep 2026',
+            status: 'Cumplido',
+            tone: 'verde',
+            docRef: 'Gaceta Oficial de Bolivia (Leyes 1755, 1763 y 1771)'
+          },
+          {
+            id: 'DS-5686-5738-5716',
+            title: 'Aprobación de los D.S. N° 5686 (PRFT), D.S. N° 5738 (Diploma Digital) y Normativa de Mitigación Diésel (#26)',
+            subtitle: 'Saneamiento financiero territorial, ahorro de Bs. 48M a gobernaciones y protección de obras públicas municipales',
+            responsible: 'Órgano Ejecutivo + MEFP',
+            date: 'Ago – Oct 2026',
+            status: 'Cumplido',
+            tone: 'verde',
+            docRef: 'Compromisos.docx #16 y #26 · D.S. 5686 y 5738'
+          },
+          {
+            id: 'PL-154-699-COND',
+            title: 'Proyectos de Ley N° 154 (#6) y Ley N° 699 (#11), Informe de Condicionalidades (#18) e Incremento Techo 2027 (#21)',
+            subtitle: 'Cuatro hitos estructurales de la tabla NCE concluidos junto a las entidades autonómicas',
+            responsible: 'MEFP + Min. RREE + Min. Presidencia + SEA + ETA',
+            date: 'Cumplidos · 2026',
+            status: 'Cumplido',
+            tone: 'verde',
+            docRef: 'Compromisos.docx · Filas #6, #11, #18 y #21'
+          },
+          {
+            id: 'CEDIA-PORTALES',
+            title: 'Puesta en marcha del Centro de Datos Autonómicos (CEDIA) y Reportes Fiscales Periódicos (#7)',
+            subtitle: 'Portales activos: agenda50-50.sea.gob.bo, cedia.sea.gob.bo y abierto.economiayfinanzas.gob.bo',
+            responsible: 'MEFP + Servicio Estatal de Autonomías (SEA)',
+            date: 'Continuo · 2026',
+            status: 'Continuo',
+            tone: 'dorado',
+            docRef: 'Compromisos.docx · Fila #7'
+          }
+        ],
+        sourceRef: {
+          document: 'Trazabilidad Ejecutiva del Nivel Central — Compromisos.docx',
+          code: 'RES-NCE-DOCX',
+          entity: 'Ministerio de la Presidencia · MEFP · SEA',
+          updatedAt: 'Noviembre 2026'
+        }
+      },
+
+      proximasActividades: {
+        sectionTitle: 'Próximas Actividades y Agenda Ministerial (NCE)',
+        subtitle: 'Mesas sectoriales programadas, proyectos de ley en proceso y convocatoria al CNA',
+        executiveSummary:
+          'Hoja de ruta ejecutiva del Nivel Central: conducción de las mesas de Salud (#27–#29) y Seguridad Ciudadana (#30), cierre técnico sobre devolución FPIEEH (#1, #4), redacción de la Ley Especial de Coparticipación (#24), respaldo jurídico a la Agenda 50/50 (#32) y convocatoria al CNA (#31).',
+        metrics: [
+          { label: 'Compromisos en proceso', value: '8', helper: 'FPIEEH, APP, Fórmula, Gasto, LMAD, Inst., Pacto', tone: 'amarillo' },
+          { label: 'Mesas Noviembre 2026', value: '4 mesas', helper: 'Min. Salud (#27-#29) y Min. Gobierno (#30)', tone: 'dorado' },
+          { label: 'Vigencia régimen 50/50', value: '01/01/2027', helper: 'Meta estructural gestión 2027', tone: 'verde' }
+        ],
+        items: [
+          {
+            id: 'NCE-ACT-01',
+            title: 'Mesas Ministeriales de Salud (Cajas #27, Ítems #28, SUS #29) y Seguridad Ciudadana / ITV (#30)',
+            subtitle: 'Ejecución de las cuatro mesas sectoriales programadas con el Sistema Asociativo Municipal',
+            responsible: 'Min. Salud + Min. Gobierno + GAM',
+            date: 'Noviembre 2026',
+            status: 'Noviembre 2026',
+            tone: 'dorado',
+            docRef: 'Compromisos.docx · Filas #27, #28, #29 y #30'
+          },
+          {
+            id: 'NCE-ACT-02',
+            title: 'Conducción de las 8 Mesas Normativas y Fiscales en Proceso (FPIEEH, Ley APP, Fórmula Fiscal, LMAD y Ley de Coparticipación)',
+            subtitle: 'Articulación técnica interministerial junto a GAD, GAM, CONAIOC y GAR',
+            responsible: 'MEFP + Min. Hidrocarburos + Min. Planificación + VAT + SEA',
+            date: 'En proceso · 2026',
+            status: 'En proceso',
+            tone: 'amarillo',
+            docRef: 'Compromisos.docx · Filas #1, #4, #10, #14, #19, #20, #23 y #24'
+          },
+          {
+            id: 'NCE-ACT-03',
+            title: 'Convocatoria al Consejo Nacional de Autonomías (#31), Consejo Técnico (#55), Marco Jurídico 50/50 (#32) y Gran Acuerdo Nacional (#56)',
+            subtitle: 'Institucionalización plena de los consensos alcanzados entre el NCE y las ETA',
+            responsible: 'Nivel Central del Estado (NCE) + Todas las ETA',
+            date: 'Hitos institucionales',
+            status: 'Programado',
+            tone: 'dorado',
+            docRef: 'Compromisos.docx · Filas #31, #32, #55 y #56'
+          },
+          {
+            id: 'NCE-ACT-04',
+            title: 'Entrada en Vigencia de la Gestión Fiscal 50/50',
+            subtitle: 'Inicio de aplicación progresiva del nuevo esquema de corresponsabilidad y equilibrio fiscal',
+            responsible: 'Estado Plurinacional de Bolivia',
+            date: '01/01/2027',
+            status: 'Meta 2027',
+            tone: 'verde',
+            docRef: 'Hito Meta Oficial Agenda 50/50'
+          }
+        ],
+        sourceRef: {
+          document: 'Compromisos.docx — Nivel Central del Estado (NCE)',
+          code: 'ACT-NCE-DOCX',
+          entity: 'Órgano Ejecutivo Nacional · SEA',
+          updatedAt: 'Noviembre 2026'
+        }
+      }
+    },
+
     /* ========================================================================
        1. GAD — GOBIERNOS AUTÓNOMOS DEPARTAMENTALES
        ======================================================================== */
