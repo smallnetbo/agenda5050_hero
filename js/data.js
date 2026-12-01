@@ -1,78 +1,32 @@
 /**
  * ============================================================================
- * MÓDULO DE DATOS ESTRUCTURADO — AGENDA 50/50 BOLIVIA
+ * MÓDULO DE DATOS REALES — AGENDA 50/50 BOLIVIA
  * Archivo: js/data.js
  *
- * Estructura indexada por [nivelDeGobierno][eje]:
- *   - Niveles: 'GAD' | 'GAM' | 'GAR' | 'GAIOC'
- *   - Ejes:    'reuniones' | 'compromisos' | 'resultados' | 'proximasActividades'
+ * Fuente matriz de Compromisos: Compromisos.docx (56 compromisos oficiales en 6 tablas)
+ *   1. Nivel Central del Estado (NCE) con participación ETA — 32 compromisos
+ *   2. Gobiernos Autónomos Departamentales (GAD) — 4 compromisos directos
+ *   3. AMB (9 GAM capitales + El Alto) — FAM Bolivia — AMDE — 11 compromisos directos
+ *   4. Coordinadora Nacional de Autonomías Indígena Originario Campesinas (CONAIOC) — 4 compromisos directos
+ *   5. 2.6 Gobierno Autónomo Regional del Gran Chaco (GAR) — 3 compromisos directos
+ *   6. Compromisos conjuntos — 2 compromisos
  *
- * ¿DÓNDE CONECTAR DATOS REALES O UNA API EXTERNA?
- *   1. Reemplazo estático directo: Edita el objeto `AGENDA_5050_DATA` más abajo
- *      respetando los tipos documentados en JSDoc.
- *   2. Conexión dinámica vía REST / GraphQL: Activa `useRemoteApi: true` en
- *      `AGENDA_5050_API_CONFIG` y ajusta `endpointBuilder(nivel, eje)` dentro de
- *      `getAgendaSectionData(nivel, eje)` al final de este archivo.
+ * Columnas respetadas literalmente de Compromisos.docx:
+ *   - tematica:     "Temática"
+ *   - title:        "¿Qué debe hacerse? ¿Qué debe entregarse?"
+ *   - responsible:  "¿Quién(es)?"
+ *   - status:       "Estado"
  * ============================================================================
- */
-
-/**
- * @typedef {'GAD' | 'GAM' | 'GAR' | 'GAIOC'} GovernmentLevelCode
- * @typedef {'reuniones' | 'compromisos' | 'resultados' | 'proximasActividades'} OrbitalAxisKey
- * @typedef {'verde' | 'amarillo' | 'rojo' | 'dorado'} InstitutionalTone
- *
- * @typedef {Object} LevelMeta
- * @property {GovernmentLevelCode} code - Sigla oficial del nivel de gobierno
- * @property {string} name - Nombre institucional completo
- * @property {string} shortContext - Descripción territorial breve
- * @property {string} accent - Color institucional asignado dentro de la paleta del isologo
- *
- * @typedef {Object} AxisMeta
- * @property {OrbitalAxisKey} key - Clave programática del eje
- * @property {string} title - Nombre visible del eje
- * @property {string} shortTitle - Etiqueta compacta para navegación móvil
- * @property {string} searchPlaceholder - Texto guía del buscador rápido
- *
- * @typedef {Object} SectionMetric
- * @property {string} label - Nombre del indicador
- * @property {string} value - Cifra o porcentaje destacado
- * @property {string} [helper] - Nota contextual breve
- * @property {InstitutionalTone} [tone] - Acento visual dentro de la paleta oficial
- *
- * @typedef {Object} SectionItem
- * @property {string} id - Código único del registro
- * @property {string} title - Título principal del hito, reunión, compromiso o actividad
- * @property {string} subtitle - Sede, alcance territorial o entidad participante
- * @property {string} date - Fecha realizada, plazo o fecha prevista
- * @property {string} status - Etiqueta de estado (usada también para los filtros rápidos)
- * @property {InstitutionalTone} tone - Semáforo / acento ('verde' | 'amarillo' | 'rojo' | 'dorado')
- * @property {number} [progress] - Porcentaje de avance (0 a 100), opcional (ideal en Compromisos)
- * @property {string} docRef - Referencia documental verificable (acta, convenio, informe, cronograma)
- *
- * @typedef {Object} SourceReference
- * @property {string} document - Nombre del instrumento o fuente matriz
- * @property {string} code - Código institucional de archivo/seguimiento
- * @property {string} entity - Instancia técnica responsable
- * @property {string} updatedAt - Fecha de corte informativo
- *
- * @typedef {Object} AgendaSectionPayload
- * @property {string} sectionTitle - Título contextualizado de la sección
- * @property {string} subtitle - Subtítulo del nivel de gobierno activo
- * @property {string} executiveSummary - Resumen ejecutivo (2 a 3 líneas)
- * @property {SectionMetric[]} metrics - Indicadores visuales clave (3 tarjetas/pills)
- * @property {SectionItem[]} items - Registros detallados filtrables
- * @property {SourceReference} sourceRef - Fuente documental de respaldo
  */
 
 (function (global) {
   'use strict';
 
-  /** @type {Record<GovernmentLevelCode, LevelMeta>} */
   const LEVELS_META = {
     GAD: {
       code: 'GAD',
       name: 'Gobierno Autónomo Departamental',
-      shortContext: '9 Gobernaciones Departamentales',
+      shortContext: '9 Gobernaciones Departamentales · Acuerdo N° 001/2026',
       territorialLabel: 'Vista territorial: 9 Departamentos',
       holoColor: '#F7B928',
       accent: '#D92738'
@@ -80,7 +34,7 @@
     GAM: {
       code: 'GAM',
       name: 'Gobierno Autónomo Municipal',
-      shortContext: 'Sistema Asociativo y Gobiernos Municipales',
+      shortContext: 'AMB (9 GAM capitales + El Alto) — FAM Bolivia — AMDE',
       territorialLabel: 'Vista territorial: División Municipal',
       holoColor: '#8CD84E',
       accent: '#18A54B'
@@ -88,7 +42,7 @@
     GAR: {
       code: 'GAR',
       name: 'Gobierno Autónomo Regional',
-      shortContext: 'Autonomía Regional del Gran Chaco',
+      shortContext: 'Gobierno Autónomo Regional del Gran Chaco (GAR)',
       territorialLabel: 'Vista territorial: Región Autónoma del Gran Chaco',
       holoColor: '#47C1B5',
       accent: '#F7B928'
@@ -96,1022 +50,1379 @@
     GAIOC: {
       code: 'GAIOC',
       name: 'Gobierno Autónomo Indígena Originario Campesino',
-      shortContext: 'Gobiernos Indígenas Constituidos y en Conversión',
+      shortContext: 'Coordinadora Nacional de Autonomías Indígena Originario Campesinas (CONAIOC)',
       territorialLabel: 'Vista territorial: Territorios Indígena Originario Campesinos',
       holoColor: '#F59326',
       accent: '#C69C43'
     }
   };
 
-  /** @type {Record<OrbitalAxisKey, AxisMeta>} */
   const AXES_META = {
     reuniones: {
       key: 'reuniones',
       title: 'Reuniones',
       shortTitle: 'Reuniones',
-      searchPlaceholder: 'Filtrar reuniones por sede, código, temática o acta...'
+      searchPlaceholder: 'Filtrar por sede, fecha, acta o participantes...'
     },
     compromisos: {
       key: 'compromisos',
       title: 'Compromisos',
       shortTitle: 'Compromisos',
-      searchPlaceholder: 'Filtrar compromisos por acuerdo, estado o área...'
+      searchPlaceholder: 'Filtrar por temática, entregable, ¿quién(es)? o estado...'
     },
     resultados: {
       key: 'resultados',
       title: 'Resultados Obtenidos',
       shortTitle: 'Resultados',
-      searchPlaceholder: 'Filtrar logros verificables, indicadores o informes...'
+      searchPlaceholder: 'Filtrar por Ley, Decreto Supremo, diagnóstico o logro...'
     },
     proximasActividades: {
       key: 'proximasActividades',
       title: 'Próximas Actividades',
       shortTitle: 'Actividades',
-      searchPlaceholder: 'Filtrar agenda prevista por fecha, sede o modalidad...'
+      searchPlaceholder: 'Filtrar mesas programadas, convocatorias o hitos...'
     }
   };
 
   /**
    * ==========================================================================
-   * DATOS DE EJEMPLO COHERENTES CON LA AGENDA 50/50 EN BOLIVIA
-   * Indexados estrictamente por AGENDA_5050_DATA[nivel][eje]
+   * TRANSCRIPCIÓN ÍNTEGRA Y LITERAL DE `Compromisos.docx` (56 FILAS EN 6 TABLAS)
    * ==========================================================================
-   * @type {Record<GovernmentLevelCode, Record<OrbitalAxisKey, AgendaSectionPayload>>}
    */
+  const COMMITMENTS_DOCX = {
+    NCE: [
+      {
+        num: 1,
+        tematica: 'Ley N° 767 de Fondo de Promoción a la Inversión en Exploración y Explotación Hidrocarburífera (FPIEEH)',
+        entregable: 'Informe técnico de viabilidad para suspender, devolver o aplicar progresivamente el 12% del FPIEEH a los GAM.',
+        quienes: 'Min. Hidrocarburos + MEFP',
+        estado: 'En proceso',
+        tone: 'amarillo',
+        levels: ['GAM']
+      },
+      {
+        num: 2,
+        tematica: 'Ley N° 767 de Fondo de Promoción a la Inversión en Exploración y Explotación Hidrocarburífera (FPIEEH)',
+        entregable: 'Que en el presupuesto de la gestión 2027 no se aplique el débito del 12%.',
+        quienes: 'Min. Hidrocarburos + MEFP',
+        estado: 'Sin plazo',
+        tone: 'neutro',
+        levels: ['GAM']
+      },
+      {
+        num: 3,
+        tematica: 'Ley N° 767 de Fondo de Promoción a la Inversión en Exploración y Explotación Hidrocarburífera (FPIEEH)',
+        entregable: 'Que a partir de la gestión 2027 se inicie la devolución de la retención del 12% del FPIEEH.',
+        quienes: 'Min. Hidrocarburos + MEFP',
+        estado: 'Sin plazo',
+        tone: 'neutro',
+        levels: ['GAM']
+      },
+      {
+        num: 4,
+        tematica: 'Ley N° 767 de Fondo de Promoción a la Inversión en Exploración y Explotación Hidrocarburífera (FPIEEH)',
+        entregable: 'Elaborar la norma que viabilice la devolución de los recursos de la gestión 2026 esta misma gestión.',
+        quienes: 'MEFP',
+        estado: 'En proceso',
+        tone: 'amarillo',
+        levels: ['GAM']
+      },
+      {
+        num: 5,
+        tematica: 'Ley N° 767 de Fondo de Promoción a la Inversión en Exploración y Explotación Hidrocarburífera (FPIEEH)',
+        entregable: 'Propuesta de modificación de la Ley para mejorar sus balances fiscales y fortalecer su capacidad de acceder a financiamiento multilateral.',
+        quienes: 'Min. Hidrocarburos',
+        estado: 'Sin plazo',
+        tone: 'neutro',
+        levels: ['GAM']
+      },
+      {
+        num: 6,
+        tematica: 'Ley N° 154',
+        entregable: 'Proyecto de Ley que permita a los GAD y GAM crear y modificar impuestos propios.',
+        quienes: 'MEFP + SEA + GAD + GAM',
+        estado: 'Cumplido',
+        tone: 'verde',
+        progress: 100,
+        levels: ['GAD', 'GAM']
+      },
+      {
+        num: 7,
+        tematica: 'Información fiscal',
+        entregable: 'Centro de Datos, sistematización de diagnósticos y reportes periódicos de transferencias, ejecución presupuestaria y techos fiscales para que los GAD y GAM planifiquen.',
+        quienes: 'MEFP + SEA',
+        estado: 'Continuo',
+        tone: 'dorado',
+        levels: ['GAD', 'GAM']
+      },
+      {
+        num: 8,
+        tematica: 'Cronograma de encuentros',
+        entregable: 'Calendario público de reuniones con ETA',
+        quienes: 'Min. Presidencia / SEA',
+        estado: 'Continuo',
+        tone: 'dorado',
+        levels: ['GAD', 'GAM', 'GAR', 'GAIOC']
+      },
+      {
+        num: 9,
+        tematica: 'Reporte único',
+        entregable: 'Norma que elimine la obligación de pedir autorización previa al NCE para que los GAM ejecuten su presupuesto; se reemplaza por reporte de información.',
+        quienes: 'MEFP + GAM',
+        estado: 'Sin plazo',
+        tone: 'neutro',
+        levels: ['GAM']
+      },
+      {
+        num: 10,
+        tematica: 'Ley de Alianzas Público Privadas (APP)',
+        entregable: 'Proyecto de Ley que permita a GAD y GAM asociarse con empresas privadas para obras públicas.',
+        quienes: 'MEFP + Min. Planificación + GAD + GAM',
+        estado: 'En proceso',
+        tone: 'amarillo',
+        levels: ['GAD', 'GAM']
+      },
+      {
+        num: 11,
+        tematica: 'Ley N° 699',
+        entregable: 'Proyecto de Ley que reemplace la Ley N° 699 para que las ETA puedan acceder a cooperación internacional y financiamiento externo sin tanta burocracia.',
+        quienes: 'Min. RREE + SEA + GAD + GAM',
+        estado: 'Cumplido',
+        tone: 'verde',
+        progress: 100,
+        levels: ['GAD', 'GAM', 'GAR', 'GAIOC']
+      },
+      {
+        num: 12,
+        tematica: 'Ley N° 1178',
+        entregable: 'Propuesta para simplificar los procedimientos administrativos y reducir la burocracia que frena la inversión pública municipal.',
+        quienes: 'MEFP + Contraloría + GAM',
+        estado: 'Sin plazo',
+        tone: 'neutro',
+        levels: ['GAM']
+      },
+      {
+        num: 13,
+        tematica: 'Auditoría coparticipación',
+        entregable: 'Informe de auditoría que muestre si los recursos de coparticipación tributaria transferidos a los GAM en los últimos años corresponden a lo que establece la ley.',
+        quienes: 'MEFP + GAM',
+        estado: 'Sin plazo',
+        tone: 'neutro',
+        levels: ['GAM']
+      },
+      {
+        num: 14,
+        tematica: 'Distribución fiscal',
+        entregable: 'Estudio con nueva fórmula que considere población, capacidad fiscal, esfuerzo recaudatorio, NBI, IDH y costos reales de servicios urbanos.',
+        quienes: 'MEFP + GAM',
+        estado: 'En proceso',
+        tone: 'amarillo',
+        levels: ['GAM']
+      },
+      {
+        num: 15,
+        tematica: 'Financiamiento modular',
+        entregable: 'Propuesta de instrumentos financieros optativos para que cada GAM acceda según su perfil crediticio.',
+        quienes: 'MEFP + GAM',
+        estado: 'Sin plazo',
+        tone: 'neutro',
+        levels: ['GAM']
+      },
+      {
+        num: 16,
+        tematica: 'Programa de Readecuación Financiera Territorial (PRFT)',
+        entregable: 'Reglamento y esquema de reprogramación de deudas y saneamiento fiscal para GAD y GAM.',
+        quienes: 'MEFP',
+        estado: 'Cumplido',
+        tone: 'verde',
+        progress: 100,
+        levels: ['GAD', 'GAM']
+      },
+      {
+        num: 17,
+        tematica: 'Programa de Readecuación Financiera Territorial (PRFT)',
+        entregable: 'Remisión de la información a la FAM de los GAM que solicitaron acceso al PRFT y el estado de situación de cada uno.',
+        quienes: 'MEFP',
+        estado: 'Sin plazo',
+        tone: 'neutro',
+        levels: ['GAM']
+      },
+      {
+        num: 18,
+        tematica: 'Condicionalidades de gasto',
+        entregable: 'Informe que identifique todas las leyes nacionales que obligan a los GAD y GAM a gastar en competencias que no les corresponden.',
+        quienes: 'Min. Presidencia + SEA + GAD + GAM',
+        estado: 'Cumplido',
+        tone: 'verde',
+        progress: 100,
+        levels: ['GAD', 'GAM']
+      },
+      {
+        num: 19,
+        tematica: 'Condicionalidades de gasto',
+        entregable: 'Normativa que elimine las obligaciones de gasto que financian competencias del nivel central o instituciones que ya no existen.',
+        quienes: 'NCE + GAD',
+        estado: 'En proceso',
+        tone: 'amarillo',
+        levels: ['GAD']
+      },
+      {
+        num: 20,
+        tematica: 'LMAD',
+        entregable: 'Proyecto de Ley de modificación de la Ley Marco de Autonomías para fortalecer el régimen autonómico.',
+        quienes: 'VAT + ETA',
+        estado: 'En proceso',
+        tone: 'amarillo',
+        levels: ['GAD', 'GAM', 'GAR', 'GAIOC']
+      },
+      {
+        num: 21,
+        tematica: 'Incremento techo presupuestario gestión 2027',
+        entregable: 'Efectuar incremento de un presupuesto adicional a cada uno de los GAMs y Universidades.',
+        quienes: 'NCE',
+        estado: 'Cumplido',
+        tone: 'verde',
+        progress: 100,
+        levels: ['GAM']
+      },
+      {
+        num: 22,
+        tematica: 'Fondos de Compensación',
+        entregable: 'Estudio para crear Fondos de Compensación.',
+        quienes: 'MEFP + GAD + GAR',
+        estado: 'Sin plazo',
+        tone: 'neutro',
+        levels: ['GAD', 'GAR']
+      },
+      {
+        num: 23,
+        tematica: 'Transferencia de instituciones',
+        entregable: 'Diagnóstico sobre qué instituciones públicas podrían pasar a administración de los GAD.',
+        quienes: 'NCE + GAD',
+        estado: 'En proceso',
+        tone: 'amarillo',
+        levels: ['GAD']
+      },
+      {
+        num: 24,
+        tematica: 'Proyecto de Ley de Coparticipación Tributaria',
+        entregable: 'Instalación de mesa técnica para elaborar el Proyecto de Ley Especial de Coparticipación y Distribución de Recursos Fiscales.',
+        quienes: 'NCE + GAD + GAM + CONAIOC + GAR',
+        estado: 'En proceso',
+        tone: 'amarillo',
+        levels: ['GAD', 'GAM', 'GAR', 'GAIOC']
+      },
+      {
+        num: 25,
+        tematica: 'Marco laboral',
+        entregable: 'Propuesta de reforma del régimen laboral municipal.',
+        quienes: 'Min. Trabajo + AMB',
+        estado: 'Sin plazo',
+        tone: 'neutro',
+        levels: ['GAM']
+      },
+      {
+        num: 26,
+        tematica: 'Diésel',
+        entregable: 'Normativa que mitigue el impacto del incremento del precio del diésel en GAM y obras públicas',
+        quienes: 'NCE',
+        estado: 'Cumplido',
+        tone: 'verde',
+        progress: 100,
+        levels: ['GAM']
+      },
+      {
+        num: 27,
+        tematica: 'Salud',
+        entregable: 'Remisión al Sistema Asociativo Municipal del estado de situación sobre deudas con las Cajas de Salud.',
+        quienes: 'Min. Salud',
+        estado: 'Noviembre 2026',
+        tone: 'dorado',
+        levels: ['GAM']
+      },
+      {
+        num: 28,
+        tematica: 'Salud',
+        entregable: 'Instalación mesa técnica de análisis sobre distribución de ítems en coordinación con GAM.',
+        quienes: 'Min Salud + GAM',
+        estado: 'Noviembre 2026',
+        tone: 'dorado',
+        levels: ['GAM']
+      },
+      {
+        num: 29,
+        tematica: 'Salud',
+        entregable: 'Mesa técnica y análisis de sostenibilidad del SUS.',
+        quienes: 'Min Salud',
+        estado: 'Noviembre 2026',
+        tone: 'dorado',
+        levels: ['GAM']
+      },
+      {
+        num: 30,
+        tematica: 'Seguridad Ciudadana',
+        entregable: 'Mesa técnica y análisis sobre seguridad ciudadana e inspección técnica vehicular.',
+        quienes: 'Min. Gobierno',
+        estado: 'Noviembre 2026',
+        tone: 'dorado',
+        levels: ['GAM']
+      },
+      {
+        num: 31,
+        tematica: 'Consejo Nacional de Autonomías (CNA)',
+        entregable: 'Convocatoria al CNA como instancia institucional para incorporar formalmente el tratamiento de la Agenda 50/50 y encaminar los acuerdos alcanzados hacia decisiones de cumplimiento efectivo.',
+        quienes: 'NCE',
+        estado: 'Sin plazo',
+        tone: 'neutro',
+        levels: ['GAD', 'GAM', 'GAR', 'GAIOC']
+      },
+      {
+        num: 32,
+        tematica: 'Marco normativo Agenda 50/50',
+        entregable: 'Desarrollar y aprobar el instrumento normativo que otorgue respaldo jurídico a la Agenda 50/50',
+        quienes: 'NCE',
+        estado: 'Sin plazo',
+        tone: 'neutro',
+        levels: ['GAD', 'GAM', 'GAR', 'GAIOC']
+      }
+    ],
+
+    GAD: [
+      {
+        num: 33,
+        tematica: 'Propuestas tributarias',
+        entregable: 'Propuestas para ampliar dominio tributario, crear sobretasas, aplicar impuesto ambiental, reclasificar al menos una base imponible del nivel central.',
+        quienes: 'Cada GAD',
+        estado: 'En proceso (4 GAD)',
+        tone: 'amarillo'
+      },
+      {
+        num: 34,
+        tematica: 'Información al SEA',
+        entregable: 'Datos económicos y fiscales de cada departamento para la nueva distribución de ingresos.',
+        quienes: 'Cada GAD',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 35,
+        tematica: 'Relación presupuestaria',
+        entregable: 'Estudio para que el NCE solo controle los agregados fiscales y los GAD decidan su presupuesto.',
+        quienes: 'Cada GAD',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 36,
+        tematica: 'Transferencias fiscales',
+        entregable: 'Estudio para adecuar las transferencias del NCE a las competencias reales de cada GAD.',
+        quienes: 'Cada GAD',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      }
+    ],
+
+    GAM: [
+      {
+        num: 37,
+        tematica: 'Salud',
+        entregable: 'Plan municipal que asegure que los hospitales de primer y segundo nivel tengan infraestructura, equipamiento, medicamentos y financiamiento suficiente.',
+        quienes: 'Cada GAM',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 38,
+        tematica: 'Brechas operativas',
+        entregable: 'Diagnóstico que cuantifique cuántos recursos les falta a cada GAM para prestar adecuadamente servicios, como seguridad ciudadana, educación, residuos, movilidad e infraestructura. Tomar en cuenta las externalidades en GAM de regiones metropolitanas.',
+        quienes: 'AMB + FAM',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 39,
+        tematica: 'Gobernanza metropolitana',
+        entregable: 'Esquema de coordinación entre municipios conurbados para compartir infraestructura y servicios.',
+        quienes: 'GAM conurbados',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 40,
+        tematica: 'Reporte único',
+        entregable: 'Medida para que los GAM reporten información al NCE una sola vez, en un solo formato y por un solo canal.',
+        quienes: 'Cada GAM',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 41,
+        tematica: 'Cartas Orgánicas',
+        entregable: 'Medidas para agilizar la aprobación y vigencia de las Cartas Orgánicas Municipales.',
+        quienes: 'Cada GAM + VAT',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 42,
+        tematica: 'Diagnóstico conjunto',
+        entregable: 'Diagnóstico consolidado de los 10 GAM sobre la situación municipal',
+        quienes: 'AMB',
+        estado: 'Cumplido',
+        tone: 'verde',
+        progress: 100
+      },
+      {
+        num: 43,
+        tematica: 'Metodología municipal Agenda 50/50',
+        entregable: 'Propuesta metodológica de la Agenda 50/50 para GAM',
+        quienes: 'AMB',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 44,
+        tematica: 'Normativa priorizada',
+        entregable: 'Lista de normas que deben modificarse para fortalecer la autonomía municipal',
+        quienes: 'AMB',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 45,
+        tematica: 'Condicionalidad del gasto',
+        entregable: 'Análisis de las 25 condicionalidades que pesan sobre los GAM (9 rígidas y 16 flexibles)',
+        quienes: 'AMB',
+        estado: 'Entregado',
+        tone: 'verde',
+        progress: 100
+      },
+      {
+        num: 46,
+        tematica: 'Sistematización diagnósticos GAD',
+        entregable: 'Documento que ordena las propuestas que enviaron los GAD al SEA',
+        quienes: 'AMB',
+        estado: 'En curso',
+        tone: 'amarillo'
+      },
+      {
+        num: 47,
+        tematica: 'Socialización PRFT',
+        entregable: 'Jornadas de socialización del reglamento del PRFT entre los 10 GAM',
+        quienes: 'AMB',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      }
+    ],
+
+    GAIOC: [
+      {
+        num: 48,
+        tematica: 'Conformación de Consejo Asesor Permanente',
+        entregable: 'Analizar instrumentos que permitan operativizar de manera más ágil los procedimientos de consolidación de las AIOC y la modificación de la normativa que acompañe adecuadamente el desarrollo de las autonomías.',
+        quienes: 'NCE + VAT + SEA + CONAIOC',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 49,
+        tematica: 'Asistencia Técnica',
+        entregable: 'Sobre Sub Sistemas de Administración y otros temas, dirigidos al personal técnico administrativo de los 9 GAIOCs.',
+        quienes: 'MEFP + SEA',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 50,
+        tematica: 'Recuperación de Fondos',
+        entregable: 'Recuperación de fondos que estaban destinados a los pueblos indígenas, apertura de regalías para las AIOCs y otras fuentes de financiamiento.',
+        quienes: 'VAT + SEA',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 51,
+        tematica: 'Ley de Gestión Pública',
+        entregable: 'Coadyuvar en el tratamiento de la propuesta de Ley de Gestión Pública para los GAIOCs',
+        quienes: 'VAT + SEA',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      }
+    ],
+
+    GAR: [
+      {
+        num: 52,
+        tematica: 'Red Vial Fundamental',
+        entregable: 'Examinar mecanismos de asignación de recursos para la Red Vial Fundamental en favor del GARGCH.',
+        quienes: 'GAR',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 53,
+        tematica: 'Salud y Educación',
+        entregable: 'Identificar las necesidades de financiamiento y coordinación intergubernamental en salud y educación.',
+        quienes: 'GAR',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 54,
+        tematica: 'Transferencia directa recursos',
+        entregable: 'Analizar viabilidad técnica, financiera y jurídica de los mecanismos de transferencia directa de recursos.',
+        quienes: 'GAR',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      }
+    ],
+
+    CONJUNTOS: [
+      {
+        num: 55,
+        tematica: 'Consejo de Coordinación Técnica',
+        entregable: 'Convocatoria formal al Consejo que articulará el Gran Acuerdo Nacional',
+        quienes: 'NCE',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      },
+      {
+        num: 56,
+        tematica: 'Gran Acuerdo Nacional',
+        entregable: 'Acuerdo final que integre el conjunto de acuerdos entre el NCE y las ETA en un solo instrumento',
+        quienes: 'Todos',
+        estado: 'Sin plazo',
+        tone: 'neutro'
+      }
+    ]
+  };
+
+  /**
+   * Construye la lista ordenada de compromisos para un nivel ('GAD' | 'GAM' | 'GAR' | 'GAIOC')
+   * ubicando primero los compromisos de su tabla propia en Compromisos.docx, seguidos de
+   * los compromisos del Nivel Central del Estado (NCE) vinculados a ese nivel y los Conjuntos.
+   */
+  function buildLevelCommitments(levelCode, ownBlockLabel) {
+    const directRows = (COMMITMENTS_DOCX[levelCode] || []).map((r) => ({
+      id: `#${String(r.num).padStart(2, '0')} · ${r.tematica}`,
+      tematica: r.tematica,
+      title: r.entregable,
+      subtitle: `Temática: ${r.tematica}`,
+      responsible: r.quienes,
+      date: ownBlockLabel,
+      status: r.estado,
+      tone: r.tone,
+      progress: r.progress,
+      docRef: `Compromisos.docx · Tabla ${levelCode}`
+    }));
+
+    const nceRows = COMMITMENTS_DOCX.NCE.filter((r) => r.levels.includes(levelCode)).map((r) => ({
+      id: `#${String(r.num).padStart(2, '0')} · ${r.tematica}`,
+      tematica: r.tematica,
+      title: r.entregable,
+      subtitle: `Temática: ${r.tematica}`,
+      responsible: r.quienes,
+      date: 'Nivel Central del Estado (NCE ↔ ETA)',
+      status: r.estado,
+      tone: r.tone,
+      progress: r.progress,
+      docRef: 'Compromisos.docx · Tabla NCE'
+    }));
+
+    const jointRows = COMMITMENTS_DOCX.CONJUNTOS.map((r) => ({
+      id: `#${String(r.num).padStart(2, '0')} · ${r.tematica}`,
+      tematica: r.tematica,
+      title: r.entregable,
+      subtitle: `Temática: ${r.tematica}`,
+      responsible: r.quienes,
+      date: 'Compromisos conjuntos (NCE + ETA)',
+      status: r.estado,
+      tone: r.tone,
+      progress: r.progress,
+      docRef: 'Compromisos.docx · Tabla Conjuntos'
+    }));
+
+    return [...directRows, ...nceRows, ...jointRows];
+  }
+
+  const gadCommitments = buildLevelCommitments('GAD', 'Compromiso directo · Tabla GAD');
+  const gamCommitments = buildLevelCommitments('GAM', 'Compromiso directo · Tabla AMB / FAM / AMDE');
+  const garCommitments = buildLevelCommitments('GAR', 'Compromiso directo · Tabla 2.6 GAR Gran Chaco');
+  const gaiocCommitments = buildLevelCommitments('GAIOC', 'Compromiso directo · Tabla CONAIOC');
+
   const AGENDA_5050_DATA = {
     /* ========================================================================
-       1. GAD — GOBIERNO AUTÓNOMO DEPARTAMENTAL
+       1. GAD — GOBIERNOS AUTÓNOMOS DEPARTAMENTALES
        ======================================================================== */
     GAD: {
       reuniones: {
-        sectionTitle: 'Mesas Intergubernamentales Departamentales',
-        subtitle: 'Coordinación fiscal y competencial con los 9 Gobiernos Autónomos Departamentales',
+        sectionTitle: 'Encuentros y Mesas Técnicas Departamentales',
+        subtitle: 'Ruta del Acuerdo N° 001/2026 suscrito con las 9 Gobernaciones del país',
         executiveSummary:
-          'Espacio técnico-político permanente entre el Nivel Central y las nueve Gobernaciones del país para consensuar la redistribución progresiva de recursos 50/50, el financiamiento de competencias concurrentes en salud y la inversión vial interdepartamental.',
+          'Proceso de co-construcción iniciado con el diagnóstico demográfico-fiscal pos-Censo 2024, sellado en la Casa de la Libertad de Sucre (Acuerdo N° 001/2026) y profundizado en las mesas técnicas de La Paz y Cobija entre el Nivel Central y los 9 Gobernadores.',
         metrics: [
-          { label: 'Gobernaciones articuladas', value: '9 / 9', helper: 'Cobertura nacional plena', tone: 'verde' },
-          { label: 'Sesiones técnicas instaladas', value: '18', helper: '3 plenarias y 15 sectoriales', tone: 'dorado' },
-          { label: 'Actas consensuadas', value: '94%', helper: '17 de 18 mesas con firma', tone: 'verde' }
+          { label: 'Gobernaciones adheridas', value: '9 / 9', helper: 'Adhesión plena el 05/08/2026', tone: 'verde' },
+          { label: 'Pilares del Acuerdo 001', value: '11 ejes', helper: 'Fiscal, competencial y alivio', tone: 'dorado' },
+          { label: 'Plenarias nacionales', value: 'Sucre · Cobija', helper: 'Acuerdo 001 y Conclusiones', tone: 'verde' }
         ],
         items: [
           {
             id: 'GAD-REU-01',
-            title: 'Plenario Técnico Nacional de Gobernadores por el Pacto 50/50',
-            subtitle: 'Sede: La Paz · Centro de Convenciones — Participación de las 9 Gobernaciones',
-            date: '14 Ago 2026',
-            status: 'Realizada',
+            title: 'Consolidación del Diagnóstico Técnico Demográfico y Financiero Censo 2024',
+            subtitle: 'Base de datos compartida sobre finanzas departamentales',
+            responsible: 'MEFP + Viceministerio de Autonomías + Técnicos de 9 GAD',
+            date: 'Ene – Jul 2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Acta Plenaria CNA-GAD N.º 001/2026'
+            docRef: 'Base Consolidada MEFP – 9 GAD'
           },
           {
             id: 'GAD-REU-02',
-            title: 'Mesa de Corresponsabilidad en Hospitales de Tercer Nivel e Ítems de Salud',
-            subtitle: 'Sede: Cochabamba · Secretarías Departamentales de Salud y Finanzas',
-            date: '04 Sep 2026',
-            status: 'Realizada',
+            title: 'Firma Histórica del Acuerdo N° 001/2026 en la Casa de la Libertad (Sucre)',
+            subtitle: 'Sede: Sucre, Chuquisaca · 11 pilares de autonomía tributaria, alivio fiscal y competencias',
+            responsible: 'Presidente Rodrigo Paz Pereira + 9 Gobernadores Departamentales',
+            date: '05/08/2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Acta Sectorial Salud SEA-GAD N.º 007/2026'
+            docRef: 'Acuerdo N° 001/2026 - Agenda 50/50'
           },
           {
             id: 'GAD-REU-03',
-            title: 'Comisión Técnica de Nivelación de Regalías, IDH y Fondo de Compensación',
-            subtitle: 'Sede: Santa Cruz de la Sierra · Equipos hacendarios departamentales',
-            date: '02 Oct 2026',
-            status: 'Realizada',
+            title: 'Instalación de la Mesa Técnica para la Reforma Prioritaria de la Ley N° 154',
+            subtitle: 'Sede: La Paz · Revisión del catálogo tributario subnacional (plazo de 90 días)',
+            responsible: 'Comisión Jurídica-Fiscal (MEFP + SEA + 9 GAD)',
+            date: '12/08/2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Memoria Técnica Fiscal GAD-012/2026'
+            docRef: 'Borrador Anteproyecto Ley N° 154'
           },
           {
             id: 'GAD-REU-04',
-            title: 'Mesa de Armonización de Contrapartes en Red Vial Fundamental y Departamental',
-            subtitle: 'Sede: Sucre · Direcciones Departamentales de Infraestructura y Planificación',
-            date: '19 Nov 2026',
-            status: 'En curso',
-            tone: 'amarillo',
-            docRef: 'Minuta de Trabajo Vial GAD-016/2026'
-          },
-          {
-            id: 'GAD-REU-05',
-            title: 'Sesión Extraordinaria de Cierre de Matriz Competencial Departamental',
-            subtitle: 'Modalidad Híbrida · Enlace simultáneo con las 9 capitales departamentales',
-            date: '27 Nov 2026',
-            status: 'En curso',
-            tone: 'dorado',
-            docRef: 'Convocatoria Oficial SEA-GAD-018/2026'
+            title: 'Reunión Intergubernamental de Cobija: Seguimiento al Acuerdo N° 001/2026',
+            subtitle: 'Sede: Cobija, Pando · Evaluación de avances normativos, fiscales y competenciales',
+            responsible: 'Gobernadoras y Gobernadores GAD + Ministerios del NCE + SEA',
+            date: '12/10/2026',
+            status: 'Cumplido',
+            tone: 'verde',
+            docRef: 'Conclusiones – Reunión de Cobija, Pando (12/10/2026)'
           }
         ],
         sourceRef: {
-          document: 'Registro Oficial de Mesas Técnicas Departamentales Agenda 50/50',
-          code: 'REG-SEA-GAD-REU-2026',
-          entity: 'Secretaría Técnica de Coordinación Autonómica',
+          document: 'Acuerdo N° 001/2026 (Sucre) y Conclusiones de Cobija',
+          code: 'ACU-001-2026 / COBIJA',
+          entity: 'Servicio Estatal de Autonomías (SEA)',
           updatedAt: 'Noviembre 2026'
         }
       },
 
       compromisos: {
-        sectionTitle: 'Compromisos Fiscales y Competenciales GAD',
-        subtitle: 'Seguimiento por semáforo a los acuerdos suscritos con las Gobernaciones',
+        sectionTitle: 'Compromisos Oficiales — Gobiernos Autónomos Departamentales (GAD)',
+        subtitle: '4 compromisos directos GAD + 14 del Nivel Central (NCE ↔ GAD) + 2 Conjuntos (Compromisos.docx)',
         executiveSummary:
-          'Monitoreo verificable de los acuerdos intergubernamentales asumidos entre las Gobernaciones y el Nivel Central orientados a equilibrar transferencias, transparentar la ejecución presupuestaria y aliviar la presión de gastos rígidos departamentales.',
+          'Transcripción íntegra de los compromisos de la tabla Gobiernos Autónomos Departamentales (GAD) de Compromisos.docx junto con los compromisos del Nivel Central del Estado (NCE) que involucran a las gobernaciones y los compromisos conjuntos.',
         metrics: [
-          { label: 'Acuerdos departamentales', value: '27', helper: '3 compromisos eje por departamento', tone: 'dorado' },
-          { label: 'Cumplimiento ponderado', value: '84%', helper: '21 en verde · 5 en ámbar · 1 en ajuste', tone: 'verde' },
-          { label: 'Ejecución de hitos Q4', value: '9 / 9', helper: 'Reportes mensuales entregados', tone: 'verde' }
+          { label: 'Propios Tabla GAD', value: '4', helper: '1 en proceso (4 GAD) · 3 sin plazo', tone: 'dorado' },
+          { label: 'Cumplidos (NCE ↔ GAD)', value: '4', helper: 'Ley 154, Ley 699, PRFT y Condicionalidades', tone: 'verde' },
+          { label: 'Total vinculados GAD', value: String(gadCommitments.length), helper: '4 directos + 14 NCE + 2 conjuntos', tone: 'amarillo' }
         ],
-        items: [
-          {
-            id: 'GAD-COM-01',
-            title: 'Esquema gradual de coparticipación y transferencia directa 50/50 a Gobernaciones',
-            subtitle: 'Alcance: 9 GAD · Fórmula ponderada por población, pobreza y extensión territorial',
-            date: 'Meta: Dic 2026',
-            status: 'Cumplido',
-            tone: 'verde',
-            progress: 100,
-            docRef: 'Acuerdo Marco Intergubernamental N.º 01/2026'
-          },
-          {
-            id: 'GAD-COM-02',
-            title: 'Absorción progresiva de costos operativos concurrentes en hospitales de 3er nivel',
-            subtitle: 'Alcance: Sistemas departamentales de salud · Alivio directo al gasto corriente GAD',
-            date: 'Meta: Ene 2027',
-            status: 'En ejecución',
-            tone: 'verde',
-            progress: 82,
-            docRef: 'Convenio Intergubernamental Salud N.º 04/2026'
-          },
-          {
-            id: 'GAD-COM-03',
-            title: 'Publicación abierta del Tablero Único de Ejecución Presupuestaria Departamental',
-            subtitle: 'Alcance: Portales de transparencia de las 9 Gobernaciones en tiempo real',
-            date: 'Meta: Dic 2026',
-            status: 'En ejecución',
-            tone: 'verde',
-            progress: 90,
-            docRef: 'Compromiso de Gobierno Abierto GAD-09/2026'
-          },
-          {
-            id: 'GAD-COM-04',
-            title: 'Reestructuración de pasivos y reprogramación de contrapartes en proyectos concurrentes',
-            subtitle: 'Alcance: Gobernaciones con alta carga de servicio de deuda histórica',
-            date: 'Meta: Feb 2027',
-            status: 'En revisión',
-            tone: 'amarillo',
-            progress: 64,
-            docRef: 'Adenda Técnica de Sostenibilidad GAD-11/2026'
-          },
-          {
-            id: 'GAD-COM-05',
-            title: 'Homologación normativa de tasas y fortalecimiento de ingresos propios departamentales',
-            subtitle: 'Alcance: Asambleas Legislativas Departamentales · Anteproyectos tipo',
-            date: 'Meta: Mar 2027',
-            status: 'Requiere atención',
-            tone: 'rojo',
-            progress: 42,
-            docRef: 'Matriz Legislativa Autonómica MLA-03/2026'
-          }
-        ],
+        items: gadCommitments,
         sourceRef: {
-          document: 'Matriz Nacional de Seguimiento de Compromisos Departamentales 50/50',
-          code: 'MNS-GAD-COM-2026-V4',
-          entity: 'Comisión Técnica del Pacto Fiscal y Autonomías',
-          updatedAt: '30 Nov 2026'
+          document: 'Compromisos.docx — Tablas GAD, NCE y Compromisos Conjuntos',
+          code: 'COMPROMISOS-DOCX-GAD',
+          entity: 'SEA · MEFP · Min. Presidencia · 9 GAD',
+          updatedAt: 'Noviembre 2026'
         }
       },
 
       resultados: {
-        sectionTitle: 'Resultados Obtenidos en el Nivel Departamental',
-        subtitle: 'Logros técnicos, normativos y financieros verificados con los 9 GAD',
+        sectionTitle: 'Resultados Obtenidos y Normas Promulgadas (GAD)',
+        subtitle: 'Leyes y Decretos Supremos en vigencia que liberan recursos a las Gobernaciones',
         executiveSummary:
-          'Consolidación de instrumentos técnicos inéditos que sientan la base objetiva del modelo 50/50 en el nivel departamental: costeo real de competencias, conciliación de saldos y ventanilla digital para proyectos de impacto regional.',
+          'Resultados concretos del proceso con los 9 GAD: liberación de Bs. 276 millones anuales en cargas impropias (Ley N° 1771 y D.S. N° 5738), creación del PRFT (D.S. N° 5686), reforma a convenios (Ley N° 1763) y anteproyectos cumplidos de Ley N° 154 y Ley N° 699.',
         metrics: [
-          { label: 'Diagnósticos fiscales', value: '100%', helper: '9 radiografías financieras cerradas', tone: 'verde' },
-          { label: 'Tiempos de convenio', value: '-45%', helper: 'Reducción en días de trámite', tone: 'verde' },
-          { label: 'Cartera priorizada', value: '54 proy.', helper: '6 proyectos ancla por departamento', tone: 'dorado' }
+          { label: 'Alivio directo anual GAD', value: 'Bs 276 M', helper: 'Bs 228M (Ley 1771) + Bs 48M (DS 5738)', tone: 'verde' },
+          { label: 'Normas promulgadas', value: '5 vigentes', helper: 'Leyes 1755, 1763, 1771 · DS 5686, 5738', tone: 'verde' },
+          { label: 'Anteproyectos cumplidos', value: 'Ley 154 y 699', helper: 'Impuestos propios y cooperación externa', tone: 'dorado' }
         ],
         items: [
           {
-            id: 'GAD-RES-01',
-            title: 'Línea Base Fiscal y Costeo Estándar de Competencias Departamentales concluido',
-            subtitle: 'Primer estudio homologado en los 9 departamentos sobre costo real de servicios',
-            date: 'Verificado · Oct 2026',
-            status: 'Verificado',
+            id: 'LEY-1771',
+            title: 'Ley N° 1771 de Adecuación del Financiamiento de Obligaciones Públicas',
+            subtitle: 'Libera a las Gobernaciones del pago de Bs. 228 millones por prediarios penitenciarios y bonos de vacunación, asumidos por el NCE',
+            responsible: 'Órgano Ejecutivo + ALP + 9 GAD',
+            date: 'Promulgada · 30/09/2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Informe Técnico de Costeo Competencial ITCC-GAD-01'
+            docRef: 'Ley N° 1771 · Gaceta Oficial'
           },
           {
-            id: 'GAD-RES-02',
-            title: 'Habilitación de Ventanilla Única Digital para Convenios Intergubernamentales',
-            subtitle: 'Eliminación de 7 pasos burocráticos redundantes para inversión concurrente',
-            date: 'Verificado · Nov 2026',
-            status: 'Consolidado',
+            id: 'DS-5738',
+            title: 'Decreto Supremo N° 5738 — Diploma de Bachiller Digital y Gratuito',
+            subtitle: 'Libera a las Gobernaciones del pago de títulos de bachiller por Bs. 48 millones, asumido por el NCE',
+            responsible: 'Órgano Ejecutivo (NCE)',
+            date: 'Aprobado · 05/10/2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Resolución Administrativa VUD-2026-019'
+            docRef: 'Decreto Supremo N° 5738'
           },
           {
-            id: 'GAD-RES-03',
-            title: 'Banco Departamental de 54 Proyectos Productivos, Hídricos y Logísticos 50/50',
-            subtitle: 'Priorizados de forma tripartita con sectores productivos y regiones',
-            date: 'Verificado · Nov 2026',
-            status: 'Consolidado',
+            id: 'DS-5686',
+            title: 'Decreto Supremo N° 5686 — Crea el Programa de Readecuación Financiera Territorial (PRFT)',
+            subtitle: 'Reglamento y esquema de reprogramación de deudas y saneamiento fiscal para GAD y GAM',
+            responsible: 'MEFP',
+            date: 'Aprobado · 31/08/2026',
+            status: 'Cumplido',
+            tone: 'verde',
+            docRef: 'Compromisos.docx #16 · D.S. N° 5686'
+          },
+          {
+            id: 'LEY-1755-1763',
+            title: 'Leyes N° 1755 (Modificaciones PGE 2026) y N° 1763 (Modificaciones a la Ley N° 492)',
+            subtitle: 'Flexibilidad financiera e inyección de recursos a las ETA y destrabe de proyectos concurrentes',
+            responsible: 'Órgano Ejecutivo + ALP',
+            date: 'Promulgadas · 30/07 y 17/09/2026',
+            status: 'Cumplido',
+            tone: 'verde',
+            docRef: 'Leyes N° 1755 y N° 1763'
+          },
+          {
+            id: 'COMP-06-11-18',
+            title: 'Proyectos de Ley N° 154 (#6) y Ley N° 699 (#11) e Informe de Condicionalidades de Gasto (#18)',
+            subtitle: 'Hitos cumplidos de la tabla NCE con participación directa de GAD y GAM',
+            responsible: 'MEFP + Min. RREE + Min. Presidencia + SEA + GAD + GAM',
+            date: 'Cumplidos · 2026',
+            status: 'Cumplido',
             tone: 'dorado',
-            docRef: 'Catálogo Nacional de Inversión Departamental CNID-26'
-          },
-          {
-            id: 'GAD-RES-04',
-            title: 'Conciliación histórica de cuentas por transferencias y débitos automáticos',
-            subtitle: 'Protocolo de seguridad presupuestaria acordado con las 9 Gobernaciones',
-            date: 'Verificado · Sep 2026',
-            status: 'Publicado',
-            tone: 'verde',
-            docRef: 'Dictamen de Conciliación Fiscal DCF-09/2026'
+            docRef: 'Compromisos.docx #6, #11 y #18'
           }
         ],
         sourceRef: {
-          document: 'Informe Semestral de Resultados Verificados — Nivel Departamental',
-          code: 'ISRV-GAD-2026-II',
-          entity: 'Observatorio de Gestión Autonómica y Descentralización',
+          document: 'Gaceta Oficial y Trazabilidad Normativa de Compromisos.docx',
+          code: 'RES-NORM-GAD-2026',
+          entity: 'SEA · MEFP · Min. Presidencia',
           updatedAt: 'Noviembre 2026'
         }
       },
 
       proximasActividades: {
-        sectionTitle: 'Próximas Actividades con Gobernaciones (GAD)',
-        subtitle: 'Agenda programada de sesiones, talleres hacendarios y presentación de avances',
+        sectionTitle: 'Próximas Actividades e Hitos en Proceso (GAD)',
+        subtitle: 'Mesas técnicas activas, estudios departamentales y vigencia de la Gestión 50/50',
         executiveSummary:
-          'Hoja de ruta operativa para los próximos meses enfocada en la validación final de coeficientes de distribución departamental, asistencia técnica tributaria y socialización pública de metas 2027.',
+          'Acciones inmediatas derivadas de Compromisos.docx: completar las propuestas tributarias y remisión de datos fiscales de los 9 GAD al SEA, avanzar en las leyes APP, LMAD y Coparticipación Tributaria, y convocar al CNA.',
         metrics: [
-          { label: 'Hitos en calendario', value: '5', helper: 'Diciembre 2026 – Febrero 2027', tone: 'dorado' },
-          { label: 'Equipos convocados', value: '90+', helper: 'Secretarías de Hacienda y Planificación', tone: 'verde' },
-          { label: 'Próxima plenaria', value: '12 Dic', helper: 'Sede confirmada: Tarija', tone: 'amarillo' }
+          { label: 'Propuestas tributarias', value: '4 / 9 GAD', helper: 'Completar entrega de los GAD restantes', tone: 'amarillo' },
+          { label: 'Leyes en elaboración', value: '4 mesas', helper: 'APP, LMAD, Coparticipación y Gasto', tone: 'dorado' },
+          { label: 'Vigencia fiscal 50/50', value: '01/01/2027', helper: 'Meta de aplicación gestión 2027', tone: 'verde' }
         ],
         items: [
           {
             id: 'GAD-ACT-01',
-            title: 'Cumbre Técnica de Secretarías Departamentales de Hacienda y Finanzas',
-            subtitle: 'Sede: Tarija · Simulación financiera plurianual de escenarios 50/50',
-            date: '12 Dic 2026',
-            status: 'Confirmada',
-            tone: 'verde',
-            docRef: 'Agenda Oficial Cumbre Tarija ACT-GAD-01'
+            title: 'Consolidación de Propuestas Tributarias (#33) y Remisión de Información Económica y Fiscal al SEA (#34)',
+            subtitle: 'Insumos departamentales para ampliar dominio tributario y estructurar la nueva distribución de ingresos',
+            responsible: 'Cada GAD + SEA',
+            date: 'En proceso',
+            status: 'En proceso',
+            tone: 'amarillo',
+            docRef: 'Compromisos.docx #33 y #34'
           },
           {
             id: 'GAD-ACT-02',
-            title: 'Taller Nacional de Modernización de Administración Tributaria Departamental',
-            subtitle: 'Sede: Cochabamba · Digitalización de recaudación propia y regalías',
-            date: '18 Ene 2027',
-            status: 'Confirmada',
-            tone: 'verde',
-            docRef: 'Programa de Asistencia Técnica PAT-GAD-04'
+            title: 'Mesa Técnica del Proyecto de Ley Especial de Coparticipación y Distribución de Recursos Fiscales (#24)',
+            subtitle: 'Trabajo conjunto multinivel hacia la gestión fiscal 2027',
+            responsible: 'NCE + GAD + GAM + CONAIOC + GAR',
+            date: 'En proceso',
+            status: 'En proceso',
+            tone: 'amarillo',
+            docRef: 'Compromisos.docx #24'
           },
           {
             id: 'GAD-ACT-03',
-            title: 'Mesa Conjunta con Asambleas Legislativas Departamentales (ALD)',
-            subtitle: 'Sede: La Paz · Armonización de leyes financiales y cartas orgánicas/estatutos',
-            date: '04 Feb 2027',
-            status: 'En agenda',
-            tone: 'amarillo',
-            docRef: 'Cronograma Legislativo Autonómico CLA-2027'
+            title: 'Convocatoria al Consejo Nacional de Autonomías (#31) y Consejo de Coordinación Técnica (#55)',
+            subtitle: 'Instancias formales para articular el Gran Acuerdo Nacional (#56)',
+            responsible: 'NCE + Todos los niveles',
+            date: 'Por convocar',
+            status: 'Programado',
+            tone: 'dorado',
+            docRef: 'Compromisos.docx #31, #55 y #56'
           },
           {
             id: 'GAD-ACT-04',
-            title: 'Presentación Pública del Primer Balance Anual Departamental Agenda 50/50',
-            subtitle: 'Transmisión nacional abierta · Rendición de cuentas intergubernamental',
-            date: '22 Feb 2027',
-            status: 'Planificada',
-            tone: 'dorado',
-            docRef: 'Plan Operativo de Transparencia POT-2027'
+            title: 'Aplicación de la Gestión Fiscal 50/50',
+            subtitle: 'Entrada en vigencia progresiva del nuevo régimen de coparticipación, alivio financiero y autonomía presupuestaria',
+            responsible: 'Estado Plurinacional de Bolivia',
+            date: '01/01/2027',
+            status: 'Meta 2027',
+            tone: 'verde',
+            docRef: 'Línea de Tiempo Oficial Agenda 50/50'
           }
         ],
         sourceRef: {
-          document: 'Cronograma Oficial de Trabajo Intergubernamental GAD 2026–2027',
-          code: 'COT-GAD-Q4Q1',
-          entity: 'Mesa Ejecutiva Agenda 50/50',
-          updatedAt: '30 Nov 2026'
+          document: 'Seguimiento Operativo Compromisos.docx — Nivel Departamental',
+          code: 'ACT-GAD-2026-2027',
+          entity: 'Servicio Estatal de Autonomías (SEA)',
+          updatedAt: 'Noviembre 2026'
         }
       }
     },
 
     /* ========================================================================
-       2. GAM — GOBIERNO AUTÓNOMO MUNICIPAL
+       2. GAM — SISTEMA ASOCIATIVO MUNICIPAL (AMB / FAM BOLIVIA / AMDE)
        ======================================================================== */
     GAM: {
       reuniones: {
-        sectionTitle: 'Encuentros Nacionales y Asociativos Municipales',
-        subtitle: 'Articulación directa con Alcaldías capitales, intermedias y rurales (FAM, AMB y AMDEs)',
+        sectionTitle: 'Encuentros con AMB (9 Capitales + El Alto), FAM-Bolivia y AMDEs',
+        subtitle: 'Acuerdo N° 002/2026 y Actas Oficiales con el Sistema Asociativo Municipal',
         executiveSummary:
-          'Despliegue territorial en los 9 departamentos junto al sistema asociativo municipal para recoger las demandas diferenciadas de municipios metropolitanos, intermedios y rurales dentro del nuevo esquema de liquidez local 50/50.',
+          'Espacios formales de diálogo y concertación entre el Presidente del Estado, Ministerios y la representación municipal (AMB, FAM-Bolivia, AMDEs, ACOBOL y AMM) para estructurar reformas fiscales, normativas, de salud y alivio financiero.',
         metrics: [
-          { label: 'Municipios alcanzados', value: '318 / 336', helper: '94.6% de cobertura municipal', tone: 'verde' },
-          { label: 'Mesas macrorregionales', value: '24', helper: 'Altiplano, Valles, Chaco y Amazonía', tone: 'dorado' },
-          { label: 'Asociaciones activas', value: '11', helper: 'FAM, AMB, ACOBOL y 8 AMDEs', tone: 'verde' }
+          { label: 'Encuentros nacionales', value: '5 hitos', helper: 'Ago – Nov 2026 en La Paz y capitales', tone: 'verde' },
+          { label: 'Acuerdo Capitales + El Alto', value: 'N° 002/2026', helper: 'Firmado el 29/09/2026', tone: 'dorado' },
+          { label: 'Última Acta SAM', value: '16/11/2026', helper: '4 pilares y mesas de salud/seguridad', tone: 'verde' }
         ],
         items: [
           {
             id: 'GAM-REU-01',
-            title: 'Encuentro Nacional de Ciudades Capitales más El Alto por la Liquidez Municipal',
-            subtitle: 'Sede: Santa Cruz · Asociación de Municipalidades de Bolivia (AMB)',
-            date: '21 Ago 2026',
-            status: 'Realizada',
+            title: 'Encuentro del Presidente Rodrigo Paz con la FAM-Bolivia en La Paz',
+            subtitle: 'Apertura de la agenda municipalista de 6 puntos priorizando la propuesta 50/50 hacia el Presupuesto 2027',
+            responsible: 'Presidente del Estado + MEFP + Min. Presidencia + FAM-Bolivia',
+            date: '27/08/2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Acta Municipal Metropolitana AMB-5050-01'
+            docRef: 'Memoria Oficial Encuentro 27/08/2026'
           },
           {
             id: 'GAM-REU-02',
-            title: 'Cumbre Nacional de Municipios Intermedios y Rurales con la FAM-Bolivia',
-            subtitle: 'Sede: Cochabamba · Delegaciones municipales de los 9 departamentos',
-            date: '17 Sep 2026',
-            status: 'Realizada',
+            title: 'Instalación de Mesas Técnicas entre el Gobierno Nacional y Asociaciones Municipales (FAM-Bolivia)',
+            subtitle: 'Casa Grande del Pueblo · Mesas en los ejes autonómico, económico e hidrocarburífero',
+            responsible: 'Viceministerio de Autonomías + SEA + FAM-Bolivia',
+            date: '09/09/2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Declaración y Acta Técnica FAM-009/2026'
+            docRef: 'Acta Instalación Mesas Técnicas (09/09/2026)'
           },
           {
             id: 'GAM-REU-03',
-            title: 'Mesa con Concejalas y Alcaldesas (ACOBOL): Presupuestos Sensibles y Servicios Locales',
-            subtitle: 'Sede: La Paz · Gestión municipal equitativa y fortalecimiento institucional',
-            date: '15 Oct 2026',
-            status: 'Realizada',
+            title: 'Reunión Informativa, Evaluación y Determinación de la FAM-Bolivia, AMDEs y Gobierno Nacional',
+            subtitle: 'Acuerdos sobre PRFT (D.S. 5686), Cajas de Salud, 12% FPIEEH y medidas de mitigación por diésel',
+            responsible: 'FAM-Bolivia + AMDEs + Gobierno Nacional',
+            date: '23/09/2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Memoria de Diálogo Municipal ACOBOL-04/2026'
+            docRef: 'Acta Reunión SAM – Gobierno (23/09/2026)'
           },
           {
             id: 'GAM-REU-04',
-            title: 'Rueda Técnica Macrorregional Amazonía–Chiquitanía sobre Equidad Territorial',
-            subtitle: 'Sedes: Trinidad y Cobija · Municipios con alta dispersión geográfica',
-            date: '20 Nov 2026',
-            status: 'En curso',
-            tone: 'amarillo',
-            docRef: 'Acta Territorial Amazónica GAM-021/2026'
+            title: 'Firma del Acuerdo N° 002/2026 con Alcaldes de Ciudades Capitales y El Alto (AMB)',
+            subtitle: 'Tres ejes: libertades y eficiencia autonómica, reformas normativas, y acuerdos fiscales y financiamiento',
+            responsible: 'Presidente del Estado + Alcaldes Capitales y El Alto (AMB)',
+            date: '29/09/2026',
+            status: 'Cumplido',
+            tone: 'verde',
+            docRef: 'Acuerdo N° 002/2026 - Agenda 50/50'
+          },
+          {
+            id: 'GAM-REU-05',
+            title: 'Reunión del Gobierno Nacional y el Sistema Asociativo Municipal bajo Cuatro Pilares',
+            subtitle: 'Transparencia de cifras, eficiencia en gestión, fortalecimiento de ingresos propios y diálogo sin bloqueos',
+            responsible: 'Min. Presidencia + MEFP + Min. Hidrocarburos + FAM + AMB + ACOBOL + AMM + AGAMDEPAZ',
+            date: '16/11/2026',
+            status: 'Cumplido',
+            tone: 'verde',
+            docRef: 'Acta Reunión con el Sistema Asociativo Municipal (16/11/2026)'
           }
         ],
         sourceRef: {
-          document: 'Bitácora Nacional de Diálogo Municipalista Agenda 50/50',
-          code: 'BNDM-GAM-2026',
-          entity: 'Dirección de Articulación Municipal y Desarrollo Local',
+          document: 'Acuerdo N° 002/2026 y Actas Oficiales SAM – Gobierno Nacional',
+          code: 'ACU-002-2026 / ACTA-SAM',
+          entity: 'AMB · FAM-Bolivia · AMDE · Min. Presidencia · SEA',
           updatedAt: 'Noviembre 2026'
         }
       },
 
       compromisos: {
-        sectionTitle: 'Compromisos con los Gobiernos Autónomos Municipales',
-        subtitle: 'Acuerdos operativos para liquidez automática, servicios básicos y modernización catastral',
+        sectionTitle: 'Compromisos Oficiales — AMB (9 GAM Capitales + El Alto), FAM Bolivia y AMDE',
+        subtitle: '11 compromisos directos AMB/FAM/AMDE + 29 del Nivel Central (NCE ↔ GAM) + 2 Conjuntos (Compromisos.docx)',
         executiveSummary:
-          'Conjunto de compromisos orientados a garantizar que los recursos del 50/50 lleguen de manera automática y predecible a cada municipio, reduciendo cargas impuestas sin financiamiento y potenciando su capacidad recaudatoria propia.',
+          'Listado íntegro sin fusiones ni omisiones de los 11 compromisos de la tabla municipal (AMB / FAM Bolivia / AMDE) en Compromisos.docx, seguidos de los compromisos del Nivel Central del Estado con impacto municipal (FPIEEH, Salud, Seguridad, PRFT, Ley 154, Techo 2027 y Diésel).',
         metrics: [
-          { label: 'Compromisos municipales', value: '34', helper: 'Diferenciados por categoría poblacional', tone: 'dorado' },
-          { label: 'Avance global GAM', value: '79%', helper: '26 en ruta óptima · 8 en proceso', tone: 'verde' },
-          { label: 'Municipios adheridos', value: '294', helper: 'Convenios marco ratificados', tone: 'verde' }
+          { label: 'Propios AMB / FAM / AMDE', value: '11', helper: '2 cumplidos/entregados · 1 en curso · 8 sin plazo', tone: 'dorado' },
+          { label: 'Cumplidos / Entregados', value: '8', helper: 'Diagnóstico 10 GAM, 25 Condic., Techo 2027, Diésel...', tone: 'verde' },
+          { label: 'Total vinculados GAM', value: String(gamCommitments.length), helper: '11 directos + 29 NCE + 2 conjuntos', tone: 'amarillo' }
         ],
-        items: [
-          {
-            id: 'GAM-COM-01',
-            title: 'Blindaje contra la creación de nuevas obligaciones municipales sin fuente financiera',
-            subtitle: 'Principio de sostenibilidad fiscal local incorporado a la normativa 50/50',
-            date: 'Meta: Dic 2026',
-            status: 'Cumplido',
-            tone: 'verde',
-            progress: 100,
-            docRef: 'Pacto de Garantía Competencial Municipal PGCM-01'
-          },
-          {
-            id: 'GAM-COM-02',
-            title: 'Fondo Solidario de Equidad para Municipios Categoría A y B (< 15.000 hab.)',
-            subtitle: 'Compensación asimétrica para municipios rurales con baja recaudación propia',
-            date: 'Meta: Ene 2027',
-            status: 'En ejecución',
-            tone: 'verde',
-            progress: 85,
-            docRef: ' Propuesta Técnica Fondo Equidad Municipal FEM-02'
-          },
-          {
-            id: 'GAM-COM-03',
-            title: 'Programa Nacional de Catastro Multifinalitario y Recaudación Digital (RUAT/GAM)',
-            subtitle: 'Asistencia gratuita de software y cartografía para 150 municipios intermedios',
-            date: 'Meta: Mar 2027',
-            status: 'En ejecución',
-            tone: 'verde',
-            progress: 74,
-            docRef: 'Convenio Tecnológico Municipal CTM-14/2026'
-          },
-          {
-            id: 'GAM-COM-04',
-            title: 'Cofinanciamiento ágil para Agua Potable, Alcantarillado y Residuos Sólidos',
-            subtitle: 'Reducción de contraparte local exigida del 30% al 15% en municipios vulnerables',
-            date: 'Meta: Feb 2027',
-            status: 'En revisión',
-            tone: 'amarillo',
-            progress: 60,
-            docRef: 'Mesa Sectorial Saneamiento Básico GAM-08/2026'
-          }
-        ],
+        items: gamCommitments,
         sourceRef: {
-          document: 'Tablero de Compromisos Municipalistas Agenda 50/50',
-          code: 'TCM-GAM-2026-V3',
-          entity: 'Comisión Técnica FAM – AMB – Nivel Central',
-          updatedAt: '30 Nov 2026'
+          document: 'Compromisos.docx — Tabla AMB / FAM Bolivia / AMDE, Tabla NCE y Conjuntos',
+          code: 'COMPROMISOS-DOCX-GAM',
+          entity: 'AMB · FAM-Bolivia · AMDE · MEFP · Min. Salud · SEA',
+          updatedAt: 'Noviembre 2026'
         }
       },
 
       resultados: {
-        sectionTitle: 'Resultados Obtenidos en Gestión Municipal',
-        subtitle: 'Hitos logrados en clasificación equitativa, simplificación y liquidez local',
+        sectionTitle: 'Resultados Obtenidos para el Nivel Municipal (GAM)',
+        subtitle: 'Compromisos cumplidos y entregados de Compromisos.docx y normas en vigencia',
         executiveSummary:
-          'Resultados concretos alcanzados en tiempo récord con las municipalidades: nueva tipología técnica para evitar asimetrías, simplificación de reportes para municipios pequeños y destrabe de fideicomisos locales.',
+          'Hitos municipales ya materializados: incremento de presupuesto adicional 2027 (#21), normativa de mitigación del precio del diésel (#26), diagnóstico consolidado de los 10 GAM (#42), análisis de las 25 condicionalidades del gasto (#45), PRFT (#16) y anteproyectos de Ley N° 154 (#6) y Ley N° 699 (#11).',
         metrics: [
-          { label: 'Tipologías validadas', value: '4 grupos', helper: 'Metropolitano, grande, intermedio y rural', tone: 'verde' },
-          { label: 'Trámites simplificados', value: '12', helper: 'Formatos únicos para municipios A y B', tone: 'verde' },
-          { label: 'Proyectos destrabados', value: '148', helper: 'Agua, salud de 1er/2do nivel y escuelas', tone: 'dorado' }
+          { label: 'Hitos cumplidos NCE↔GAM', value: '6', helper: 'Compromisos #6, #11, #16, #18, #21 y #26', tone: 'verde' },
+          { label: 'Entregables AMB listos', value: '2', helper: 'Diagnóstico 10 GAM (#42) y 25 Condic. (#45)', tone: 'verde' },
+          { label: 'Reportes continuos', value: 'CEDIA activo', helper: 'Centro de Datos e información fiscal (#7)', tone: 'dorado' }
         ],
         items: [
           {
-            id: 'GAM-RES-01',
-            title: 'Aprobación de la Matriz de Tipología Municipal Equitativa para la Agenda 50/50',
-            subtitle: 'Reconoce realidades distintas entre urbes metropolitanas y municipios rurales',
-            date: 'Verificado · Sep 2026',
-            status: 'Verificado',
+            id: 'COMP-21 · CUMPLIDO',
+            title: 'Incremento techo presupuestario gestión 2027 para cada uno de los GAMs y Universidades',
+            subtitle: 'Efectúa incremento de presupuesto adicional directo para la gestión 2027',
+            responsible: 'NCE',
+            date: 'Estado: Cumplido',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Documento Técnico Metodológico DTM-GAM-01'
+            docRef: 'Compromisos.docx · Fila #21 (Tabla NCE)'
           },
           {
-            id: 'GAM-RES-02',
-            title: 'Desembolso y reactivación de 148 proyectos municipales de agua y salud local',
-            subtitle: 'Resolución de observaciones administrativas acumuladas en los 9 departamentos',
-            date: 'Verificado · Nov 2026',
-            status: 'Consolidado',
+            id: 'COMP-26 · CUMPLIDO',
+            title: 'Normativa que mitiga el impacto del incremento del precio del diésel en GAM y obras públicas',
+            subtitle: 'Protección a la continuidad de inversión pública y operaciones municipales',
+            responsible: 'NCE',
+            date: 'Estado: Cumplido',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Reporte de Reactivación de Inversión Local RRIL-11'
+            docRef: 'Compromisos.docx · Fila #26 (Tabla NCE)'
           },
           {
-            id: 'GAM-RES-03',
-            title: 'Kit de Formulación Presupuestaria Simplificada implementado en 110 municipios',
-            subtitle: 'Reduce en 60% la carga operativa de equipos técnicos municipales reducidos',
-            date: 'Verificado · Oct 2026',
-            status: 'Consolidado',
+            id: 'COMP-42 · CUMPLIDO',
+            title: 'Diagnóstico consolidado de los 10 GAM (9 capitales + El Alto) sobre la situación municipal',
+            subtitle: 'Línea base integral elaborada por la Asociación de Municipalidades de Bolivia',
+            responsible: 'AMB',
+            date: 'Estado: Cumplido',
+            status: 'Cumplido',
+            tone: 'verde',
+            docRef: 'Compromisos.docx · Fila #6 (Tabla AMB/FAM/AMDE)'
+          },
+          {
+            id: 'COMP-45 · ENTREGADO',
+            title: 'Análisis de las 25 condicionalidades que pesan sobre los GAM (9 rígidas y 16 flexibles)',
+            subtitle: 'Insumo técnico entregado para eliminar rigideces al gasto autonómico municipal',
+            responsible: 'AMB',
+            date: 'Estado: Entregado',
+            status: 'Entregado',
+            tone: 'verde',
+            docRef: 'Compromisos.docx · Fila #9 (Tabla AMB/FAM/AMDE)'
+          },
+          {
+            id: 'COMP-06-11-16-18',
+            title: 'Proyectos de Ley N° 154 (#6) y Ley N° 699 (#11), Reglamento PRFT (#16) e Informe de Condicionalidades (#18)',
+            subtitle: 'Cuatro compromisos transversales cumplidos en beneficio directo de los municipios',
+            responsible: 'MEFP + Min. RREE + Min. Presidencia + SEA + GAD + GAM',
+            date: 'Estado: Cumplido',
+            status: 'Cumplido',
             tone: 'dorado',
-            docRef: 'Guía Operativa Municipal GOM-5050-2026'
-          },
-          {
-            id: 'GAM-RES-04',
-            title: 'Índice Público de Desempeño y Esfuerzo Fiscal Municipal en línea',
-            subtitle: 'Incentiva buenas prácticas de transparencia e inversión ciudadana',
-            date: 'Verificado · Nov 2026',
-            status: 'Publicado',
-            tone: 'verde',
-            docRef: 'Boletín Estadístico Autonómico BEA-GAM-05'
+            docRef: 'Compromisos.docx · Filas #6, #11, #16 y #18'
           }
         ],
         sourceRef: {
-          document: 'Compendio de Resultados Verificados — Nivel Municipal',
-          code: 'CRV-GAM-2026',
-          entity: 'Servicio Estatal de Autonomías · Unidad Municipal',
+          document: 'Compromisos Cumplidos y Entregados — Compromisos.docx',
+          code: 'RES-GAM-DOCX',
+          entity: 'NCE · AMB · FAM-Bolivia · SEA',
           updatedAt: 'Noviembre 2026'
         }
       },
 
       proximasActividades: {
-        sectionTitle: 'Próximas Actividades con Municipios (GAM)',
-        subtitle: 'Brigadas técnicas móviles, talleres catastrales y rondas departamentales',
+        sectionTitle: 'Próximas Actividades y Mesas Programadas (GAM)',
+        subtitle: 'Compromisos agendados para Noviembre 2026 y mesas técnicas en proceso',
         executiveSummary:
-          'Despliegue operativo hacia capitales y provincias para capacitar equipos técnicos municipales en la nueva programación 50/50 y acompañar carteras de inversión local para la gestión 2027.',
+          'Seguimiento directo a los compromisos programados de Salud (Cajas de Salud, distribución de ítems y sostenibilidad del SUS), Seguridad Ciudadana e ITV, viabilidad y norma de devolución 2026 del 12% FPIEEH y nueva fórmula de distribución fiscal.',
         metrics: [
-          { label: 'Rutas departamentales', value: '9', helper: 'Brigadas móviles en provincias', tone: 'verde' },
-          { label: 'Técnicos a capacitar', value: '650+', helper: 'Directores financieros y de planificación', tone: 'dorado' },
-          { label: 'Inicio de brigadas', value: '09 Dic', helper: 'Arranque en Oruro, Potosí y Chuquisaca', tone: 'amarillo' }
+          { label: 'Mesas Salud y Seguridad', value: '4 agendadas', helper: 'Filas #27, #28, #29 y #30 (Nov 2026)', tone: 'dorado' },
+          { label: 'Procesos técnicos activos', value: '6 en curso', helper: 'FPIEEH (#1, #4), Fórmula (#14), APP, Sist. GAD', tone: 'amarillo' },
+          { label: 'Meta vigencia 50/50', value: '01/01/2027', helper: 'Nuevo régimen fiscal municipal', tone: 'verde' }
         ],
         items: [
           {
-            id: 'GAM-ACT-01',
-            title: 'Caravana de Asistencia Técnica Presupuestaria para Municipios Rurales',
-            subtitle: 'Sedes iniciales: Oruro, Potosí y Sucre · Atención personalizada por municipio',
-            date: '09 Dic 2026',
-            status: 'Confirmada',
-            tone: 'verde',
-            docRef: 'Cronograma de Brigadas Móviles CBM-GAM-01'
-          },
-          {
-            id: 'GAM-ACT-02',
-            title: 'Foro de Ciudades Intermedias: Movilidad, Mercados y Desarrollo Urbano Sostenible',
-            subtitle: 'Sede: Montero / Riberalta / Tupiza (simultáneo) · Red de ciudades intermedias',
-            date: '15 Ene 2027',
-            status: 'Confirmada',
-            tone: 'verde',
-            docRef: 'Convocatoria Red Ciudades Intermedias RCI-2027'
-          },
-          {
-            id: 'GAM-ACT-03',
-            title: 'Laboratorio Práctico de Catastro Digital y Mejora de Ingresos Propios GAM',
-            subtitle: 'Modalidad Virtual + Presencial en las 9 AMDEs departamentales',
-            date: '29 Ene 2027',
-            status: 'En agenda',
-            tone: 'amarillo',
-            docRef: 'Sílabo Técnico Catastral STC-2027-01'
-          },
-          {
-            id: 'GAM-ACT-04',
-            title: 'Plenario Anual del Sistema Asociativo Municipal de Evaluación 50/50',
-            subtitle: 'Sede: La Paz · Presentación de metas municipales 2027',
-            date: '19 Feb 2027',
-            status: 'Planificada',
+            id: 'SALUD-27-28-29',
+            title: 'Salud Municipal: Estado de deudas con Cajas de Salud (#27), Mesa de distribución de ítems (#28) y Sostenibilidad del SUS (#29)',
+            subtitle: 'Tres compromisos programados con el Ministerio de Salud y los GAM',
+            responsible: 'Min. Salud + GAM',
+            date: 'Noviembre 2026',
+            status: 'Noviembre 2026',
             tone: 'dorado',
-            docRef: 'Agenda Anual Asociativa AAA-GAM-2027'
+            docRef: 'Compromisos.docx · Filas #27, #28 y #29'
+          },
+          {
+            id: 'SEG-30',
+            title: 'Mesa técnica y análisis sobre Seguridad Ciudadana e Inspección Técnica Vehicular (ITV)',
+            subtitle: 'Coordinación intergubernamental sobre seguridad y recursos municipales',
+            responsible: 'Min. Gobierno',
+            date: 'Noviembre 2026',
+            status: 'Noviembre 2026',
+            tone: 'dorado',
+            docRef: 'Compromisos.docx · Fila #30'
+          },
+          {
+            id: 'FPIEEH-01-04',
+            title: 'Ley N° 767 (FPIEEH): Informe de viabilidad del 12% (#1) y Norma de devolución de recursos gestión 2026 (#4)',
+            subtitle: 'Avance técnico hacia la suspensión y restitución de retenciones a los GAM',
+            responsible: 'Min. Hidrocarburos + MEFP',
+            date: 'En proceso',
+            status: 'En proceso',
+            tone: 'amarillo',
+            docRef: 'Compromisos.docx · Filas #1 y #4'
+          },
+          {
+            id: 'FISC-14-46',
+            title: 'Estudio de nueva fórmula de distribución fiscal (#14) y Sistematización de diagnósticos GAD por la AMB (#46)',
+            subtitle: 'Considera población, capacidad fiscal, esfuerzo recaudatorio, NBI, IDH y costos reales urbanos',
+            responsible: 'MEFP + GAM + AMB',
+            date: 'En proceso / En curso',
+            status: 'En proceso',
+            tone: 'amarillo',
+            docRef: 'Compromisos.docx · Filas #14 y #46'
           }
         ],
         sourceRef: {
-          document: 'Agenda Operativa Territorial con Gobiernos Municipales 2026–2027',
-          code: 'AOT-GAM-2027',
-          entity: 'Secretaría de Coordinación con Gobiernos Municipales',
-          updatedAt: '30 Nov 2026'
+          document: 'Compromisos.docx — Hitos Programados y En Proceso (GAM)',
+          code: 'ACT-GAM-DOCX',
+          entity: 'Min. Salud · Min. Gobierno · MEFP · AMB · FAM',
+          updatedAt: 'Noviembre 2026'
         }
       }
     },
 
     /* ========================================================================
-       3. GAR — GOBIERNO AUTÓNOMO REGIONAL
+       3. GAR — 2.6 GOBIERNO AUTÓNOMO REGIONAL DEL GRAN CHACO
        ======================================================================== */
     GAR: {
       reuniones: {
-        sectionTitle: 'Mesas Bilaterales de Autonomía Regional',
-        subtitle: 'Trabajo focalizado con el Gobierno Autónomo Regional del Gran Chaco y proyecciones regionales',
+        sectionTitle: 'Mesas Técnicas — Gobierno Autónomo Regional del Gran Chaco (GAR)',
+        subtitle: 'Encuentro intergubernamental en Yacuiba y diagnóstico técnico de cuatro ejes',
         executiveSummary:
-          'Diálogo especializado con las autoridades ejecutivas y de la Asamblea Regional del Gran Chaco para consolidar el ejercicio efectivo de las competencias regionales, su articulación con el nivel departamental y su tratamiento específico en la Agenda 50/50.',
+          'En el marco de la co-construcción de la Agenda 50/50, el Gobierno Autónomo Regional del Gran Chaco remitió su diagnóstico al SEA y desarrolló en Yacuiba la reunión técnica con el Viceministerio de Autonomías.',
         metrics: [
-          { label: 'Mesas especializadas', value: '6', helper: 'Ejecutivo Regional y Asamblea Regional', tone: 'dorado' },
-          { label: 'Jurisdicciones integradas', value: '3', helper: 'Yacuiba, Villa Montes y Caraparí', tone: 'verde' },
-          { label: 'Acuerdos de agenda', value: '100%', helper: 'Hoja de ruta regional consensuada', tone: 'verde' }
+          { label: 'Sede reunión técnica', value: 'Yacuiba', helper: 'Realizada el 06/11/2026', tone: 'verde' },
+          { label: 'Propuesta regional', value: '4 ejes', helper: 'Finanzas, transferencias, servicios y ley', tone: 'dorado' },
+          { label: 'Tabla 2.6 GAR', value: '3 compromisos', helper: 'Red Vial, Salud/Educación y Transferencia', tone: 'verde' }
         ],
         items: [
           {
             id: 'GAR-REU-01',
-            title: 'Instalación de la Mesa Bilateral Agenda 50/50 — Gobierno Autónomo Regional',
-            subtitle: 'Sede: Yacuiba · Ejecutivo Regional, Ejecutivos de Desarrollo y equipo SEA',
-            date: '28 Ago 2026',
-            status: 'Realizada',
+            title: 'Presentación del Diagnóstico Técnico del Gobierno Autónomo Regional del Gran Chaco al SEA',
+            subtitle: 'Propuestas organizadas en cuatro ejes temáticos para fortalecer su autonomía financiera y gestión de servicios',
+            responsible: 'Gobierno Autónomo Regional del Gran Chaco + SEA',
+            date: 'Previo a mesa técnica',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Acta de Instalación Regional AIR-GAR-01/2026'
+            docRef: 'Diagnóstico Técnico GARGCH – SEA'
           },
           {
             id: 'GAR-REU-02',
-            title: 'Comisión de Articulación Competencial Nivel Central – GAD Tarija – GAR Gran Chaco',
-            subtitle: 'Sede: Villa Montes · Delimitación clara de programas concurrentes',
-            date: '25 Sep 2026',
-            status: 'Realizada',
+            title: 'Mesa Técnica sobre el Pacto Fiscal 50/50 en Yacuiba entre el Nivel Central y el GAR Gran Chaco',
+            subtitle: 'Participaron el Viceministro Adrián Oliva, Ejecutivo Regional David Rojas, Ejecutivos de Villa Montes y Caraparí y Asamblea Regional',
+            responsible: 'Viceministerio de Autonomías + SEA + GAR Gran Chaco + ALD Tarija',
+            date: '06/11/2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Acta Tripartita de Coordinación ATC-GAR-03'
-          },
-          {
-            id: 'GAR-REU-03',
-            title: 'Mesa de Desarrollo Productivo, Recursos Hídricos y Transición Energética Regional',
-            subtitle: 'Sede: Caraparí · Reconversión productiva agroindustrial del Chaco',
-            date: '29 Oct 2026',
-            status: 'Realizada',
-            tone: 'verde',
-            docRef: 'Memoria Productiva Regional MPR-GAR-05'
-          },
-          {
-            id: 'GAR-REU-04',
-            title: 'Sesión Técnica sobre Régimen Económico-Financiero de las Autonomías Regionales',
-            subtitle: 'Modalidad Híbrida · Equipos jurídicos y presupuestarios GAR',
-            date: '24 Nov 2026',
-            status: 'En curso',
-            tone: 'amarillo',
-            docRef: 'Minuta Jurídico-Fiscal MJF-GAR-06/2026'
+            docRef: 'Acta de Reunión Técnica GAR Gran Chaco – NCE (06/11/2026)'
           }
         ],
         sourceRef: {
-          document: 'Expediente de Coordinación Intergubernamental — Autonomía Regional',
-          code: 'ECI-GAR-2026',
-          entity: 'Unidad de Autonomías Regionales y Descentralización',
+          document: 'Acta de Reunión Técnica GAR Gran Chaco – Nivel Central del Estado',
+          code: 'ACTA-GAR-0611',
+          entity: 'Viceministerio de Autonomías · SEA · GAR Gran Chaco',
           updatedAt: 'Noviembre 2026'
         }
       },
 
       compromisos: {
-        sectionTitle: 'Compromisos Estratégicos con el Nivel Regional (GAR)',
-        subtitle: 'Sostenibilidad financiera, reconversión productiva y ejercicio pleno del Estatuto Regional',
+        sectionTitle: 'Compromisos Oficiales — 2.6 Gobierno Autónomo Regional del Gran Chaco (GAR)',
+        subtitle: '3 compromisos directos GAR + 7 del Nivel Central (NCE ↔ GAR) + 2 Conjuntos (Compromisos.docx)',
         executiveSummary:
-          'Acuerdos dirigidos a superar la dependencia exclusiva de rentas extractivas mediante diversificación productiva regional, estabilidad en las transferencias directas y plena operatividad administrativa del Gobierno Autónomo Regional.',
+          'Transcripción literal de la sección "2.6 Gobierno Autónomo Regional del Gran Chaco (GAR)" de Compromisos.docx (Red Vial Fundamental, Salud y Educación, y Transferencia directa de recursos), articulada con los compromisos nacionales en los que participa el GAR.',
         metrics: [
-          { label: 'Compromisos estratégicos', value: '8', helper: 'Ejes fiscal, productivo y normativo', tone: 'dorado' },
-          { label: 'Avance de cumplimiento', value: '88%', helper: '7 en ejecución avanzada · 1 en ajuste', tone: 'verde' },
-          { label: 'Cartera hídrica/productiva', value: '12 proy.', helper: 'Priorizados para el Gran Chaco', tone: 'verde' }
+          { label: 'Propios Tabla 2.6 GAR', value: '3', helper: 'Red Vial, Salud/Educación y Transf. directa', tone: 'dorado' },
+          { label: 'En proceso / Continuos', value: '3', helper: 'Ley Coparticipación (#24), LMAD (#20), Cronograma', tone: 'amarillo' },
+          { label: 'Total vinculados GAR', value: String(garCommitments.length), helper: '3 directos + 7 NCE + 2 conjuntos', tone: 'verde' }
         ],
-        items: [
-          {
-            id: 'GAR-COM-01',
-            title: 'Reconocimiento expreso de la Autonomía Regional en el flujo directo del modelo 50/50',
-            subtitle: 'Garantiza previsibilidad presupuestaria y titularidad operativa del GAR',
-            date: 'Meta: Dic 2026',
-            status: 'Cumplido',
-            tone: 'verde',
-            progress: 100,
-            docRef: 'Acuerdo Específico GAR-5050 N.º 01/2026'
-          },
-          {
-            id: 'GAR-COM-02',
-            title: 'Fondo de Reconversión Productiva e Infraestructura de Riego para el Chaco',
-            subtitle: 'Diversificación económica ante la declinación natural de campos gasíferos',
-            date: 'Meta: Feb 2027',
-            status: 'En ejecución',
-            tone: 'verde',
-            progress: 86,
-            docRef: 'Convenio Productivo Hídrico CPH-GAR-02'
-          },
-          {
-            id: 'GAR-COM-03',
-            title: 'Interoperabilidad plena de sistemas administrativos y códigos institucionales GAR',
-            subtitle: 'Agilización de operaciones de crédito público, inversión y contrataciones',
-            date: 'Meta: Ene 2027',
-            status: 'En ejecución',
-            tone: 'verde',
-            progress: 90,
-            docRef: 'Protocolo Técnico Presupuestario PTP-GAR-03'
-          },
-          {
-            id: 'GAR-COM-04',
-            title: 'Reglamentación de transferencia ordenada de competencias departamentales al GAR',
-            subtitle: 'En el marco del Estatuto Autonómico Regional constitucionalizado',
-            date: 'Meta: Mar 2027',
-            status: 'En revisión',
-            tone: 'amarillo',
-            progress: 68,
-            docRef: 'Mesa Jurídica Estatutaria MJE-GAR-04'
-          }
-        ],
+        items: garCommitments,
         sourceRef: {
-          document: 'Matriz de Seguimiento de Compromisos Regionales GAR',
-          code: 'MSC-GAR-2026-V2',
-          entity: 'Comisión Bilateral Nivel Central – GAR Gran Chaco',
-          updatedAt: '30 Nov 2026'
+          document: 'Compromisos.docx — Sección 2.6 GAR Gran Chaco, NCE y Conjuntos',
+          code: 'COMPROMISOS-DOCX-GAR',
+          entity: 'GAR Gran Chaco · MEFP · VAT · SEA',
+          updatedAt: 'Noviembre 2026'
         }
       },
 
       resultados: {
-        sectionTitle: 'Resultados Obtenidos con la Autonomía Regional',
-        subtitle: 'Instrumentos aprobados y logros verificables para el modelo autonómico regional',
+        sectionTitle: 'Resultados Obtenidos en la Autonomía Regional (GAR)',
+        subtitle: 'Acta Técnica de Yacuiba e incorporación expresa del GAR en el Pacto Fiscal',
         executiveSummary:
-          'Consolidación técnica de la Autonomía Regional como actor con voz y tratamiento propio dentro del rediseño fiscal boliviano, destrabando inversiones estratégicas en agua y corredores productivos.',
+          'Incorporación expresa del GAR en la Mesa Técnica de la Ley Especial de Coparticipación Tributaria (#24) y en el Estudio de Fondos de Compensación (#22), junto con la suscripción del Acta de Yacuiba y el reemplazo de la Ley N° 699 (#11).',
         metrics: [
-          { label: 'Instrumentos aprobados', value: '4', helper: 'Protocolos fiscales y de inversión', tone: 'verde' },
-          { label: 'Estatuto operativo', value: '100%', helper: 'Competencias mapeadas y costeadas', tone: 'verde' },
-          { label: 'Proyectos hídricos listos', value: '7', helper: 'Con preinversión aprobada', tone: 'dorado' }
+          { label: 'Mesa Coparticipación', value: 'Incorporado', helper: 'NCE + GAD + GAM + CONAIOC + GAR (#24)', tone: 'verde' },
+          { label: 'Acta Técnica Regional', value: 'Suscrita', helper: 'Yacuiba, 06/11/2026', tone: 'verde' },
+          { label: 'Cooperación Externa', value: 'Cumplido', helper: 'Proyecto reemplazo Ley N° 699 (#11)', tone: 'dorado' }
         ],
         items: [
           {
             id: 'GAR-RES-01',
-            title: 'Diagnóstico Integral de Sostenibilidad Fiscal Pos-Hidrocarburos del Gran Chaco',
-            subtitle: 'Hoja de ruta económica 2026–2035 validada con actores productivos regionales',
-            date: 'Verificado · Oct 2026',
-            status: 'Verificado',
+            title: 'Suscripción del Acta de Reunión Técnica Agenda 50/50 — GAR Gran Chaco y Nivel Central',
+            subtitle: 'Formaliza los compromisos sobre Red Vial Fundamental, Salud y Educación, y Transferencia directa de recursos',
+            responsible: 'GAR Gran Chaco + Viceministerio de Autonomías + SEA',
+            date: '06/11/2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Estudio Técnico Fiscal ETF-GAR-01/2026'
+            docRef: 'Acta Técnica GAR Gran Chaco (06/11/2026)'
           },
           {
             id: 'GAR-RES-02',
-            title: 'Habilitación de Canal Directo de Cofinanciamiento para Proyectos Hídricos Regionales',
-            subtitle: 'Acceso directo del GAR a programas nacionales de riego y represas',
-            date: 'Verificado · Nov 2026',
-            status: 'Consolidado',
-            tone: 'verde',
-            docRef: 'Resolución Biministerial RBM-GAR-07/2026'
+            title: 'Participación formal del GAR en la Ley Especial de Coparticipación (#24) y Fondos de Compensación (#22)',
+            subtitle: 'Reconocimiento expreso en la matriz oficial de Compromisos.docx',
+            responsible: 'NCE + GAD + GAM + CONAIOC + GAR',
+            date: 'Vigente · 2026',
+            status: 'En proceso',
+            tone: 'dorado',
+            docRef: 'Compromisos.docx · Filas #22 y #24'
           },
           {
             id: 'GAR-RES-03',
-            title: 'Mapa Competencial Regional sin duplicidades administrativas aprobado',
-            subtitle: 'Claridad operativa entre Alcaldías chaqueñas, Gobernación y Ejecutivo Regional',
-            date: 'Verificado · Nov 2026',
-            status: 'Consolidado',
-            tone: 'dorado',
-            docRef: 'Informe de Compatibilidad Competencial ICC-GAR-02'
-          },
-          {
-            id: 'GAR-RES-04',
-            title: 'Guía Referencial para Futuros Procesos de Conformación de Regiones Planificadas',
-            subtitle: 'Sistematiza la experiencia institucional del Gran Chaco para otras macrorregiones',
-            date: 'Verificado · Oct 2026',
-            status: 'Publicado',
+            title: 'Proyecto de reemplazo de Ley N° 699 (#11) y vigencia de Leyes N° 1755 y N° 1763 para las ETA',
+            subtitle: 'Acceso ágil a cooperación internacional y destrabe de convenios intergubernativos',
+            responsible: 'Min. RREE + SEA + Órgano Ejecutivo + ALP',
+            date: 'Cumplido · 2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Publicación Institucional SEA-GAR-2026'
+            docRef: 'Compromisos.docx #11 · Leyes 1755 y 1763'
           }
         ],
         sourceRef: {
-          document: 'Reporte de Logros Institucionales — Autonomía Regional',
-          code: 'RLI-GAR-2026',
-          entity: 'Servicio Estatal de Autonomías',
+          document: 'Acta Técnica GAR Gran Chaco y Compromisos.docx',
+          code: 'RES-GAR-DOCX',
+          entity: 'SEA · Viceministerio de Autonomías · GAR',
           updatedAt: 'Noviembre 2026'
         }
       },
 
       proximasActividades: {
-        sectionTitle: 'Próximas Actividades en el Nivel Regional (GAR)',
-        subtitle: 'Sesiones en territorio, evaluación de proyectos hídricos y talleres de gestión',
+        sectionTitle: 'Próximas Actividades — Gobierno Autónomo Regional (GAR)',
+        subtitle: 'Desarrollo técnico de los tres compromisos directos de la sección 2.6',
         executiveSummary:
-          'Actividades programadas directamente en la región chaqueña para dar seguimiento en terreno a la cartera productiva, capacitar equipos técnicos regionales y proyectar el presupuesto plurianual.',
+          'Ejecución técnica de los tres compromisos directos del GAR en Compromisos.docx: examinar asignación de recursos para la Red Vial Fundamental, identificar necesidades en salud y educación, y analizar viabilidad de transferencia directa.',
         metrics: [
-          { label: 'Sesiones en territorio', value: '4', helper: 'Yacuiba, Caraparí y Villa Montes', tone: 'dorado' },
-          { label: 'Revisión de metas', value: 'Mensual', helper: 'Comité operativo permanente', tone: 'verde' },
-          { label: 'Próximo hito', value: '16 Dic', helper: 'Mesa Productiva en Yacuiba', tone: 'amarillo' }
+          { label: 'Estudios propios GAR', value: '3 estudios', helper: 'Filas #52, #53 y #54 de Compromisos.docx', tone: 'dorado' },
+          { label: 'Mesas nacionales activas', value: '2 en proceso', helper: 'Ley Coparticipación (#24) y LMAD (#20)', tone: 'amarillo' },
+          { label: 'Meta vigencia 50/50', value: '01/01/2027', helper: 'Aplicación progresiva gestión 2027', tone: 'verde' }
         ],
         items: [
           {
             id: 'GAR-ACT-01',
-            title: 'Mesa Territorial de Arranque de Proyectos de Riego Tecnificado y Agua',
-            subtitle: 'Sede: Yacuiba · Inspección técnica y firma de cronogramas de ejecución',
-            date: '16 Dic 2026',
-            status: 'Confirmada',
-            tone: 'verde',
-            docRef: 'Agenda Territorial Chaco ATC-12/2026'
+            title: 'Análisis de viabilidad técnica, financiera y jurídica de mecanismos de transferencia directa de recursos',
+            subtitle: 'Desarrollo del compromiso directo de autonomía financiera regional',
+            responsible: 'GAR',
+            date: 'Compromisos.docx · Tabla 2.6',
+            status: 'En agenda',
+            tone: 'dorado',
+            docRef: 'Compromisos.docx · Fila #54'
           },
           {
             id: 'GAR-ACT-02',
-            title: 'Taller de Presupuesto por Resultados y Alianzas Público-Productivas Regionales',
-            subtitle: 'Sede: Villa Montes · Equipos técnicos del GAR y cámaras productivas',
-            date: '21 Ene 2027',
-            status: 'Confirmada',
-            tone: 'verde',
-            docRef: 'Programa de Capacitación Regional PCR-01/2027'
+            title: 'Examinar mecanismos para la Red Vial Fundamental (#52) e identificar necesidades en Salud y Educación (#53)',
+            subtitle: 'Coordinación intergubernamental sectorial en favor del GARGCH',
+            responsible: 'GAR',
+            date: 'Compromisos.docx · Tabla 2.6',
+            status: 'En agenda',
+            tone: 'dorado',
+            docRef: 'Compromisos.docx · Filas #52 y #53'
           },
           {
             id: 'GAR-ACT-03',
-            title: 'Sesión Conjunta con la Asamblea Regional sobre Normativa de Promoción Económica',
-            subtitle: 'Sede: Caraparí · Asesoramiento técnico normativo',
-            date: '11 Feb 2027',
-            status: 'En agenda',
+            title: 'Trabajo en la Mesa de la Ley Especial de Coparticipación (#24) y Estudio de Fondos de Compensación (#22)',
+            subtitle: 'Articulación fiscal nacional con participación directa del GAR',
+            responsible: 'MEFP + GAD + GAM + CONAIOC + GAR',
+            date: 'En proceso',
+            status: 'En proceso',
             tone: 'amarillo',
-            docRef: 'Cronograma Normativo Regional CNR-2027'
-          },
-          {
-            id: 'GAR-ACT-04',
-            title: 'Informe Público Anual de Avances de la Agenda 50/50 en la Región del Gran Chaco',
-            subtitle: 'Audiencia regional abierta con organizaciones sociales y productivas',
-            date: '26 Feb 2027',
-            status: 'Planificada',
-            tone: 'dorado',
-            docRef: 'Plan de Socialización Regional PSR-2027'
+            docRef: 'Compromisos.docx · Filas #22 y #24'
           }
         ],
         sourceRef: {
-          document: 'Calendario Operativo Bilateral GAR 2026–2027',
-          code: 'COB-GAR-2027',
-          entity: 'Mesa Técnica Autonomía Regional',
-          updatedAt: '30 Nov 2026'
+          document: 'Compromisos.docx — Sección 2.6 GAR Gran Chaco',
+          code: 'ACT-GAR-DOCX',
+          entity: 'GAR Gran Chaco · SEA · MEFP',
+          updatedAt: 'Noviembre 2026'
         }
       }
     },
 
     /* ========================================================================
-       4. GAIOC — GOBIERNO AUTÓNOMO INDÍGENA ORIGINARIO CAMPESINO
+       4. GAIOC — COORDINADORA NACIONAL DE AUTONOMÍAS INDÍGENA ORIGINARIO CAMPESINAS (CONAIOC)
        ======================================================================== */
     GAIOC: {
       reuniones: {
-        sectionTitle: 'Diálogos Interculturales con Autonomías Indígenas (GAIOC)',
-        subtitle: 'Coordinación directa con la CONAIOC, gobiernos indígenas vigentes y territorios en conversión',
+        sectionTitle: 'Encuentros con la CONAIOC y los 9 GAIOC Consolidados',
+        subtitle: 'Jornadas técnicas de Cochabamba y Vinto junto al Viceministerio de Autonomías y Tierras y el SEA',
         executiveSummary:
-          'Encuentros horizontales e interculturales con las autoridades originarias (Mburuvichas, Mallkus, Jilakatas y órganos de decisión propia) para asegurar que la Agenda 50/50 respete sus normas y procedimientos propios sin trabas burocráticas.',
+          'Articulación nacional convocada por la CONAIOC con participación de Charagua Iyambae, Uru Chipaya, Kereimba Iyambae, Salinas, Raqaypampa, Jatun Ayllu Yura, Territorio Indígena Multiétnico (TIM), Challa y Lomerío, más territorios en conversión.',
         metrics: [
-          { label: 'GAIOC constituidas activas', value: '7 / 7', helper: '100% de gobiernos vigentes integrados', tone: 'verde' },
-          { label: 'Procesos en transición', value: '12', helper: 'Territorios acompañados técnicamente', tone: 'dorado' },
-          { label: 'Encuentros interculturales', value: '14', helper: 'Tierras bajas y tierras altas', tone: 'verde' }
+          { label: 'GAIOC consolidados', value: '9 gobiernos', helper: 'Representación nacional plena', tone: 'verde' },
+          { label: 'Encuentro nacional', value: '11–12 Sep', helper: 'Cochabamba y Vinto (Acta oficial)', tone: 'verde' },
+          { label: 'Tabla CONAIOC', value: '4 compromisos', helper: 'Consejo Asesor, Asistencia, Fondos y Ley', tone: 'dorado' }
         ],
         items: [
           {
             id: 'GAIOC-REU-01',
-            title: 'Encuentro Plurinacional de Autoridades GAIOC y CONAIOC por la Agenda 50/50',
-            subtitle: 'Sede: Cochabamba · Charagua Iyambae, Raqaypampa, Uru Chipaya, Salinas, Kereimba, Yura y TIM',
-            date: '27 Ago 2026',
-            status: 'Realizada',
+            title: 'Reunión Técnica de la CONAIOC y los 9 GAIOC Consolidados en Cochabamba',
+            subtitle: 'Construcción de posición conjunta sobre LMAD, gestión pública indígena, financiamiento y consulta previa',
+            responsible: 'CONAIOC + 9 GAIOCs + Organizaciones en proceso autonómico',
+            date: '11/09/2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Acta Plurinacional CONAIOC-5050 N.º 01/2026'
+            docRef: 'Posición Conjunta CONAIOC (11/09/2026)'
           },
           {
             id: 'GAIOC-REU-02',
-            title: 'Mesa Intercultural de Tierras Bajas: Gestión Territorial y Fondos Comunitarios',
-            subtitle: 'Sede: Charagua Iyambae (Santa Cruz) · Autonomías guaraníes y amazónicas (TIM)',
-            date: '23 Sep 2026',
-            status: 'Realizada',
+            title: 'Encuentro Oficial entre el Viceministerio de Autonomías y Tierras, el SEA y la CONAIOC en Vinto',
+            subtitle: 'Estructuración de la hoja de ruta de la Agenda 50/50 para superar cuellos de botella administrativos y financieros',
+            responsible: 'Viceministerio de Autonomías y Tierras + SEA + CONAIOC',
+            date: '12/09/2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Memoria Territorial Tierras Bajas GAIOC-04/2026'
-          },
-          {
-            id: 'GAIOC-REU-03',
-            title: 'Mesa Intercultural de Tierras Altas y Valles: Administración Pública Comunitaria',
-            subtitle: 'Sede: Raqaypampa / Oruro · Nación Uru Chipaya, Salinas, Jatun Ayllu Yura y Raqaypampa',
-            date: '22 Oct 2026',
-            status: 'Realizada',
-            tone: 'verde',
-            docRef: 'Acta Intercultural Andina GAIOC-08/2026'
-          },
-          {
-            id: 'GAIOC-REU-04',
-            title: 'Comisión de Desburocratización de Trámites para Nuevas GAIOC en Conversión',
-            subtitle: 'Sede: La Paz · Revisión de requisitos de habilitación de cuentas fiscales y códigos',
-            date: '25 Nov 2026',
-            status: 'En curso',
-            tone: 'amarillo',
-            docRef: 'Minuta Interinstitucional GAIOC-12/2026'
+            docRef: 'Acta de Reunión VAT – CONAIOC (12/09/2026)'
           }
         ],
         sourceRef: {
-          document: 'Registro Plurinacional de Diálogo con Autonomías Indígenas',
-          code: 'RPDAI-GAIOC-2026',
-          entity: 'Dirección de Autonomías Indígena Originario Campesinas y CONAIOC',
+          document: 'Acta de Reunión entre el Viceministerio de Autonomías y Tierras con la CONAIOC',
+          code: 'ACTA-CONAIOC-1209',
+          entity: 'CONAIOC · Viceministerio de Autonomías y Tierras · SEA',
           updatedAt: 'Noviembre 2026'
         }
       },
 
       compromisos: {
-        sectionTitle: 'Compromisos Interculturales con las GAIOC',
-        subtitle: 'Equidad financiera, adecuación normativa a sistemas propios y fortalecimiento comunitario',
+        sectionTitle: 'Compromisos Oficiales — CONAIOC / Gobiernos Indígenas (GAIOC)',
+        subtitle: '4 compromisos directos CONAIOC + 6 del Nivel Central (NCE ↔ CONAIOC) + 2 Conjuntos (Compromisos.docx)',
         executiveSummary:
-          'Compromisos orientados a garantizar igualdad jerárquica constitucional de las GAIOC en el acceso a recursos del 50/50, adaptando los sistemas estatales de planificación y contratación a sus formas colectivas de gestión y control social.',
+          'Transcripción literal de la tabla "Coordinadora Nacional de Autonomías Indígena Originario Campesinas (CONAIOC)" de Compromisos.docx (Consejo Asesor Permanente, Asistencia Técnica a los 9 GAIOCs, Recuperación de Fondos y Ley de Gestión Pública), más los compromisos nacionales vinculados.',
         metrics: [
-          { label: 'Acuerdos interculturales', value: '12', helper: 'Consensuados con la CONAIOC', tone: 'dorado' },
-          { label: 'Avance concertado', value: '83%', helper: '10 en cumplimiento · 2 en ajuste normativo', tone: 'verde' },
-          { label: 'Fondo comunitario directo', value: '100%', helper: 'Acceso habilitado sin intermediación', tone: 'verde' }
+          { label: 'Propios Tabla CONAIOC', value: '4', helper: 'Filas #48, #49, #50 y #51', tone: 'dorado' },
+          { label: 'Alcance técnico directo', value: '9 GAIOCs', helper: 'Asistencia en Subsistemas de Administración', tone: 'verde' },
+          { label: 'Total vinculados GAIOC', value: String(gaiocCommitments.length), helper: '4 directos + 6 NCE + 2 conjuntos', tone: 'amarillo' }
         ],
-        items: [
-          {
-            id: 'GAIOC-COM-01',
-            title: 'Incorporación plena y directa de las GAIOC en la redistribución fiscal 50/50 con piso solidario',
-            subtitle: 'Reconoce extensión territorial, vulnerabilidad climática y dispersión poblacional comunitaria',
-            date: 'Meta: Dic 2026',
-            status: 'Cumplido',
-            tone: 'verde',
-            progress: 100,
-            docRef: 'Acuerdo Plurinacional GAIOC-5050 N.º 01/2026'
-          },
-          {
-            id: 'GAIOC-COM-02',
-            title: 'Reglamento Especial de Contrataciones y Ejecución Comunitaria Directa',
-            subtitle: 'Permite ejecutar obras menores y productivas según usos y costumbres con auditoría transparente',
-            date: 'Meta: Ene 2027',
-            status: 'En ejecución',
-            tone: 'verde',
-            progress: 84,
-            docRef: 'Proyecto de Norma Especial Comunitaria PNEC-02'
-          },
-          {
-            id: 'GAIOC-COM-03',
-            title: 'Ventanilla Intercultural de Habilitación Rápida para Nuevos Gobiernos Indígenas',
-            subtitle: 'Reduce de 18 meses a 60 días la transición operativa tras aprobación de Estatuto/Referendo',
-            date: 'Meta: Feb 2027',
-            status: 'En ejecución',
-            tone: 'verde',
-            progress: 78,
-            docRef: 'Protocolo de Transición Ágil PTA-GAIOC-05'
-          },
-          {
-            id: 'GAIOC-COM-04',
-            title: 'Acceso directo de los TCO/TIOC autónomos a fondos climáticos y de resiliencia hídrica',
-            subtitle: 'Gestión integral de bosques, camélidos, quinua y soberanía alimentaria comunitaria',
-            date: 'Meta: Mar 2027',
-            status: 'En revisión',
-            tone: 'amarillo',
-            progress: 65,
-            docRef: 'Mesa Ambiental Comunitaria MAC-GAIOC-07'
-          }
-        ],
+        items: gaiocCommitments,
         sourceRef: {
-          document: 'Matriz de Compromisos Plurinacionales con las GAIOC',
-          code: 'MCP-GAIOC-2026-V3',
-          entity: 'Mesa Conjunta Nivel Central – CONAIOC',
-          updatedAt: '30 Nov 2026'
+          document: 'Compromisos.docx — Tabla CONAIOC, Tabla NCE y Compromisos Conjuntos',
+          code: 'COMPROMISOS-DOCX-CONAIOC',
+          entity: 'CONAIOC · NCE · VAT · SEA · MEFP',
+          updatedAt: 'Noviembre 2026'
         }
       },
 
       resultados: {
-        sectionTitle: 'Resultados Obtenidos junto a las GAIOC',
-        subtitle: 'Avances verificados en inclusión fiscal, desburocratización y gestión pública con identidad',
+        sectionTitle: 'Resultados Obtenidos junto a la CONAIOC y los GAIOC',
+        subtitle: 'Acta de Vinto, inclusión en la Ley Especial de Coparticipación y normas habilitantes',
         executiveSummary:
-          'Hitos concretos que fortalecen la gestión autonómica indígena en Bolivia: reconocimiento rápido de autoridades originarias rotativas en sistemas financieros, guías contables bilingües/interculturales y financiamiento productivo directo.',
+          'Consolidación de una agenda única plurinacional de los 9 GAIOC consolidados, participación directa de la CONAIOC en la mesa redactora de la Ley Especial de Coparticipación Tributaria (#24) y acceso al nuevo marco de relacionamiento internacional (#11).',
         metrics: [
-          { label: 'GAIOC con código directo', value: '100%', helper: 'Incluyendo nuevos gobiernos constituidos', tone: 'verde' },
-          { label: 'Tiempo de firma habilitada', value: '5 días', helper: 'Antes demoraba hasta 3 meses', tone: 'verde' },
-          { label: 'Guías interculturales', value: '5', helper: 'Instrumentos adaptados a gestión propia', tone: 'dorado' }
+          { label: 'Agenda única indígena', value: '9 GAIOCs', helper: 'Consensuada con CONAIOC en Vinto', tone: 'verde' },
+          { label: 'Mesa Coparticipación', value: 'Integrada', helper: 'CONAIOC en Compromiso #24', tone: 'verde' },
+          { label: 'Cooperación Externa', value: 'Cumplido', helper: 'Proyecto reemplazo Ley N° 699 (#11)', tone: 'dorado' }
         ],
         items: [
           {
             id: 'GAIOC-RES-01',
-            title: 'Protocolo Exprés de Registro de Autoridades Originarias Rotativas en Cuentas Fiscales',
-            subtitle: 'Evita congelamiento de cuentas cuando cambian autoridades por turno o cabildo',
-            date: 'Verificado · Sep 2026',
-            status: 'Verificado',
+            title: 'Suscripción del Acta de Reunión Técnica entre el Viceministerio de Autonomías y Tierras y la CONAIOC',
+            subtitle: 'Priorización conjunta de reformas a la Ley N° 031 (LMAD), Ley de Gestión Pública GAIOC y financiamiento indígena',
+            responsible: 'VAT + SEA + CONAIOC + 9 GAIOCs',
+            date: '12/09/2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Instructivo Operativo Intercultural IOI-2026-03'
+            docRef: 'Acta VAT – CONAIOC (12/09/2026)'
           },
           {
             id: 'GAIOC-RES-02',
-            title: 'Transferencia directa de recursos para 21 proyectos comunitarios de agua y producción',
-            subtitle: 'Ejecutados en Charagua Iyambae, Uru Chipaya, Raqaypampa, Salinas, Yura, Kereimba y TIM',
-            date: 'Verificado · Nov 2026',
-            status: 'Consolidado',
-            tone: 'verde',
-            docRef: 'Reporte de Ejecución Comunitaria REC-GAIOC-11'
+            title: 'Inclusión expresa de la CONAIOC en la Mesa Técnica de la Ley Especial de Coparticipación Tributaria (#24)',
+            subtitle: 'Garantiza presencia directa de las autonomías indígenas en el rediseño fiscal 50/50',
+            responsible: 'NCE + GAD + GAM + CONAIOC + GAR',
+            date: 'En proceso · 2026',
+            status: 'En proceso',
+            tone: 'dorado',
+            docRef: 'Compromisos.docx · Fila #24'
           },
           {
             id: 'GAIOC-RES-03',
-            title: 'Aprobación de los Planes de Gestión Territorial Comunitaria (PGTC) homologados al SPIE',
-            subtitle: 'Articula la visión del Vivir Bien comunitario con el presupuesto plurianual estatal',
-            date: 'Verificado · Oct 2026',
-            status: 'Consolidado',
-            tone: 'dorado',
-            docRef: 'Certificación Metodológica PGTC-2026'
-          },
-          {
-            id: 'GAIOC-RES-04',
-            title: 'Sistematización Nacional de Buenas Prácticas de Transparencia en Asambleas Comunitarias',
-            subtitle: 'Reconoce la rendición de cuentas oral y escrita ante cabildos y tantachawis',
-            date: 'Verificado · Nov 2026',
-            status: 'Publicado',
+            title: 'Proyecto de reemplazo de la Ley N° 699 (#11) y vigencia de las Leyes N° 1755 y N° 1763',
+            subtitle: 'Facilita acceso de las ETA indígenas a cooperación internacional y agiliza acuerdos intergubernativos',
+            responsible: 'Min. RREE + SEA + Órgano Ejecutivo + ALP',
+            date: 'Cumplido · 2026',
+            status: 'Cumplido',
             tone: 'verde',
-            docRef: 'Cuaderno Intercultural SEA-CONAIOC N.º 04'
+            docRef: 'Compromisos.docx #11 · Leyes 1755 y 1763'
           }
         ],
         sourceRef: {
-          document: 'Informe de Resultados Interculturales — Autonomías Indígenas',
-          code: 'IRI-GAIOC-2026',
-          entity: 'Servicio Estatal de Autonomías · Unidad GAIOC',
+          document: 'Acta VAT – CONAIOC y Compromisos.docx',
+          code: 'RES-CONAIOC-DOCX',
+          entity: 'CONAIOC · VAT · SEA',
           updatedAt: 'Noviembre 2026'
         }
       },
 
       proximasActividades: {
-        sectionTitle: 'Próximas Actividades con Autonomías Indígenas (GAIOC)',
-        subtitle: 'Escuela itinerante de gestión comunitaria, intercambios territoriales y balance anual',
+        sectionTitle: 'Próximas Actividades — CONAIOC y 9 GAIOCs',
+        subtitle: 'Operativización de los cuatro compromisos directos de la tabla CONAIOC',
         executiveSummary:
-          'Agenda territorial concertada con la CONAIOC para llevar asistencia técnica directamente a las comunidades, acompañar nuevos estatutos autonómicos indígenas y consolidar la cartera comunitaria 2027.',
+          'Acciones previstas en Compromisos.docx: conformar el Consejo Asesor Permanente, desplegar asistencia técnica en Subsistemas de Administración para el personal de los 9 GAIOCs, gestionar la recuperación de fondos/regalías y tratar la Ley de Gestión Pública GAIOC.',
         metrics: [
-          { label: 'Talleres en territorio', value: '7', helper: 'Uno en cada GAIOC constituida', tone: 'verde' },
-          { label: 'Jóvenes técnicos propios', value: '140', helper: 'Formación en gestión pública indígena', tone: 'dorado' },
-          { label: 'Próximo encuentro', value: '14 Dic', helper: 'Sede: Territorio Indígena Multiétnico (TIM)', tone: 'amarillo' }
+          { label: 'Compromisos CONAIOC', value: '4 líneas', helper: 'Filas #48, #49, #50 y #51', tone: 'dorado' },
+          { label: 'Reforma LMAD y Pacto', value: 'En proceso', helper: 'Filas #20 y #24 con VAT y NCE', tone: 'amarillo' },
+          { label: 'Meta vigencia 50/50', value: '01/01/2027', helper: 'Nuevo régimen fiscal autonómico', tone: 'verde' }
         ],
         items: [
           {
             id: 'GAIOC-ACT-01',
-            title: 'Encuentro Territorial de Autonomías Indígenas de la Amazonía y Chaco en el TIM (Beni)',
-            subtitle: 'Intercambio de experiencias administrativas y cierre de programación 2027',
-            date: '14 Dic 2026',
-            status: 'Confirmada',
-            tone: 'verde',
-            docRef: 'Convocatoria CONAIOC-TIM N.º 06/2026'
+            title: 'Conformación del Consejo Asesor Permanente para agilizar procedimientos de consolidación AIOC y ajustes normativos',
+            subtitle: 'Coordinación interinstitucional entre el Ejecutivo y el movimiento autonómico indígena',
+            responsible: 'NCE + VAT + SEA + CONAIOC',
+            date: 'Compromisos.docx · Tabla CONAIOC',
+            status: 'En agenda',
+            tone: 'dorado',
+            docRef: 'Compromisos.docx · Fila #48'
           },
           {
             id: 'GAIOC-ACT-02',
-            title: 'Escuela Itinerante de Formación de Gestores Públicos Comunitarios Propios',
-            subtitle: 'Capacitación a jóvenes designados por sus comunidades en sistemas presupuestarios',
-            date: '20 Ene 2027',
-            status: 'Confirmada',
-            tone: 'verde',
-            docRef: 'Programa Escuela Gestión Comunitaria EGC-2027'
+            title: 'Asistencia Técnica sobre Sub Sistemas de Administración y otros temas para el personal de los 9 GAIOCs',
+            subtitle: 'Dirigida a los equipos técnico-administrativos de los gobiernos indígenas constituidos',
+            responsible: 'MEFP + SEA',
+            date: 'Compromisos.docx · Tabla CONAIOC',
+            status: 'En agenda',
+            tone: 'dorado',
+            docRef: 'Compromisos.docx · Fila #49'
           },
           {
             id: 'GAIOC-ACT-03',
-            title: 'Mesa de Acompañamiento a 12 Territorios en Proceso de Conversión a GAIOC',
-            subtitle: 'Sede: Sucre y La Paz · Seguimiento técnico y constitucional de estatutos',
-            date: '08 Feb 2027',
+            title: 'Gestión sobre Recuperación de Fondos Indígenas y apertura de regalías (#50) y propuesta de Ley de Gestión Pública (#51)',
+            subtitle: 'Trabajo normativo y financiero conjunto entre el Viceministerio de Autonomías y Tierras y el SEA',
+            responsible: 'VAT + SEA',
+            date: 'Compromisos.docx · Tabla CONAIOC',
             status: 'En agenda',
             tone: 'amarillo',
-            docRef: 'Hoja de Ruta Conversión GAIOC HRC-2027'
-          },
-          {
-            id: 'GAIOC-ACT-04',
-            title: 'Tantachawi / Asamblea Nacional de Evaluación Anual GAIOC — Agenda 50/50',
-            subtitle: 'Sede: Oruro (Uru Chipaya / Salinas) · Balance plurinacional de metas cumplidas',
-            date: '25 Feb 2027',
-            status: 'Planificada',
-            tone: 'dorado',
-            docRef: 'Agenda Anual CONAIOC-5050-2027'
+            docRef: 'Compromisos.docx · Filas #50 y #51'
           }
         ],
         sourceRef: {
-          document: 'Calendario Plurinacional de Actividades GAIOC 2026–2027',
-          code: 'CPA-GAIOC-2027',
-          entity: 'Coordinación Técnica CONAIOC – Nivel Central',
-          updatedAt: '30 Nov 2026'
+          document: 'Compromisos.docx — Tabla CONAIOC',
+          code: 'ACT-CONAIOC-DOCX',
+          entity: 'CONAIOC · VAT · SEA · MEFP',
+          updatedAt: 'Noviembre 2026'
         }
       }
     }
   };
 
-  /**
-   * ==========================================================================
-   * ADAPTADOR DE DATOS (LISTO PARA REEMPLAZAR POR FETCH A API REAL)
-   * ==========================================================================
-   */
   const AGENDA_5050_API_CONFIG = {
     useRemoteApi: false,
     baseUrl: '/api/agenda5050'
   };
 
-  /**
-   * Obtiene los datos estructurados para una combinación [nivel][eje].
-   * Cuando desees conectar un backend real:
-   *   1. Cambia `AGENDA_5050_API_CONFIG.useRemoteApi = true`
-   *   2. Haz que tu endpoint `GET /api/agenda5050/:nivel/:eje` devuelva el mismo
-   *      formato `AgendaSectionPayload` documentado arriba.
-   *
-   * @param {GovernmentLevelCode} nivel
-   * @param {OrbitalAxisKey} eje
-   * @returns {Promise<AgendaSectionPayload>}
-   */
   async function getAgendaSectionData(nivel, eje) {
     if (AGENDA_5050_API_CONFIG.useRemoteApi) {
       const url = `${AGENDA_5050_API_CONFIG.baseUrl}/${encodeURIComponent(nivel)}/${encodeURIComponent(eje)}`;
@@ -1129,10 +1440,10 @@
     return levelData[eje];
   }
 
-  /* Exposición limpia en window para uso directo sin bundler o desde módulos */
   global.AGENDA_5050_STORE = {
     LEVELS_META,
     AXES_META,
+    COMMITMENTS_DOCX,
     DATA: AGENDA_5050_DATA,
     API_CONFIG: AGENDA_5050_API_CONFIG,
     getSectionData: getAgendaSectionData

@@ -1824,10 +1824,12 @@
     .item-status-badge[data-tone="amarillo"] .semaphore-dot { background-color: var(--amber); }
     .item-status-badge[data-tone="rojo"] .semaphore-dot { background-color: var(--red); }
     .item-status-badge[data-tone="dorado"] .semaphore-dot { background-color: var(--gold); }
+    .item-status-badge[data-tone="neutro"] .semaphore-dot { background-color: var(--text-muted); opacity: 0.65; }
 
     .item-status-badge[data-tone="verde"] { border-color: rgba(24, 165, 75, 0.32); }
     .item-status-badge[data-tone="amarillo"] { border-color: rgba(247, 185, 40, 0.50); }
     .item-status-badge[data-tone="rojo"] { border-color: rgba(217, 39, 56, 0.35); }
+    .item-status-badge[data-tone="neutro"] { color: var(--text-muted); }
 
     .detail-item-title {
       font-size: 0.87rem;
@@ -1841,6 +1843,18 @@
       color: var(--text-muted);
       margin-top: 3px;
       line-height: 1.4;
+    }
+
+    .detail-item-responsible {
+      margin-top: 5px;
+      font-size: 0.73rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .detail-item-responsible strong {
+      color: var(--gold);
+      font-weight: 700;
     }
 
     .item-progress-wrap {
@@ -3507,7 +3521,7 @@
           const matchesStatus = currentFilterStatus === 'ALL' || item.status === currentFilterStatus;
           if (!matchesStatus) return false;
           if (!query) return true;
-          const haystack = `${item.id} ${item.title} ${item.subtitle} ${item.date} ${item.docRef} ${item.status}`.toLowerCase();
+          const haystack = `${item.id} ${item.title} ${item.subtitle} ${item.responsible || ''} ${item.date} ${item.docRef} ${item.status}`.toLowerCase();
           return haystack.includes(query);
         });
 
@@ -3534,6 +3548,16 @@
               `
               : '';
 
+            const isDocxCommitment = Boolean(item.tematica);
+            const subtitleMarkup = !isDocxCommitment && item.subtitle
+              ? `<div class="detail-item-subtitle">${escapeHtml(item.subtitle)}</div>`
+              : '';
+
+            const responsibleLabel = isDocxCommitment ? '¿Quién(es)?:' : 'Responsable:';
+            const responsibleMarkup = item.responsible
+              ? `<div class="detail-item-responsible"><strong>${responsibleLabel}</strong> ${escapeHtml(item.responsible)}</div>`
+              : '';
+
             return `
               <li class="detail-item">
                 <div class="item-top-row">
@@ -3544,7 +3568,8 @@
                   </span>
                 </div>
                 <div class="detail-item-title">${escapeHtml(item.title)}</div>
-                <div class="detail-item-subtitle">${escapeHtml(item.subtitle)}</div>
+                ${subtitleMarkup}
+                ${responsibleMarkup}
                 ${progressMarkup}
                 <div class="item-footer-meta">
                   <span class="item-date-pill">${escapeHtml(item.date)}</span>
