@@ -351,8 +351,29 @@
       transform: rotate(-180deg);
     }
 
+    #sources-btn {
+      border-color: rgba(198, 156, 67, 0.58);
+      color: var(--text-dark);
+    }
+
+    #sources-btn svg {
+      stroke: var(--gold);
+    }
+
+    #sources-btn:hover svg,
+    #sources-btn:focus-visible svg {
+      stroke: currentColor;
+      transform: translateY(-1px);
+    }
+
+    #sources-btn .btn-label-short {
+      display: none;
+    }
+
     body.show-content #reset-btn,
-    body.is-level-mode #reset-btn {
+    body.is-level-mode #reset-btn,
+    body.show-content #sources-btn,
+    body.is-level-mode #sources-btn {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
@@ -1949,6 +1970,102 @@
       flex-shrink: 0;
     }
 
+    .item-doc-actions {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .item-doc-pill-group {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: 999px;
+      border: 1px solid rgba(198, 156, 67, 0.38);
+      background-color: var(--bg-ivory);
+      overflow: hidden;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .item-doc-pill-group:hover {
+      border-color: var(--gold);
+      box-shadow: 0 3px 10px rgba(198, 156, 67, 0.16);
+    }
+
+    .item-doc-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .item-doc-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: var(--gold);
+      stroke-width: 2;
+      fill: none;
+      flex-shrink: 0;
+      transition: stroke 0.2s ease;
+    }
+
+    .item-doc-btn.is-pdf svg {
+      stroke: var(--red);
+    }
+
+    .item-doc-btn.is-portal svg {
+      stroke: var(--green);
+    }
+
+    .item-doc-btn:hover,
+    .item-doc-btn:focus-visible {
+      background-color: var(--gold);
+      color: var(--bg-pure);
+      outline: none;
+    }
+
+    .item-doc-btn:hover svg,
+    .item-doc-btn:focus-visible svg {
+      stroke: currentColor;
+    }
+
+    .item-doc-dl-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      border-left: 1px solid rgba(198, 156, 67, 0.28);
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .item-doc-dl-link svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      fill: none;
+    }
+
+    .item-doc-dl-link:hover,
+    .item-doc-dl-link:focus-visible {
+      background-color: var(--text-dark);
+      color: var(--bg-pure);
+      outline: none;
+    }
+
     .empty-filter-state {
       padding: 22px 16px;
       text-align: center;
@@ -1977,6 +2094,13 @@
       color: var(--text-dark);
     }
 
+    .source-footer-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
     .source-code-badge {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.69rem;
@@ -1986,6 +2110,578 @@
       border: 1px solid rgba(198, 156, 67, 0.28);
       padding: 2px 8px;
       border-radius: 6px;
+    }
+
+    .footer-sources-btn {
+      appearance: none;
+      background-color: var(--bg-pure);
+      border: 1px solid rgba(198, 156, 67, 0.48);
+      color: var(--text-dark);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 0.70rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+
+    .footer-sources-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: var(--gold);
+      stroke-width: 2;
+      fill: none;
+      transition: stroke 0.22s ease;
+    }
+
+    .footer-sources-btn:hover,
+    .footer-sources-btn:focus-visible {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: var(--bg-pure);
+      outline: none;
+    }
+
+    .footer-sources-btn:hover svg,
+    .footer-sources-btn:focus-visible svg {
+      stroke: currentColor;
+    }
+
+    /* ==========================================================================
+       MODAL DE FICHA BIBLIOGRÁFICA, FUENTES OFICIALES Y VISOR PDF INTEGRADO
+       ========================================================================== */
+    .sources-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: rgba(44, 44, 44, 0.50);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(10px, 2.5vw, 28px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.32s var(--ease-out-expo), visibility 0.32s;
+    }
+
+    .sources-modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .sources-modal-dialog {
+      width: min(96vw, 1020px);
+      height: min(90dvh, 840px);
+      background-color: var(--bg-pure);
+      border: 1.5px solid rgba(198, 156, 67, 0.42);
+      border-top: 4px solid var(--gold);
+      border-radius: 22px;
+      box-shadow: 0 28px 68px rgba(44, 44, 44, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(18px) scale(0.985);
+      transition: transform 0.38s var(--ease-out-expo);
+    }
+
+    .sources-modal-backdrop.is-open .sources-modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .sources-modal-header {
+      padding: 16px 22px 14px;
+      background: linear-gradient(180deg, var(--bg-ivory) 0%, var(--bg-pure) 100%);
+      border-bottom: 1px solid rgba(44, 44, 44, 0.08);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .sources-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .sources-kicker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--red);
+    }
+
+    .sources-modal-title {
+      font-size: clamp(1.04rem, 1.6vw, 1.28rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+    }
+
+    .sources-modal-subtitle {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .sources-close-btn {
+      appearance: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(198, 156, 67, 0.35);
+      background-color: var(--bg-pure);
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    .sources-close-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+    }
+
+    .sources-close-btn:hover,
+    .sources-close-btn:focus-visible {
+      background-color: var(--red);
+      border-color: var(--red);
+      color: var(--bg-pure);
+      transform: rotate(90deg);
+      outline: none;
+    }
+
+    .sources-catalog-view {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .sources-modal-backdrop.is-pdf-mode .sources-catalog-view {
+      display: none;
+    }
+
+    .sources-filter-bar {
+      padding: 11px 22px;
+      background-color: var(--bg-pure);
+      border-bottom: 1px solid rgba(44, 44, 44, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .sources-cat-tabs {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .source-cat-btn {
+      appearance: none;
+      background-color: var(--bg-ivory);
+      border: 1px solid rgba(44, 44, 44, 0.12);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .source-cat-btn:hover,
+    .source-cat-btn:focus-visible {
+      border-color: var(--gold);
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .source-cat-btn.is-active-cat {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: var(--bg-pure);
+    }
+
+    .sources-search-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+
+    .sources-grid-scroll {
+      padding: 16px 22px 20px;
+      overflow-y: auto;
+      flex: 1 1 auto;
+    }
+
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .source-card {
+      background-color: var(--bg-pure);
+      border: 1px solid rgba(44, 44, 44, 0.10);
+      border-radius: 15px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .source-card:hover {
+      border-color: rgba(198, 156, 67, 0.55);
+      box-shadow: 0 8px 22px rgba(44, 44, 44, 0.06);
+    }
+
+    .source-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .source-cat-badge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(198, 156, 67, 0.35);
+    }
+
+    .source-cat-badge[data-cat="Acuerdos"] {
+      background-color: rgba(217, 39, 56, 0.08);
+      color: var(--red);
+      border-color: rgba(217, 39, 56, 0.28);
+    }
+
+    .source-cat-badge[data-cat="Actas"] {
+      background-color: rgba(247, 185, 40, 0.16);
+      color: var(--text-dark);
+      border-color: rgba(247, 185, 40, 0.52);
+    }
+
+    .source-cat-badge[data-cat="Leyes y Decretos"] {
+      background-color: rgba(24, 165, 75, 0.09);
+      color: var(--green);
+      border-color: rgba(24, 165, 75, 0.30);
+    }
+
+    .source-meta-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .source-badges-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .source-new-badge {
+      font-size: 0.61rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background-color: var(--green);
+      color: var(--bg-pure);
+    }
+
+    .sources-sync-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sources-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.70rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: var(--bg-pure);
+      border: 1px solid rgba(24, 165, 75, 0.28);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .sources-sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .sources-refresh-btn {
+      appearance: none;
+      background-color: var(--bg-pure);
+      border: 1px solid rgba(198, 156, 67, 0.42);
+      color: var(--text-dark);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: inherit;
+      font-size: 0.69rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sources-refresh-btn svg {
+      width: 11px;
+      height: 11px;
+      stroke: var(--gold);
+      stroke-width: 2.2;
+      fill: none;
+      transition: transform 0.4s var(--ease-out-expo), stroke 0.2s ease;
+    }
+
+    .sources-refresh-btn:hover,
+    .sources-refresh-btn:focus-visible {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: var(--bg-pure);
+      outline: none;
+    }
+
+    .sources-refresh-btn:hover svg,
+    .sources-refresh-btn:focus-visible svg {
+      stroke: currentColor;
+      transform: rotate(180deg);
+    }
+
+    .source-card-title {
+      font-size: 0.87rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.32;
+    }
+
+    .source-card-subtitle {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .source-card-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .source-card-entity {
+      font-size: 0.71rem;
+      color: var(--text-dark);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .source-card-entity strong {
+      color: var(--gold);
+    }
+
+    .source-levels-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 7px;
+    }
+
+    .source-level-mini {
+      font-size: 0.63rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background-color: var(--bg-ivory);
+      border: 1px solid rgba(44, 44, 44, 0.11);
+      color: var(--text-muted);
+    }
+
+    .source-card-actions {
+      padding-top: 9px;
+      border-top: 1px dashed rgba(44, 44, 44, 0.09);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .source-btn-primary,
+    .source-btn-secondary {
+      appearance: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+
+    .source-btn-primary {
+      background-color: var(--gold);
+      border: 1px solid var(--gold);
+      color: var(--bg-pure);
+    }
+
+    .source-btn-primary:hover,
+    .source-btn-primary:focus-visible {
+      background-color: var(--gold-hover);
+      border-color: var(--gold-hover);
+      outline: none;
+    }
+
+    .source-btn-secondary {
+      background-color: var(--bg-ivory);
+      border: 1px solid rgba(44, 44, 44, 0.15);
+      color: var(--text-dark);
+    }
+
+    .source-btn-secondary:hover,
+    .source-btn-secondary:focus-visible {
+      border-color: var(--gold);
+      background-color: var(--gold-soft);
+      outline: none;
+    }
+
+    .source-btn-primary svg,
+    .source-btn-secondary svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    /* Vista Integrada de Lectura PDF */
+    .sources-pdf-view {
+      display: none;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      background-color: var(--bg-ivory);
+    }
+
+    .sources-modal-backdrop.is-pdf-mode .sources-pdf-view {
+      display: flex;
+    }
+
+    .pdf-reader-bar {
+      padding: 10px 22px;
+      background-color: var(--bg-pure);
+      border-bottom: 1px solid rgba(44, 44, 44, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .pdf-reader-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+
+    .pdf-reader-doc-info {
+      min-width: 0;
+    }
+
+    .pdf-reader-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pdf-reader-meta {
+      font-size: 0.70rem;
+      color: var(--text-muted);
+    }
+
+    .pdf-reader-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-frame-container {
+      flex: 1 1 auto;
+      min-height: 0;
+      background-color: var(--bg-ivory);
+      position: relative;
+    }
+
+    .pdf-preview-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background-color: var(--bg-pure);
     }
 
     /* ==========================================================================
@@ -2126,6 +2822,18 @@
         padding: 8px;
       }
 
+      #sources-btn .btn-label-long {
+        display: none;
+      }
+
+      #sources-btn .btn-label-short {
+        display: inline;
+      }
+
+      .level-context-badge {
+        max-width: calc(100vw - 195px);
+      }
+
       .isologo-wrapper {
         width: min(90vw, 520px);
       }
@@ -2263,6 +2971,37 @@
       .axis-subbar {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
+      .sources-modal-dialog {
+        width: 100%;
+        height: 92dvh;
+        border-radius: 18px;
+      }
+
+      .sources-modal-header {
+        padding: 14px 15px 12px;
+      }
+
+      .sources-filter-bar {
+        padding: 10px 15px;
+      }
+
+      .sources-search-wrap {
+        max-width: none;
+        width: 100%;
+      }
+
+      .sources-grid-scroll {
+        padding: 12px 15px 16px;
+      }
+
+      .sources-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pdf-reader-bar {
+        padding: 10px 15px;
+      }
     }
 
     @media (hover: none) {
@@ -2307,6 +3046,17 @@
     </div>
 
     <div class="top-actions">
+      <button type="button" id="sources-btn" class="nav-action-btn" aria-label="Fuentes oficiales y repositorio PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6" />
+          <path d="M16 13H8" />
+          <path d="M16 17H8" />
+        </svg>
+        <span class="btn-label-long">Fuentes y PDFs</span>
+        <span class="btn-label-short">Fuentes</span>
+      </button>
+
       <button type="button" id="change-level-btn" class="nav-action-btn" aria-label="Cambiar nivel de gobierno">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 12H5" />
@@ -3300,11 +4050,139 @@
             <strong id="source-doc-name">Fuente Institucional</strong>
             <span id="source-doc-meta"></span>
           </div>
-          <span id="source-doc-code" class="source-code-badge"></span>
+          <div class="source-footer-actions">
+            <span id="source-doc-code" class="source-code-badge"></span>
+            <button type="button" id="footer-open-sources-btn" class="footer-sources-btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6" />
+              </svg>
+              <span>Ficha documental y PDFs</span>
+            </button>
+          </div>
         </footer>
       </aside>
     </section>
   </main>
+
+  <!-- Modal Institucional de Fuentes Oficiales, Ficha Bibliográfica y Visor PDF Integrado -->
+  <div
+    id="sources-modal"
+    class="sources-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sources-modal-title"
+    aria-hidden="true"
+  >
+    <div class="sources-modal-dialog">
+      <header class="sources-modal-header">
+        <div>
+          <div class="sources-kicker">
+            <span class="sources-kicker-dot" aria-hidden="true"></span>
+            <span>Trazabilidad y Transparencia Documental · Agenda 50/50</span>
+          </div>
+          <h2 id="sources-modal-title" class="sources-modal-title">
+            Ficha Documental, Normativa y Fuentes Oficiales
+          </h2>
+          <p class="sources-modal-subtitle">
+            Sincronizado automáticamente con el <strong>Repositorio Documental Oficial</strong>, la matriz <strong>Compromisos.docx</strong>, Acuerdos, Actas Técnicas, Gaceta Oficial y Portales de Datos Abiertos.
+          </p>
+          <div class="sources-sync-row">
+            <span class="sources-sync-pill">
+              <span class="sources-sync-dot" aria-hidden="true"></span>
+              <span id="sources-sync-text">Sincronizado con el Repositorio Oficial</span>
+            </span>
+            <button type="button" id="sources-refresh-btn" class="sources-refresh-btn" title="Comprobar nuevos documentos subidos">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <polyline points="21 3 21 9 15 9" />
+              </svg>
+              <span>Verificar nuevos archivos</span>
+            </button>
+          </div>
+        </div>
+        <button type="button" id="sources-close-btn" class="sources-close-btn" aria-label="Cerrar ventana de fuentes oficiales">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- Vista 1: Catálogo Filtrable de Fuentes Oficiales -->
+      <div id="sources-catalog-view" class="sources-catalog-view">
+        <div class="sources-filter-bar">
+          <div id="sources-cat-tabs" class="sources-cat-tabs" role="group" aria-label="Filtrar fuentes por categoría"></div>
+
+          <div class="sources-search-wrap">
+            <button type="button" id="sources-level-filter-btn" class="source-cat-btn" style="display: none;"></button>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                id="sources-search-input"
+                class="search-input"
+                placeholder="Buscar acuerdo, acta, ley o institución..."
+                aria-label="Buscar dentro del catálogo de fuentes"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="sources-grid-scroll" class="sources-grid-scroll">
+          <div id="sources-grid" class="sources-grid"></div>
+        </div>
+      </div>
+
+      <!-- Vista 2: Lector Integrado de Documentos PDF -->
+      <div id="sources-pdf-view" class="sources-pdf-view">
+        <div class="pdf-reader-bar">
+          <div class="pdf-reader-left">
+            <button type="button" id="pdf-back-catalog-btn" class="source-btn-secondary">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+              <span>Catálogo de fuentes</span>
+            </button>
+            <div class="pdf-reader-doc-info">
+              <div id="pdf-reader-title" class="pdf-reader-title">Documento Oficial PDF</div>
+              <div id="pdf-reader-meta" class="pdf-reader-meta"></div>
+            </div>
+          </div>
+
+          <div class="pdf-reader-actions">
+            <a id="pdf-external-link" class="source-btn-secondary" href="#" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              <span>Abrir en pestaña</span>
+            </a>
+            <a id="pdf-download-link" class="source-btn-primary" href="#" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Descargar PDF</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pdf-frame-container">
+          <iframe
+            id="pdf-preview-frame"
+            class="pdf-preview-frame"
+            title="Vista previa del documento oficial PDF"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Módulo Externo de Datos Estructurados por [nivel][eje] -->
   <script src="js/data.js"></script>
@@ -3328,6 +4206,8 @@
       };
 
       const DOC_CLIP_ICON = '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
+      const DOWNLOAD_ICON = '<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+      const EXTERNAL_LINK_ICON = '<svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
 
       const body = document.body;
       const rootStyle = document.documentElement.style;
@@ -3337,6 +4217,7 @@
       const boliviaPath = document.getElementById('bolivia-path');
       const contentPanel = document.getElementById('content-panel');
       const territorialMicroText = document.getElementById('territorial-micro-text');
+      const sourcesBtn = document.getElementById('sources-btn');
       const resetBtn = document.getElementById('reset-btn');
       const changeLevelBtn = document.getElementById('change-level-btn');
       const govButtons = document.querySelectorAll('.gov-btn');
@@ -3364,6 +4245,22 @@
       const sourceDocName = document.getElementById('source-doc-name');
       const sourceDocMeta = document.getElementById('source-doc-meta');
       const sourceDocCode = document.getElementById('source-doc-code');
+      const footerOpenSourcesBtn = document.getElementById('footer-open-sources-btn');
+
+      /* Referencias del Modal de Fuentes y Visor PDF */
+      const sourcesModal = document.getElementById('sources-modal');
+      const sourcesCloseBtn = document.getElementById('sources-close-btn');
+      const sourcesCatTabs = document.getElementById('sources-cat-tabs');
+      const sourcesLevelFilterBtn = document.getElementById('sources-level-filter-btn');
+      const sourcesSearchInput = document.getElementById('sources-search-input');
+      const sourcesGrid = document.getElementById('sources-grid');
+      const sourcesGridScroll = document.getElementById('sources-grid-scroll');
+      const pdfBackCatalogBtn = document.getElementById('pdf-back-catalog-btn');
+      const pdfReaderTitle = document.getElementById('pdf-reader-title');
+      const pdfReaderMeta = document.getElementById('pdf-reader-meta');
+      const pdfExternalLink = document.getElementById('pdf-external-link');
+      const pdfDownloadLink = document.getElementById('pdf-download-link');
+      const pdfPreviewFrame = document.getElementById('pdf-preview-frame');
 
       const spokes = {
         reuniones: document.getElementById('spoke-reuniones'),
@@ -3600,6 +4497,68 @@
               ? `<div class="detail-item-responsible"><strong>${responsibleLabel}</strong> ${escapeHtml(item.responsible)}</div>`
               : '';
 
+            const linkedDocs = STORE.resolveItemDocuments ? STORE.resolveItemDocuments(item) : [];
+            const docActionsMarkup = linkedDocs.length > 0
+              ? `
+                <div class="item-doc-actions">
+                  ${linkedDocs.map((doc) => {
+                    if (doc.fileType === 'pdf') {
+                      return `
+                        <span class="item-doc-pill-group">
+                          <button
+                            type="button"
+                            class="item-doc-btn is-pdf"
+                            data-open-pdf-id="${escapeHtml(doc.id)}"
+                            title="Leer documento oficial: ${escapeHtml(doc.title)}"
+                          >
+                            ${DOC_CLIP_ICON}
+                            <span>Ver ${escapeHtml(doc.shortLabel)}</span>
+                          </button>
+                          <a
+                            class="item-doc-dl-link"
+                            href="${escapeHtml(doc.fileUrl)}"
+                            download="${escapeHtml(doc.downloadName || '')}"
+                            title="Descargar ${escapeHtml(doc.shortLabel)} (${escapeHtml(doc.fileSize || '')})"
+                          >
+                            ${DOWNLOAD_ICON}
+                          </a>
+                        </span>
+                      `;
+                    }
+                    if (doc.fileType === 'docx') {
+                      return `
+                        <span class="item-doc-pill-group">
+                          <a
+                            class="item-doc-btn is-docx"
+                            href="${escapeHtml(doc.fileUrl)}"
+                            download="${escapeHtml(doc.downloadName || '')}"
+                            title="Descargar archivo fuente ${escapeHtml(doc.title)}"
+                          >
+                            ${DOWNLOAD_ICON}
+                            <span>Descargar ${escapeHtml(doc.shortLabel)}</span>
+                          </a>
+                        </span>
+                      `;
+                    }
+                    return `
+                      <span class="item-doc-pill-group">
+                        <a
+                          class="item-doc-btn is-portal"
+                          href="${escapeHtml(doc.externalUrl)}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Visitar ${escapeHtml(doc.title)}"
+                        >
+                          ${EXTERNAL_LINK_ICON}
+                          <span>${escapeHtml(doc.shortLabel)}</span>
+                        </a>
+                      </span>
+                    `;
+                  }).join('')}
+                </div>
+              `
+              : '';
+
             return `
               <li class="detail-item">
                 <div class="item-top-row">
@@ -3617,6 +4576,7 @@
                   <span class="item-date-pill">${escapeHtml(item.date)}</span>
                   <span class="item-doc-ref">${DOC_CLIP_ICON}<span>${escapeHtml(item.docRef)}</span></span>
                 </div>
+                ${docActionsMarkup}
               </li>
             `;
           })
@@ -3842,6 +4802,7 @@
       function resetToInitialIsologo() {
         if (currentStage === 'initial') return;
         clearTimers();
+        closeSourcesModal();
 
         currentStage = 'initial';
         currentLevel = null;
@@ -4021,9 +4982,315 @@
         renderFilteredItems();
       });
 
-      /* Tecla Escape */
+      /* ========================================================================
+         CATÁLOGO MODAL DE FUENTES OFICIALES Y VISOR PDF INTEGRADO (AUTO-SYNC)
+         ======================================================================== */
+      const sourcesSyncText = document.getElementById('sources-sync-text');
+      const sourcesRefreshBtn = document.getElementById('sources-refresh-btn');
+      let isSourcesModalOpen = false;
+      let isPdfMode = false;
+      let pdfOpenedFromCatalog = false;
+      let currentSourceCategory = 'ALL';
+      let currentSourceSearch = '';
+      let filterSourcesByActiveLevel = false;
+
+      function updateSyncStatusLabel() {
+        const meta = STORE.SYNC_META || {};
+        const count = (STORE.SOURCES_CATALOG || []).length;
+        const stamp = meta.syncedAtHuman ? ` · Actualizado: ${meta.syncedAtHuman}` : '';
+        if (sourcesSyncText) {
+          sourcesSyncText.textContent = `Sincronización automática activa · ${count} fuentes oficiales${stamp}`;
+        }
+      }
+
+      function getCatalogFilteredBase() {
+        const liveCatalog = STORE.SOURCES_CATALOG || [];
+        if (filterSourcesByActiveLevel && currentLevel) {
+          return liveCatalog.filter((doc) => Array.isArray(doc.levels) && doc.levels.includes(currentLevel));
+        }
+        return liveCatalog;
+      }
+
+      function renderSourceCategoryTabs() {
+        const baseList = getCatalogFilteredBase();
+        const preferredOrder = ['Matriz Base', 'Acuerdos', 'Actas', 'Leyes y Decretos', 'Presentaciones y Anexos', 'Portales Oficiales'];
+        const dynamicCats = Array.from(new Set((STORE.SOURCES_CATALOG || []).map((d) => d.category)));
+        const categories = [
+          ...preferredOrder.filter((c) => dynamicCats.includes(c)),
+          ...dynamicCats.filter((c) => !preferredOrder.includes(c))
+        ];
+
+        const tabs = [
+          { key: 'ALL', label: `Todos (${baseList.length})` },
+          ...categories.map((cat) => ({
+            key: cat,
+            label: `${cat} (${baseList.filter((d) => d.category === cat).length})`
+          }))
+        ];
+
+        sourcesCatTabs.innerHTML = tabs
+          .map(
+            (t) => `
+              <button
+                type="button"
+                class="source-cat-btn ${currentSourceCategory === t.key ? 'is-active-cat' : ''}"
+                data-source-cat="${escapeHtml(t.key)}"
+              >
+                ${escapeHtml(t.label)}
+              </button>
+            `
+          )
+          .join('');
+
+        if (currentLevel && STORE.LEVELS_META[currentLevel]) {
+          sourcesLevelFilterBtn.style.display = 'inline-flex';
+          sourcesLevelFilterBtn.textContent = filterSourcesByActiveLevel
+            ? `Solo ${currentLevel} ✓`
+            : `Filtrar ${currentLevel}`;
+          sourcesLevelFilterBtn.classList.toggle('is-active-cat', filterSourcesByActiveLevel);
+        } else {
+          sourcesLevelFilterBtn.style.display = 'none';
+        }
+      }
+
+      function renderSourcesCatalog() {
+        updateSyncStatusLabel();
+        renderSourceCategoryTabs();
+        const q = currentSourceSearch.trim().toLowerCase();
+        const baseList = getCatalogFilteredBase();
+
+        const filtered = baseList.filter((doc) => {
+          if (currentSourceCategory !== 'ALL' && doc.category !== currentSourceCategory) return false;
+          if (!q) return true;
+          const hay = `${doc.code} ${doc.title} ${doc.subtitle} ${doc.entity} ${doc.date} ${doc.description} ${(doc.levels || []).join(' ')}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (filtered.length === 0) {
+          sourcesGrid.innerHTML = `
+            <div class="empty-filter-state" style="grid-column: 1 / -1;">
+              No se encontraron fuentes documentales con los criterios seleccionados.
+            </div>
+          `;
+          return;
+        }
+
+        sourcesGrid.innerHTML = filtered
+          .map((doc) => {
+            const sizeMeta = doc.fileSize ? `${doc.date} · ${doc.fileSize}` : doc.date;
+            const newBadge = doc.isRecentRepoUpload
+              ? '<span class="source-new-badge">Reciente</span>'
+              : '';
+            const levelBadges = (doc.levels || [])
+              .map((lv) => `<span class="source-level-mini">${escapeHtml(lv)}</span>`)
+              .join('');
+
+            let actionsHtml = '';
+            if (doc.fileType === 'pdf') {
+              actionsHtml = `
+                <button type="button" class="source-btn-primary" data-open-pdf-id="${escapeHtml(doc.id)}">
+                  ${DOC_CLIP_ICON}
+                  <span>Leer PDF aquí</span>
+                </button>
+                <a class="source-btn-secondary" href="${escapeHtml(doc.fileUrl)}" target="_blank" rel="noopener noreferrer">
+                  ${EXTERNAL_LINK_ICON}
+                  <span>Nueva pestaña</span>
+                </a>
+                <a class="source-btn-secondary" href="${escapeHtml(doc.fileUrl)}" download="${escapeHtml(doc.downloadName || '')}">
+                  ${DOWNLOAD_ICON}
+                  <span>Descargar</span>
+                </a>
+              `;
+            } else if (doc.fileType === 'docx') {
+              actionsHtml = `
+                <a class="source-btn-primary" href="${escapeHtml(doc.fileUrl)}" download="${escapeHtml(doc.downloadName || '')}">
+                  ${DOWNLOAD_ICON}
+                  <span>Descargar Matriz (.docx)</span>
+                </a>
+              `;
+            } else {
+              actionsHtml = `
+                <a class="source-btn-primary" href="${escapeHtml(doc.externalUrl)}" target="_blank" rel="noopener noreferrer">
+                  ${EXTERNAL_LINK_ICON}
+                  <span>Visitar Portal Oficial</span>
+                </a>
+              `;
+            }
+
+            return `
+              <article class="source-card">
+                <div>
+                  <div class="source-card-top">
+                    <span class="source-badges-left">
+                      <span class="source-cat-badge" data-cat="${escapeHtml(doc.category)}">${escapeHtml(doc.category)}</span>
+                      ${newBadge}
+                    </span>
+                    <span class="source-meta-pill">${escapeHtml(sizeMeta)}</span>
+                  </div>
+                  <h3 class="source-card-title">${escapeHtml(doc.title)}</h3>
+                  <div class="source-card-subtitle">${escapeHtml(doc.subtitle)}</div>
+                  <p class="source-card-desc">${escapeHtml(doc.description)}</p>
+                  <div class="source-card-entity"><strong>Entidad / Emisor:</strong> ${escapeHtml(doc.entity)}</div>
+                  <div class="source-levels-row">${levelBadges}</div>
+                </div>
+                <div class="source-card-actions">
+                  ${actionsHtml}
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      async function openSourcesModal(preferActiveLevel) {
+        isSourcesModalOpen = true;
+        isPdfMode = false;
+        pdfOpenedFromCatalog = false;
+        currentSourceCategory = 'ALL';
+        currentSourceSearch = '';
+        sourcesSearchInput.value = '';
+        filterSourcesByActiveLevel = Boolean(preferActiveLevel && currentLevel);
+
+        sourcesModal.classList.remove('is-pdf-mode');
+        pdfPreviewFrame.removeAttribute('src');
+
+        renderSourcesCatalog();
+        sourcesGridScroll.scrollTop = 0;
+
+        sourcesModal.classList.add('is-open');
+        sourcesModal.setAttribute('aria-hidden', 'false');
+
+        if (typeof STORE.refreshLiveSync === 'function') {
+          await STORE.refreshLiveSync();
+          if (isSourcesModalOpen && !isPdfMode) {
+            renderSourcesCatalog();
+          }
+        }
+      }
+
+      function openPdfPreview(docId, fromCatalog) {
+        const doc = STORE.SOURCES_BY_ID && STORE.SOURCES_BY_ID[docId];
+        if (!doc || doc.fileType !== 'pdf') return;
+
+        isSourcesModalOpen = true;
+        isPdfMode = true;
+        pdfOpenedFromCatalog = Boolean(fromCatalog);
+
+        pdfReaderTitle.textContent = doc.title;
+        pdfReaderMeta.textContent = `${doc.code} · ${doc.date} · ${doc.fileSize || 'PDF'} · ${doc.entity}`;
+        pdfExternalLink.setAttribute('href', doc.fileUrl);
+        pdfDownloadLink.setAttribute('href', doc.fileUrl);
+        pdfDownloadLink.setAttribute('download', doc.downloadName || '');
+        pdfPreviewFrame.setAttribute('src', `${doc.fileUrl}#view=FitH`);
+
+        sourcesModal.classList.add('is-pdf-mode', 'is-open');
+        sourcesModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function exitPdfToCatalog() {
+        isPdfMode = false;
+        pdfPreviewFrame.removeAttribute('src');
+        sourcesModal.classList.remove('is-pdf-mode');
+        renderSourcesCatalog();
+      }
+
+      function closeSourcesModal() {
+        if (!isSourcesModalOpen) return;
+        isSourcesModalOpen = false;
+        isPdfMode = false;
+        pdfOpenedFromCatalog = false;
+        sourcesModal.classList.remove('is-open', 'is-pdf-mode');
+        sourcesModal.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          if (!isSourcesModalOpen) {
+            pdfPreviewFrame.removeAttribute('src');
+          }
+        }, 280);
+      }
+
+      sourcesBtn.addEventListener('click', () => openSourcesModal(false));
+      footerOpenSourcesBtn.addEventListener('click', () => openSourcesModal(true));
+      sourcesCloseBtn.addEventListener('click', closeSourcesModal);
+      pdfBackCatalogBtn.addEventListener('click', exitPdfToCatalog);
+
+      if (sourcesRefreshBtn) {
+        sourcesRefreshBtn.addEventListener('click', async () => {
+          const labelSpan = sourcesRefreshBtn.querySelector('span');
+          if (labelSpan) labelSpan.textContent = 'Sincronizando...';
+          if (typeof STORE.refreshLiveSync === 'function') {
+            await STORE.refreshLiveSync();
+          }
+          renderSourcesCatalog();
+          if (currentLevel && currentSection) {
+            loadAndRenderDetail(currentLevel, currentSection);
+          }
+          if (labelSpan) labelSpan.textContent = 'Actualizado ✓';
+          setTimeout(() => {
+            if (labelSpan) labelSpan.textContent = 'Verificar nuevos archivos';
+          }, 1600);
+        });
+      }
+
+      window.addEventListener('agenda5050:live-synced', () => {
+        updateSyncStatusLabel();
+        if (isSourcesModalOpen && !isPdfMode) {
+          renderSourcesCatalog();
+        }
+        if (currentLevel && currentSection) {
+          loadAndRenderDetail(currentLevel, currentSection);
+        }
+      });
+
+      if (typeof STORE.refreshLiveSync === 'function') {
+        STORE.refreshLiveSync();
+      }
+
+      sourcesModal.addEventListener('click', (e) => {
+        if (e.target === sourcesModal) {
+          closeSourcesModal();
+        }
+      });
+
+      sourcesCatTabs.addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-source-cat]');
+        if (!tab) return;
+        currentSourceCategory = tab.dataset.sourceCat || 'ALL';
+        renderSourcesCatalog();
+      });
+
+      sourcesLevelFilterBtn.addEventListener('click', () => {
+        filterSourcesByActiveLevel = !filterSourcesByActiveLevel;
+        renderSourcesCatalog();
+      });
+
+      sourcesSearchInput.addEventListener('input', (e) => {
+        currentSourceSearch = e.target.value || '';
+        renderSourcesCatalog();
+      });
+
+      sourcesGrid.addEventListener('click', (e) => {
+        const pdfBtn = e.target.closest('[data-open-pdf-id]');
+        if (!pdfBtn) return;
+        openPdfPreview(pdfBtn.dataset.openPdfId, true);
+      });
+
+      detailList.addEventListener('click', (e) => {
+        const pdfBtn = e.target.closest('[data-open-pdf-id]');
+        if (!pdfBtn) return;
+        openPdfPreview(pdfBtn.dataset.openPdfId, false);
+      });
+
+      /* Tecla Escape (prioriza cerrar el visor/modal de fuentes antes de cambiar de etapa) */
       window.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
+        if (isSourcesModalOpen) {
+          if (isPdfMode && pdfOpenedFromCatalog) {
+            exitPdfToCatalog();
+          } else {
+            closeSourcesModal();
+          }
+          return;
+        }
         if (currentStage === 'level' && currentSection) {
           returnToCenteredMap();
         } else if (currentStage === 'level') {

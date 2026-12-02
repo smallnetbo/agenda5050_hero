@@ -1,0 +1,603 @@
+{
+  "version": "9a72105b2680",
+  "syncedAt": "2026-12-02T12:30:41",
+  "syncedAtHuman": "02/12/2026 12:30",
+  "totalSources": 20,
+  "sourcesCatalog": [
+    {
+      "id": "DOC-COMPROMISOS-DOCX",
+      "category": "Matriz Base",
+      "code": "COMPROMISOS-DOCX",
+      "shortLabel": "Matriz Compromisos.docx",
+      "title": "Matriz Oficial de Seguimiento — Compromisos Agenda 50/50 (Compromisos.docx)",
+      "subtitle": "56 compromisos desagregados en 6 tablas: NCE (32), GAD (4), AMB/FAM/AMDE (11), CONAIOC (4), GAR Gran Chaco (3) y Conjuntos (2)",
+      "date": "01/12/2026",
+      "entity": "Servicio Estatal de Autonomías (SEA) · Ministerio de la Presidencia · MEFP",
+      "levels": [
+        "NCE",
+        "GAD",
+        "GAM",
+        "GAR",
+        "GAIOC"
+      ],
+      "fileType": "docx",
+      "fileSize": "29 KB",
+      "fileUrl": "Compromisos.docx",
+      "downloadName": "Compromisos-Agenda-5050.docx",
+      "description": "Fuente matriz íntegra que estructura literalmente las columnas Temática, ¿Qué debe hacerse / entregarse?, ¿Quién(es)? y Estado para los cinco niveles."
+    },
+    {
+      "id": "DOC-REPO-BV8T842O",
+      "repoId": "cmx69pm3g000ljuzgbv8t842o",
+      "category": "Actas",
+      "code": "ACTA-27/11/2026",
+      "shortLabel": "Acta SAM Seguridad (PDF)",
+      "title": "ACTA TÉCNICA SAM - SEGURIDAD CIUDADANA",
+      "subtitle": "Mesas Técnicas 50/50 SAM · Condicionalidad IDH, alcance competencial y Consejo Sectorial",
+      "date": "27/11/2026",
+      "entity": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Gobierno · SEA",
+      "levels": [
+        "NCE",
+        "GAM"
+      ],
+      "fileType": "pdf",
+      "fileSize": "840 KB",
+      "fileUrl": "docs/2026-11-27-acta-tecnica-sam-seguridad-ciudadana.pdf",
+      "downloadName": "2026-11-27-acta-tecnica-sam-seguridad-ciudadana.pdf",
+      "description": "Acuerdos temáticos entre el Sistema Asociativo Municipal y el Nivel Central para evaluar la condicionalidad de gasto en seguridad ciudadana financiada con IDH, delimitar competencias concurrentes y reactivar el Consejo de Coordinación Sectorial de Seguridad Ciudadana.",
+      "isRecentRepoUpload": true
+    },
+    {
+      "id": "DOC-REPO-GRBYFCMI",
+      "repoId": "cmx69ndej000ijuzggrbyfcmi",
+      "category": "Actas",
+      "code": "ACTA-27/11/2026",
+      "shortLabel": "Acta SAM Laboral (PDF)",
+      "title": "ACTA TÉCNICA SAM - RÉGIMEN LABORAL MUNICIPAL",
+      "subtitle": "Mesas Técnicas 50/50 SAM · Anteproyecto de Ley del Servidor Público Municipal",
+      "date": "27/11/2026",
+      "entity": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Trabajo · SEA",
+      "levels": [
+        "NCE",
+        "GAM"
+      ],
+      "fileType": "pdf",
+      "fileSize": "551 KB",
+      "fileUrl": "docs/2026-11-27-acta-tecnica-sam-regimen-laboral-municipal.pdf",
+      "downloadName": "2026-11-27-acta-tecnica-sam-regimen-laboral-municipal.pdf",
+      "description": "Acuerdos técnicos para precisar jurisdicciones con el Ministerio de Trabajo y desarrollar el Anteproyecto de Ley del Servidor Público Municipal bajo un régimen laboral municipal único y sostenible.",
+      "isRecentRepoUpload": true
+    },
+    {
+      "id": "DOC-REPO-AAZ1U538",
+      "repoId": "cmx69hg93000fjuzgaaz1u538",
+      "category": "Actas",
+      "code": "ACTA-27/11/2026",
+      "shortLabel": "Acta SAM ITV (PDF)",
+      "title": "ACTA TÉCNICA SAM - INSPECCIÓN TÉCNICA VEHICULAR",
+      "subtitle": "Mesas Técnicas 50/50 SAM · Coexistencia institucional GAM – Policía y Certificado Nacional (Roseta)",
+      "date": "27/11/2026",
+      "entity": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Gobierno · SEA",
+      "levels": [
+        "NCE",
+        "GAM"
+      ],
+      "fileType": "pdf",
+      "fileSize": "564 KB",
+      "fileUrl": "docs/2026-11-27-acta-tecnica-sam-inspeccion-tecnica-vehicular.pdf",
+      "downloadName": "2026-11-27-acta-tecnica-sam-inspeccion-tecnica-vehicular.pdf",
+      "description": "Evalúa la participación operativa y ambiental de los GAM junto a la Policía Boliviana en la Inspección Técnica Vehicular (ITV), relevamiento de centros municipales y Certificado Nacional interoperable bajo la Ley N° 165.",
+      "isRecentRepoUpload": true
+    },
+    {
+      "id": "DOC-REPO-6PI9PJ58",
+      "repoId": "cmx69esqn000bjuzg6pi9pj58",
+      "category": "Actas",
+      "code": "ACTA-27/11/2026",
+      "shortLabel": "Acta SAM Contrataciones (PDF)",
+      "title": "ACTA TÉCNICA SAM - CONTRATACIONES PÚBLICAS",
+      "subtitle": "Mesas Técnicas 50/50 SAM · Alcances de los D.S. N° 5772 y N° 5775 y nueva norma autonómica",
+      "date": "27/11/2026",
+      "entity": "Sistema Asociativo Municipal (SAM) · MEFP · ABC · SEA",
+      "levels": [
+        "NCE",
+        "GAM"
+      ],
+      "fileType": "pdf",
+      "fileSize": "773 KB",
+      "fileUrl": "docs/2026-11-27-acta-tecnica-sam-contrataciones-publicas.pdf",
+      "downloadName": "2026-11-27-acta-tecnica-sam-contrataciones-publicas.pdf",
+      "description": "Socialización de los D.S. N° 5772 (empresas públicas subnacionales) y D.S. N° 5775 (ajuste de precios y continuidad de obras públicas) con MEFP y ABC, y hoja de ruta hacia una nueva norma de contrataciones adecuada al régimen autonómico.",
+      "isRecentRepoUpload": true
+    },
+    {
+      "id": "DOC-ACTA-SAM-1611",
+      "repoId": "cmwl6ipxf0001itilg3ifuqw0",
+      "category": "Actas",
+      "code": "ACTA-16/11/2026",
+      "shortLabel": "Acta SAM 16/11/2026 (PDF)",
+      "title": "AGENDA 50/50 ACTA REUNIÓN CON EL SISTEMA ASOCIATIVO MUNICIPAL",
+      "subtitle": "Acuerdos pactados el 16 de noviembre de 2026 entre varios ministerios del Estado y el Sistema Asociativo Municipal",
+      "date": "16/11/2026",
+      "entity": "Gobierno Nacional · AMB · FAM-Bolivia · AMDEs · SEA",
+      "levels": [
+        "NCE",
+        "GAM"
+      ],
+      "fileType": "pdf",
+      "fileSize": "1.1 MB",
+      "fileUrl": "docs/Acta-SAM-Gobierno-16-11-2026.pdf",
+      "downloadName": "Acta-SAM-Gobierno-16-11-2026.pdf",
+      "description": "Acuerdos pactados el 16 de noviembre de 2026 entre varios ministerios del Estado y el Sistema Asociativo Municipal. El acta establece compromisos clave para analizar una nueva distribución equitativa de recursos públicos, gestionar ítems y deudas de salud, y conformar mesas técnicas de trabajo para abordar reformas normativas, financieras y de seguridad ciudadana en el marco de la implementación y respaldo jurídico de la Agenda 50/50",
+      "isRecentRepoUpload": false
+    },
+    {
+      "id": "DOC-ACTA-GAR-0611",
+      "repoId": "cmwl6bpfd0000itil4vh9awka",
+      "category": "Actas",
+      "code": "ACTA-06/11/2026",
+      "shortLabel": "Acta GAR Gran Chaco (PDF)",
+      "title": "ACTA DE REUNIÓN TÉCNICA - AGENDA 50/50 GOBIERNO AUTÓNOMO REGIONAL DEL GRAN CHACO – NIVEL CENTRAL DEL ESTADO",
+      "subtitle": "En el marco del proceso de co-construcción de la Agenda 50/50, el Gobierno Autónomo Regional del Gran Chaco presentó un diagnóstico y p",
+      "date": "06/11/2026",
+      "entity": "Viceministerio de Autonomías · SEA · GAR Gran Chaco",
+      "levels": [
+        "NCE",
+        "GAR"
+      ],
+      "fileType": "pdf",
+      "fileSize": "1.6 MB",
+      "fileUrl": "docs/Acta-Tecnica-GAR-Gran-Chaco-06-11-2026.pdf",
+      "downloadName": "Acta-Tecnica-GAR-Gran-Chaco-06-11-2026.pdf",
+      "description": "En el marco del proceso de co-construcción de la Agenda 50/50, el Gobierno Autónomo Regional del Gran Chaco presentó un diagnóstico y propuestas orlentadas al fortalecimiento de su autonomía financiera, la asignación directa de recursos, la gestión de servicios públicos y la adecuación del marco normativo vigente. Las propuestas se organizan en cuatro ejes temáticos, conforme al diagnóstico técnico remitido por el Gobierno Autónomo Regional del Gran Chaco al Servicio Estatal de Autonomías (SEA) y a los planteamientos expuestos durante la reunión técnica desarrollada en el municipio de Yacuiba.",
+      "isRecentRepoUpload": false
+    },
+    {
+      "id": "DOC-ACTA-COBIJA-1210",
+      "repoId": "cmv5qsmn900019rjpk9ung5dm",
+      "category": "Actas",
+      "code": "ACTA-12/10/2026",
+      "shortLabel": "Conclusiones Cobija (PDF)",
+      "title": "CONCLUSIONES – REUNIÓN DE COBIJA, PANDO",
+      "subtitle": "En el marco del Acuerdo 001/2026, de 05 de agosto de 2026, firmado entre el Presidente del Estado Plurinacional de Bolivia, Rodrigo Paz",
+      "date": "12/10/2026",
+      "entity": "Presidencia · Ministerios del NCE · 9 Gobiernos Autónomos Departamentales · SEA",
+      "levels": [
+        "NCE",
+        "GAD"
+      ],
+      "fileType": "pdf",
+      "fileSize": "2.4 MB",
+      "fileUrl": "docs/Conclusiones-Reunion-Cobija-GAD-12-10-2026.pdf",
+      "downloadName": "Conclusiones-Reunion-Cobija-GAD-12-10-2026.pdf",
+      "description": "En el marco del Acuerdo 001/2026, de 05 de agosto de 2026, firmado entre el Presidente del Estado Plurinacional de Bolivia, Rodrigo Paz Pereira, y las Gobernadoras y los Gobernadores de los Gobiernos Autónomos Departamentales, se reunieron en la ciudad de Cobija autoridades de los citados gobiernos subnacionales y de ministerios del nivel central del Estado.",
+      "isRecentRepoUpload": false
+    },
+    {
+      "id": "DOC-ACTA-CONAIOC-1209",
+      "repoId": "cmv5pp52u00009rjp1di5qodv",
+      "category": "Actas",
+      "code": "ACTA-12/09/2026",
+      "shortLabel": "Acta VAT – CONAIOC (PDF)",
+      "title": "Acta de reunión entre el Viceministerio de Autonomías y Tierras con la Coordinadora Nacional de Autonomías Indígena Originaria Campesinas CONAIOC",
+      "subtitle": "La Coordinadora Nacional de Autonomías Indígenas Originarias Campesinas (CONAIOC), junto con representantes de los nueve Gobiernos Autó",
+      "date": "12/09/2026",
+      "entity": "Viceministerio de Autonomías y Tierras (VAT) · SEA · CONAIOC · 9 GAIOCs",
+      "levels": [
+        "NCE",
+        "GAIOC"
+      ],
+      "fileType": "pdf",
+      "fileSize": "1.8 MB",
+      "fileUrl": "docs/Acta-VAT-CONAIOC-12-09-2026.pdf",
+      "downloadName": "Acta-VAT-CONAIOC-12-09-2026.pdf",
+      "description": "La Coordinadora Nacional de Autonomías Indígenas Originarias Campesinas (CONAIOC), junto con representantes de los nueve Gobiernos Autónomos Indígenas Originarios Campesinos (GAIOC) consolidados y de organizaciones que se encuentran en proceso de acceso y consolidación de la autonomía, avanzó en la construcción de una posición conjunta frente a los principales desafíos institucionales, normativos y financieros que enfrentan las autonomías indígenas en Bolivia. El proceso desarrollado durante la reunión técnica del 11 de septiembre en Cochabamba y el encuentro con autoridades nacionales realizado el 12 de septiembre en Vinto permitió consolidar propuestas en torno a la denominada Agenda 50-50, la modificación de la Ley N.º 031, Ley Marco de Autonomías y Descentralización “Andrés Ibáñez”, la gestión pública de los GAIOC, el financiamiento de las autonomías y el ejercicio efectivo de derechos colectivos, entre ellos la consulta previa, libre e informada. La reunión contó con la participación de representantes de Charagua Iyambae, Uru Chipaya, Kereimba Iyambae, Salinas, Raqaypampa, Jatun Ayllu Yura, Territorio Indígena Multiétnico (TIM), Challa y Lomerío, además de instituciones de apoyo. Uno de los principales resultados del proceso fue la identificación y priorización de cambios normativos y mecanismos institucionales que, desde la perspectiva de las autonomías indígenas, permitirían superar obstáculos que actualmente dificultan su acceso, consolidación y funcionamiento efectivo.",
+      "isRecentRepoUpload": false
+    },
+    {
+      "id": "DOC-ACTA-FAM-2309",
+      "repoId": "cmuzjj5mu0000dpvbiyb6hjhh",
+      "category": "Acuerdos",
+      "code": "ACU-23/09/2026",
+      "shortLabel": "Acta FAM-AMDEs 23/09 (PDF)",
+      "title": "ACTA DE REUNIÓN INFORMATIVA, EVALUACIÓN Y DETERMINACIÓN DE LA FAM-BOLIVIA, LAS AMDEs y GOBIERNO NACIONAL - MESA TÉCNICA sobre el Acuerdo 50/50",
+      "subtitle": "El acta de la reunión del 23 de septiembre de 2026 entre la FAM-Bolivia y el Gobierno Nacional detalla acuerdos clave para aliviar la s",
+      "date": "23/09/2026",
+      "entity": "Gobierno Nacional · AMB · FAM-Bolivia · AMDEs · SEA",
+      "levels": [
+        "NCE",
+        "GAM"
+      ],
+      "fileType": "pdf",
+      "fileSize": "1.5 MB",
+      "fileUrl": "docs/Acta-FAM-AMDEs-Gobierno-23-09-2026.pdf",
+      "downloadName": "Acta-FAM-AMDEs-Gobierno-23-09-2026.pdf",
+      "description": "El acta de la reunión del 23 de septiembre de 2026 entre la FAM-Bolivia y el Gobierno Nacional detalla acuerdos clave para aliviar la situación financiera de los municipios, incluyendo la reprogramación de deudas mediante el D.S. 5686 y la solicitud de condonación de multas con las Cajas de Salud. Asimismo, se establece el compromiso de gestionar la suspensión del débito y posterior devolución del 12% del fondo FPIEEH a partir de 2027, junto con la ratificación de avanzar hacia una distribución equitativa de recursos estructurales bajo la Agenda 50/50. Finalmente, frente al incremento del precio de los hidrocarburos (D.S. 5716), el Gobierno acordó implementar medidas de mitigación que incluyen la asignación de presupuestos adicionales, fideicomisos de operaciones, 100 millones de dólares para obras de inversión municipal y programas de protección social, mientras que los municipios se comprometieron a controlar los precios de la canasta familiar para evitar la especulación.",
+      "isRecentRepoUpload": false
+    },
+    {
+      "id": "DOC-ACUERDO-002",
+      "repoId": "doc-2",
+      "category": "Acuerdos",
+      "code": "ACU-002/2026",
+      "shortLabel": "Acuerdo N° 002/2026 (PDF)",
+      "title": "Acuerdo N° 002/2026 - GAM de Capitales y El Alto",
+      "subtitle": "Acuerdo técnico suscrito entre el Gobierno Nacional y los Gobiernos Autónomos Municipales de Ciudades Capitales y El Alto en torno a li",
+      "date": "29/09/2026",
+      "entity": "Gobierno Nacional · AMB · FAM-Bolivia · AMDEs · SEA",
+      "levels": [
+        "NCE",
+        "GAM"
+      ],
+      "fileType": "pdf",
+      "fileSize": "600 KB",
+      "fileUrl": "docs/Acuerdo-002-2026-Capitales-El-Alto-GAM.pdf",
+      "downloadName": "Acuerdo-002-2026-Capitales-El-Alto-GAM.pdf",
+      "description": "Acuerdo técnico suscrito entre el Gobierno Nacional y los Gobiernos Autónomos Municipales de Ciudades Capitales y El Alto en torno a libertades autonómicas, reformas normativas y sostenibilidad fiscal municipal.",
+      "isRecentRepoUpload": false
+    },
+    {
+      "id": "DOC-ACUERDO-001",
+      "repoId": "doc-1",
+      "category": "Acuerdos",
+      "code": "ACU-001/2026",
+      "shortLabel": "Acuerdo N° 001/2026 (PDF)",
+      "title": "Acuerdo N° 001/2026 - Firma de Sucre (5 de Agosto de 2026)",
+      "subtitle": "Acuerdo firmado en Sucre que establece la ruta técnica para avanzar en autonomía fiscal, alivio financiero, distribución equitativa de",
+      "date": "05/08/2026",
+      "entity": "Presidencia · Ministerios del NCE · 9 Gobiernos Autónomos Departamentales · SEA",
+      "levels": [
+        "NCE",
+        "GAD"
+      ],
+      "fileType": "pdf",
+      "fileSize": "1.4 MB",
+      "fileUrl": "docs/Acuerdo-001-2026-Sucre-GAD.pdf",
+      "downloadName": "Acuerdo-001-2026-Sucre-GAD.pdf",
+      "description": "Acuerdo firmado en Sucre que establece la ruta técnica para avanzar en autonomía fiscal, alivio financiero, distribución equitativa de recursos y competencias para los 9 Gobiernos Autónomos Departamentales.",
+      "isRecentRepoUpload": false
+    },
+    {
+      "id": "DOC-LEY-1771",
+      "category": "Leyes y Decretos",
+      "code": "LEY-1771",
+      "shortLabel": "Ley N° 1771 (PDF)",
+      "title": "Ley N° 1771 — Adecuación del Financiamiento de Obligaciones Públicas",
+      "subtitle": "Gaceta Oficial de Bolivia · Libera Bs. 228 millones anuales a las Gobernaciones",
+      "date": "30/09/2026",
+      "entity": "Asamblea Legislativa Plurinacional · Órgano Ejecutivo",
+      "levels": [
+        "NCE",
+        "GAD"
+      ],
+      "fileType": "pdf",
+      "fileSize": "764 KB",
+      "description": "El Nivel Central del Estado asume el financiamiento de prediarios penitenciarios y bonos de vacunación, liberando recursos directos a los 9 GAD.",
+      "fileUrl": "docs/Ley-1771-Financiamiento-Obligaciones-Publicas.pdf",
+      "downloadName": "Ley-1771-Financiamiento-Obligaciones-Publicas.pdf"
+    },
+    {
+      "id": "DOC-DS-5738",
+      "category": "Leyes y Decretos",
+      "code": "DS-5738",
+      "shortLabel": "D.S. N° 5738 (PDF)",
+      "title": "Decreto Supremo N° 5738 — Diploma de Bachiller en Formato Digital y Gratuito",
+      "subtitle": "Gaceta Oficial de Bolivia · Libera Bs. 48 millones anuales a las Gobernaciones",
+      "date": "05/10/2026",
+      "entity": "Órgano Ejecutivo Nacional",
+      "levels": [
+        "NCE",
+        "GAD"
+      ],
+      "fileType": "pdf",
+      "fileSize": "811 KB",
+      "description": "Regula la emisión digital gratuita con código QR del Diploma de Bachiller, liberando a las Gobernaciones del pago de Bs. 48 millones.",
+      "fileUrl": "docs/DS-5738-Diploma-Bachiller-Digital.pdf",
+      "downloadName": "DS-5738-Diploma-Bachiller-Digital.pdf"
+    },
+    {
+      "id": "DOC-LEY-1763",
+      "category": "Leyes y Decretos",
+      "code": "LEY-1763",
+      "shortLabel": "Ley N° 1763 (PDF)",
+      "title": "Ley N° 1763 — Modificaciones a la Ley N° 492 de Acuerdos y Convenios Intergubernativos",
+      "subtitle": "Gaceta Oficial de Bolivia · Destrabe y optimización de inversión concurrente NCE – ETA",
+      "date": "17/09/2026",
+      "entity": "Asamblea Legislativa Plurinacional · Órgano Ejecutivo",
+      "levels": [
+        "NCE",
+        "GAD",
+        "GAM",
+        "GAR",
+        "GAIOC"
+      ],
+      "fileType": "pdf",
+      "fileSize": "1.0 MB",
+      "description": "Introduce reformas clave orientadas a destrabar, ordenar y optimizar la suscripción y ejecución de proyectos concurrentes entre niveles de gobierno.",
+      "fileUrl": "docs/Ley-1763-Modificaciones-Ley-492.pdf",
+      "downloadName": "Ley-1763-Modificaciones-Ley-492.pdf"
+    },
+    {
+      "id": "DOC-DS-5686",
+      "category": "Leyes y Decretos",
+      "code": "DS-5686",
+      "shortLabel": "D.S. N° 5686 PRFT (PDF)",
+      "title": "Decreto Supremo N° 5686 — Programa de Readecuación Financiera Territorial (PRFT)",
+      "subtitle": "Gaceta Oficial de Bolivia · Reprogramación de obligaciones y saneamiento fiscal subnacional",
+      "date": "31/08/2026",
+      "entity": "Ministerio de Economía y Finanzas Públicas (MEFP)",
+      "levels": [
+        "NCE",
+        "GAD",
+        "GAM"
+      ],
+      "fileType": "pdf",
+      "fileSize": "806 KB",
+      "description": "Crea el PRFT para permitir a gobernaciones y municipios con iliquidez reprogramar obligaciones financieras y ordenar sus balances fiscales.",
+      "fileUrl": "docs/DS-5686-Programa-Readecuacion-Financiera-PRFT.pdf",
+      "downloadName": "DS-5686-Programa-Readecuacion-Financiera-PRFT.pdf"
+    },
+    {
+      "id": "DOC-LEY-1755",
+      "category": "Leyes y Decretos",
+      "code": "LEY-1755",
+      "shortLabel": "Ley N° 1755 PGE (PDF)",
+      "title": "Ley N° 1755 — Modificaciones al Presupuesto General del Estado (Gestión 2026)",
+      "subtitle": "Gaceta Oficial de Bolivia · Flexibilidad presupuestaria e inyección de recursos a las ETA",
+      "date": "30/07/2026",
+      "entity": "Asamblea Legislativa Plurinacional · MEFP",
+      "levels": [
+        "NCE",
+        "GAD",
+        "GAM",
+        "GAR",
+        "GAIOC"
+      ],
+      "fileType": "pdf",
+      "fileSize": "988 KB",
+      "description": "Otorga flexibilidad financiera e inyección de liquidez a las Entidades Territoriales Autónomas en el PGE Reformulado 2026.",
+      "fileUrl": "docs/Ley-1755-Modificaciones-PGE-2026.pdf",
+      "downloadName": "Ley-1755-Modificaciones-PGE-2026.pdf"
+    },
+    {
+      "id": "PORTAL-AGENDA5050",
+      "category": "Portales Oficiales",
+      "code": "PORTAL-5050",
+      "shortLabel": "agenda50-50.sea.gob.bo",
+      "title": "Portal Oficial Agenda 50/50 — Servicio Estatal de Autonomías",
+      "subtitle": "https://agenda50-50.sea.gob.bo · Plataforma institucional de monitoreo, pilares y repositorio documental",
+      "date": "Activo · 2026",
+      "entity": "Servicio Estatal de Autonomías (SEA)",
+      "levels": [
+        "NCE",
+        "GAD",
+        "GAM",
+        "GAR",
+        "GAIOC"
+      ],
+      "fileType": "portal",
+      "externalUrl": "https://agenda50-50.sea.gob.bo",
+      "description": "Portal oficial del proceso de co-construcción 50/50 con cronología verificada, acuerdos, actas, trazabilidad normativa y cobertura territorial."
+    },
+    {
+      "id": "PORTAL-CEDIA",
+      "category": "Portales Oficiales",
+      "code": "CEDIA-SEA",
+      "shortLabel": "cedia.sea.gob.bo",
+      "title": "Centro de Datos e Información Autonómica (CEDIA)",
+      "subtitle": "https://cedia.sea.gob.bo · Cumplimiento del Compromiso #07 de Información Fiscal y Diagnósticos ETA",
+      "date": "Continuo · 2026",
+      "entity": "Servicio Estatal de Autonomías (SEA) · MEFP",
+      "levels": [
+        "NCE",
+        "GAD",
+        "GAM",
+        "GAR",
+        "GAIOC"
+      ],
+      "fileType": "portal",
+      "externalUrl": "https://cedia.sea.gob.bo",
+      "description": "Plataforma abierta con sistematización de diagnósticos, reportes periódicos de transferencias, ejecución presupuestaria y datos territoriales."
+    },
+    {
+      "id": "PORTAL-MEFP",
+      "category": "Portales Oficiales",
+      "code": "PRESUPUESTO-MEFP",
+      "shortLabel": "Presupuesto Abierto MEFP",
+      "title": "Portal de Presupuesto Abierto y Finanzas Territoriales",
+      "subtitle": "https://abierto.economiayfinanzas.gob.bo · Datos fiscales abiertos del Ministerio de Economía",
+      "date": "Continuo · 2026",
+      "entity": "Ministerio de Economía y Finanzas Públicas (MEFP)",
+      "levels": [
+        "NCE",
+        "GAD",
+        "GAM",
+        "GAR",
+        "GAIOC"
+      ],
+      "fileType": "portal",
+      "externalUrl": "https://abierto.economiayfinanzas.gob.bo",
+      "description": "Consulta pública de presupuestos institucionales, techos fiscales, coparticipación tributaria y transferencias intergubernamentales."
+    }
+  ],
+  "dynamicItems": {
+    "NCE": {
+      "reuniones": [
+        {
+          "id": "REPO · 27/11/2026",
+          "title": "ACTA TÉCNICA SAM - SEGURIDAD CIUDADANA",
+          "subtitle": "Acuerdos temáticos entre el Sistema Asociativo Municipal y el Nivel Central para evaluar la condicionalidad de gasto en seguridad ciudadana financiada con IDH, delimitar competencias concurrentes y reactivar el Consejo de Coordinación Sectorial de Seguridad Ciudadana.",
+          "responsible": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Gobierno · SEA",
+          "date": "27/11/2026",
+          "status": "Cumplido",
+          "tone": "verde",
+          "docRef": "Actas · Repositorio Oficial (840 KB)",
+          "docIds": [
+            "DOC-REPO-BV8T842O"
+          ],
+          "isDynamicRepoItem": true
+        },
+        {
+          "id": "REPO · 27/11/2026",
+          "title": "ACTA TÉCNICA SAM - RÉGIMEN LABORAL MUNICIPAL",
+          "subtitle": "Acuerdos técnicos para precisar jurisdicciones con el Ministerio de Trabajo y desarrollar el Anteproyecto de Ley del Servidor Público Municipal bajo un régimen laboral municipal único y sostenible.",
+          "responsible": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Trabajo · SEA",
+          "date": "27/11/2026",
+          "status": "Cumplido",
+          "tone": "verde",
+          "docRef": "Actas · Repositorio Oficial (551 KB)",
+          "docIds": [
+            "DOC-REPO-GRBYFCMI"
+          ],
+          "isDynamicRepoItem": true
+        },
+        {
+          "id": "REPO · 27/11/2026",
+          "title": "ACTA TÉCNICA SAM - INSPECCIÓN TÉCNICA VEHICULAR",
+          "subtitle": "Evalúa la participación operativa y ambiental de los GAM junto a la Policía Boliviana en la Inspección Técnica Vehicular (ITV), relevamiento de centros municipales y Certificado Nacional interoperable bajo la Ley N° 165.",
+          "responsible": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Gobierno · SEA",
+          "date": "27/11/2026",
+          "status": "Cumplido",
+          "tone": "verde",
+          "docRef": "Actas · Repositorio Oficial (564 KB)",
+          "docIds": [
+            "DOC-REPO-AAZ1U538"
+          ],
+          "isDynamicRepoItem": true
+        },
+        {
+          "id": "REPO · 27/11/2026",
+          "title": "ACTA TÉCNICA SAM - CONTRATACIONES PÚBLICAS",
+          "subtitle": "Socialización de los D.S. N° 5772 (empresas públicas subnacionales) y D.S. N° 5775 (ajuste de precios y continuidad de obras públicas) con MEFP y ABC, y hoja de ruta hacia una nueva norma de contrataciones adecuada al régimen autonómico.",
+          "responsible": "Sistema Asociativo Municipal (SAM) · MEFP · ABC · SEA",
+          "date": "27/11/2026",
+          "status": "Cumplido",
+          "tone": "verde",
+          "docRef": "Actas · Repositorio Oficial (773 KB)",
+          "docIds": [
+            "DOC-REPO-6PI9PJ58"
+          ],
+          "isDynamicRepoItem": true
+        }
+      ],
+      "compromisos": [],
+      "resultados": [],
+      "proximasActividades": []
+    },
+    "GAD": {
+      "reuniones": [],
+      "compromisos": [],
+      "resultados": [],
+      "proximasActividades": []
+    },
+    "GAM": {
+      "reuniones": [
+        {
+          "id": "REPO · 27/11/2026",
+          "title": "ACTA TÉCNICA SAM - SEGURIDAD CIUDADANA",
+          "subtitle": "Acuerdos temáticos entre el Sistema Asociativo Municipal y el Nivel Central para evaluar la condicionalidad de gasto en seguridad ciudadana financiada con IDH, delimitar competencias concurrentes y reactivar el Consejo de Coordinación Sectorial de Seguridad Ciudadana.",
+          "responsible": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Gobierno · SEA",
+          "date": "27/11/2026",
+          "status": "Cumplido",
+          "tone": "verde",
+          "docRef": "Actas · Repositorio Oficial (840 KB)",
+          "docIds": [
+            "DOC-REPO-BV8T842O"
+          ],
+          "isDynamicRepoItem": true
+        },
+        {
+          "id": "REPO · 27/11/2026",
+          "title": "ACTA TÉCNICA SAM - RÉGIMEN LABORAL MUNICIPAL",
+          "subtitle": "Acuerdos técnicos para precisar jurisdicciones con el Ministerio de Trabajo y desarrollar el Anteproyecto de Ley del Servidor Público Municipal bajo un régimen laboral municipal único y sostenible.",
+          "responsible": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Trabajo · SEA",
+          "date": "27/11/2026",
+          "status": "Cumplido",
+          "tone": "verde",
+          "docRef": "Actas · Repositorio Oficial (551 KB)",
+          "docIds": [
+            "DOC-REPO-GRBYFCMI"
+          ],
+          "isDynamicRepoItem": true
+        },
+        {
+          "id": "REPO · 27/11/2026",
+          "title": "ACTA TÉCNICA SAM - INSPECCIÓN TÉCNICA VEHICULAR",
+          "subtitle": "Evalúa la participación operativa y ambiental de los GAM junto a la Policía Boliviana en la Inspección Técnica Vehicular (ITV), relevamiento de centros municipales y Certificado Nacional interoperable bajo la Ley N° 165.",
+          "responsible": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Gobierno · SEA",
+          "date": "27/11/2026",
+          "status": "Cumplido",
+          "tone": "verde",
+          "docRef": "Actas · Repositorio Oficial (564 KB)",
+          "docIds": [
+            "DOC-REPO-AAZ1U538"
+          ],
+          "isDynamicRepoItem": true
+        },
+        {
+          "id": "REPO · 27/11/2026",
+          "title": "ACTA TÉCNICA SAM - CONTRATACIONES PÚBLICAS",
+          "subtitle": "Socialización de los D.S. N° 5772 (empresas públicas subnacionales) y D.S. N° 5775 (ajuste de precios y continuidad de obras públicas) con MEFP y ABC, y hoja de ruta hacia una nueva norma de contrataciones adecuada al régimen autonómico.",
+          "responsible": "Sistema Asociativo Municipal (SAM) · MEFP · ABC · SEA",
+          "date": "27/11/2026",
+          "status": "Cumplido",
+          "tone": "verde",
+          "docRef": "Actas · Repositorio Oficial (773 KB)",
+          "docIds": [
+            "DOC-REPO-6PI9PJ58"
+          ],
+          "isDynamicRepoItem": true
+        }
+      ],
+      "compromisos": [],
+      "resultados": [],
+      "proximasActividades": []
+    },
+    "GAR": {
+      "reuniones": [],
+      "compromisos": [],
+      "resultados": [],
+      "proximasActividades": []
+    },
+    "GAIOC": {
+      "reuniones": [],
+      "compromisos": [],
+      "resultados": [],
+      "proximasActividades": []
+    }
+  },
+  "commitmentExtraDocs": {
+    "30": [
+      "DOC-REPO-BV8T842O",
+      "DOC-REPO-AAZ1U538"
+    ],
+    "37": [
+      "DOC-REPO-BV8T842O"
+    ],
+    "44": [
+      "DOC-REPO-GRBYFCMI"
+    ],
+    "26": [
+      "DOC-REPO-6PI9PJ58"
+    ],
+    "43": [
+      "DOC-REPO-6PI9PJ58"
+    ]
+  },
+  "itemExtraDocs": {
+    "NCE-ACT-01": [
+      "DOC-REPO-BV8T842O",
+      "DOC-REPO-AAZ1U538"
+    ],
+    "SEG-30": [
+      "DOC-REPO-BV8T842O",
+      "DOC-REPO-AAZ1U538"
+    ],
+    "COMP-26 · CUMPLIDO": [
+      "DOC-REPO-6PI9PJ58"
+    ],
+    "DS-5686-5738-5716": [
+      "DOC-REPO-6PI9PJ58"
+    ]
+  }
+}

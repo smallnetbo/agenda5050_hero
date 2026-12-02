@@ -94,6 +94,365 @@
 
   /**
    * ==========================================================================
+   * CATÁLOGO DOCUMENTAL Y FUENTES OFICIALES (PDFs, MATRIZ DOCX Y PORTALES)
+   * ==========================================================================
+   */
+  const SOURCES_CATALOG = [
+    {
+      id: 'DOC-COMPROMISOS-DOCX',
+      category: 'Matriz Base',
+      code: 'COMPROMISOS-DOCX',
+      shortLabel: 'Matriz Compromisos.docx',
+      title: 'Matriz Oficial de Seguimiento — Compromisos Agenda 50/50 (Compromisos.docx)',
+      subtitle: '56 compromisos desagregados en 6 tablas: NCE (32), GAD (4), AMB/FAM/AMDE (11), CONAIOC (4), GAR Gran Chaco (3) y Conjuntos (2)',
+      date: '18/11/2026',
+      entity: 'Servicio Estatal de Autonomías (SEA) · Ministerio de la Presidencia · MEFP',
+      levels: ['NCE', 'GAD', 'GAM', 'GAR', 'GAIOC'],
+      fileType: 'docx',
+      fileSize: '29 KB',
+      fileUrl: 'Compromisos.docx',
+      downloadName: 'Compromisos-Agenda-5050.docx',
+      description: 'Fuente matriz íntegra que estructura literalmente las columnas Temática, ¿Qué debe hacerse / entregarse?, ¿Quién(es)? y Estado para los cinco niveles.'
+    },
+    {
+      id: 'DOC-ACUERDO-001',
+      category: 'Acuerdos',
+      code: 'ACU-001/2026',
+      shortLabel: 'Acuerdo N° 001/2026 (PDF)',
+      title: 'Acuerdo N° 001/2026 — Firma Histórica de Sucre con los 9 Gobernadores',
+      subtitle: 'Casa de la Libertad, Sucre · 11 pilares de autonomía tributaria, alivio fiscal y competencias departamentales',
+      date: '05/08/2026',
+      entity: 'Presidencia del Estado · 9 Gobiernos Autónomos Departamentales (GAD)',
+      levels: ['NCE', 'GAD'],
+      fileType: 'pdf',
+      fileSize: '1.5 MB',
+      fileUrl: 'docs/Acuerdo-001-2026-Sucre-GAD.pdf',
+      downloadName: 'Acuerdo-001-2026-Sucre-GAD.pdf',
+      description: 'Acuerdo fundacional firmado en Sucre que establece la ruta técnica para autonomía fiscal, alivio financiero, reforma de la Ley N° 154 y Ley Especial de Coparticipación.'
+    },
+    {
+      id: 'DOC-ACUERDO-002',
+      category: 'Acuerdos',
+      code: 'ACU-002/2026',
+      shortLabel: 'Acuerdo N° 002/2026 (PDF)',
+      title: 'Acuerdo N° 002/2026 — GAM de Ciudades Capitales y El Alto (AMB)',
+      subtitle: 'Tres ejes estratégicos: libertades y eficiencia autonómica, reformas normativas y sostenibilidad fiscal municipal',
+      date: '29/09/2026',
+      entity: 'Presidencia del Estado · Min. Presidencia · Alcaldes de Capitales y El Alto (AMB)',
+      levels: ['NCE', 'GAM'],
+      fileType: 'pdf',
+      fileSize: '600 KB',
+      fileUrl: 'docs/Acuerdo-002-2026-Capitales-El-Alto-GAM.pdf',
+      downloadName: 'Acuerdo-002-2026-Capitales-El-Alto-GAM.pdf',
+      description: 'Acuerdo intergubernamental suscrito entre el Gobierno Nacional y los Gobiernos Autónomos Municipales de las nueve capitales departamentales y El Alto.'
+    },
+    {
+      id: 'DOC-ACTA-SAM-1611',
+      category: 'Actas',
+      code: 'ACTA-SAM-16/11',
+      shortLabel: 'Acta SAM 16/11/2026 (PDF)',
+      title: 'Acta de Reunión — Agenda 50/50 con el Sistema Asociativo Municipal',
+      subtitle: 'La Paz · Cuatro pilares: transparencia de cifras, eficiencia de gestión, ingresos propios y diálogo',
+      date: '16/11/2026',
+      entity: 'Min. Presidencia · MEFP · Min. Hidrocarburos · FAM-Bolivia · AMB · ACOBOL · AMM',
+      levels: ['NCE', 'GAM'],
+      fileType: 'pdf',
+      fileSize: '1.2 MB',
+      fileUrl: 'docs/Acta-SAM-Gobierno-16-11-2026.pdf',
+      downloadName: 'Acta-SAM-Gobierno-16-11-2026.pdf',
+      description: 'Establece compromisos sobre distribución equitativa de recursos, mesas de salud (ítems, Cajas de Salud, SUS), seguridad ciudadana/ITV y respaldo jurídico de la Agenda 50/50.'
+    },
+    {
+      id: 'DOC-ACTA-GAR-0611',
+      category: 'Actas',
+      code: 'ACTA-GAR-06/11',
+      shortLabel: 'Acta GAR Gran Chaco (PDF)',
+      title: 'Acta de Reunión Técnica — Gobierno Autónomo Regional del Gran Chaco y Nivel Central',
+      subtitle: 'Sede: Yacuiba · Propuesta regional en 4 ejes: finanzas, transferencias directas, servicios y marco normativo',
+      date: '06/11/2026',
+      entity: 'Viceministerio de Autonomías · SEA · GAR Gran Chaco · ALD Tarija',
+      levels: ['NCE', 'GAR'],
+      fileType: 'pdf',
+      fileSize: '1.6 MB',
+      fileUrl: 'docs/Acta-Tecnica-GAR-Gran-Chaco-06-11-2026.pdf',
+      downloadName: 'Acta-Tecnica-GAR-Gran-Chaco-06-11-2026.pdf',
+      description: 'Sistematiza el diagnóstico remitido al SEA y formaliza el análisis sobre Red Vial Fundamental, Salud y Educación, y transferencia directa de recursos.'
+    },
+    {
+      id: 'DOC-ACTA-COBIJA-1210',
+      category: 'Actas',
+      code: 'ACTA-COBIJA-12/10',
+      shortLabel: 'Conclusiones Cobija (PDF)',
+      title: 'Conclusiones — Reunión Intergubernamental de Cobija, Pando',
+      subtitle: 'Seguimiento al Acuerdo N° 001/2026 entre Gobernaciones Departamentales y Ministerios del Nivel Central',
+      date: '12/10/2026',
+      entity: '9 Gobiernos Autónomos Departamentales (GAD) · Ministerios del NCE · SEA',
+      levels: ['NCE', 'GAD'],
+      fileType: 'pdf',
+      fileSize: '2.5 MB',
+      fileUrl: 'docs/Conclusiones-Reunion-Cobija-GAD-12-10-2026.pdf',
+      downloadName: 'Conclusiones-Reunion-Cobija-GAD-12-10-2026.pdf',
+      description: 'Evaluación plenaria de avances normativos, fiscales y competenciales del Acuerdo N° 001/2026 desarrollada en la ciudad de Cobija, Pando.'
+    },
+    {
+      id: 'DOC-ACTA-FAM-2309',
+      category: 'Actas',
+      code: 'ACTA-FAM-23/09',
+      shortLabel: 'Acta FAM-AMDEs 23/09 (PDF)',
+      title: 'Acta de Reunión Informativa, Evaluación y Determinación — FAM-Bolivia, AMDEs y Gobierno Nacional',
+      subtitle: 'Mesa Técnica sobre alivio municipal (D.S. 5686), Cajas de Salud, 12% FPIEEH y mitigación por hidrocarburos',
+      date: '23/09/2026',
+      entity: 'FAM-Bolivia · AMDEs · Gobierno Nacional · MEFP',
+      levels: ['NCE', 'GAM'],
+      fileType: 'pdf',
+      fileSize: '1.5 MB',
+      fileUrl: 'docs/Acta-FAM-AMDEs-Gobierno-23-09-2026.pdf',
+      downloadName: 'Acta-FAM-AMDEs-Gobierno-23-09-2026.pdf',
+      description: 'Detalla acuerdos sobre reprogramación de deudas mediante el PRFT, suspensión y devolución del 12% del FPIEEH desde 2027, presupuestos adicionales y obras municipales.'
+    },
+    {
+      id: 'DOC-ACTA-CONAIOC-1209',
+      category: 'Actas',
+      code: 'ACTA-CONAIOC-12/09',
+      shortLabel: 'Acta VAT – CONAIOC (PDF)',
+      title: 'Acta de Reunión — Viceministerio de Autonomías y Tierras con la CONAIOC',
+      subtitle: 'Cochabamba y Vinto · Posición conjunta de los 9 GAIOC consolidados y territorios en proceso autonómico',
+      date: '12/09/2026',
+      entity: 'Viceministerio de Autonomías y Tierras (VAT) · SEA · CONAIOC · 9 GAIOCs',
+      levels: ['NCE', 'GAIOC'],
+      fileType: 'pdf',
+      fileSize: '1.9 MB',
+      fileUrl: 'docs/Acta-VAT-CONAIOC-12-09-2026.pdf',
+      downloadName: 'Acta-VAT-CONAIOC-12-09-2026.pdf',
+      description: 'Consolida propuestas de las autonomías indígenas sobre reforma a la Ley N° 031 (LMAD), Ley de Gestión Pública GAIOC, financiamiento, asistencia técnica y consulta previa.'
+    },
+    {
+      id: 'DOC-LEY-1771',
+      category: 'Leyes y Decretos',
+      code: 'LEY-1771',
+      shortLabel: 'Ley N° 1771 (PDF)',
+      title: 'Ley N° 1771 — Adecuación del Financiamiento de Obligaciones Públicas',
+      subtitle: 'Gaceta Oficial de Bolivia · Libera Bs. 228 millones anuales a las Gobernaciones',
+      date: '30/09/2026',
+      entity: 'Asamblea Legislativa Plurinacional · Órgano Ejecutivo',
+      levels: ['NCE', 'GAD'],
+      fileType: 'pdf',
+      fileSize: '764 KB',
+      fileUrl: 'docs/Ley-1771-Financiamiento-Obligaciones-Publicas.pdf',
+      downloadName: 'Ley-1771-Financiamiento-Obligaciones-Publicas.pdf',
+      description: 'El Nivel Central del Estado asume el financiamiento de prediarios penitenciarios y bonos de vacunación, liberando recursos directos a los 9 GAD.'
+    },
+    {
+      id: 'DOC-DS-5738',
+      category: 'Leyes y Decretos',
+      code: 'DS-5738',
+      shortLabel: 'D.S. N° 5738 (PDF)',
+      title: 'Decreto Supremo N° 5738 — Diploma de Bachiller en Formato Digital y Gratuito',
+      subtitle: 'Gaceta Oficial de Bolivia · Libera Bs. 48 millones anuales a las Gobernaciones',
+      date: '05/10/2026',
+      entity: 'Órgano Ejecutivo Nacional',
+      levels: ['NCE', 'GAD'],
+      fileType: 'pdf',
+      fileSize: '811 KB',
+      fileUrl: 'docs/DS-5738-Diploma-Bachiller-Digital.pdf',
+      downloadName: 'DS-5738-Diploma-Bachiller-Digital.pdf',
+      description: 'Regula la emisión digital gratuita con código QR del Diploma de Bachiller, liberando a las Gobernaciones del pago de Bs. 48 millones.'
+    },
+    {
+      id: 'DOC-LEY-1763',
+      category: 'Leyes y Decretos',
+      code: 'LEY-1763',
+      shortLabel: 'Ley N° 1763 (PDF)',
+      title: 'Ley N° 1763 — Modificaciones a la Ley N° 492 de Acuerdos y Convenios Intergubernativos',
+      subtitle: 'Gaceta Oficial de Bolivia · Destrabe y optimización de inversión concurrente NCE – ETA',
+      date: '17/09/2026',
+      entity: 'Asamblea Legislativa Plurinacional · Órgano Ejecutivo',
+      levels: ['NCE', 'GAD', 'GAM', 'GAR', 'GAIOC'],
+      fileType: 'pdf',
+      fileSize: '1.0 MB',
+      fileUrl: 'docs/Ley-1763-Modificaciones-Ley-492.pdf',
+      downloadName: 'Ley-1763-Modificaciones-Ley-492.pdf',
+      description: 'Introduce reformas clave orientadas a destrabar, ordenar y optimizar la suscripción y ejecución de proyectos concurrentes entre niveles de gobierno.'
+    },
+    {
+      id: 'DOC-DS-5686',
+      category: 'Leyes y Decretos',
+      code: 'DS-5686',
+      shortLabel: 'D.S. N° 5686 PRFT (PDF)',
+      title: 'Decreto Supremo N° 5686 — Programa de Readecuación Financiera Territorial (PRFT)',
+      subtitle: 'Gaceta Oficial de Bolivia · Reprogramación de obligaciones y saneamiento fiscal subnacional',
+      date: '31/08/2026',
+      entity: 'Ministerio de Economía y Finanzas Públicas (MEFP)',
+      levels: ['NCE', 'GAD', 'GAM'],
+      fileType: 'pdf',
+      fileSize: '806 KB',
+      fileUrl: 'docs/DS-5686-Programa-Readecuacion-Financiera-PRFT.pdf',
+      downloadName: 'DS-5686-Programa-Readecuacion-Financiera-PRFT.pdf',
+      description: 'Crea el PRFT para permitir a gobernaciones y municipios con iliquidez reprogramar obligaciones financieras y ordenar sus balances fiscales.'
+    },
+    {
+      id: 'DOC-LEY-1755',
+      category: 'Leyes y Decretos',
+      code: 'LEY-1755',
+      shortLabel: 'Ley N° 1755 PGE (PDF)',
+      title: 'Ley N° 1755 — Modificaciones al Presupuesto General del Estado (Gestión 2026)',
+      subtitle: 'Gaceta Oficial de Bolivia · Flexibilidad presupuestaria e inyección de recursos a las ETA',
+      date: '30/07/2026',
+      entity: 'Asamblea Legislativa Plurinacional · MEFP',
+      levels: ['NCE', 'GAD', 'GAM', 'GAR', 'GAIOC'],
+      fileType: 'pdf',
+      fileSize: '988 KB',
+      fileUrl: 'docs/Ley-1755-Modificaciones-PGE-2026.pdf',
+      downloadName: 'Ley-1755-Modificaciones-PGE-2026.pdf',
+      description: 'Otorga flexibilidad financiera e inyección de liquidez a las Entidades Territoriales Autónomas en el PGE Reformulado 2026.'
+    },
+    {
+      id: 'PORTAL-AGENDA5050',
+      category: 'Portales Oficiales',
+      code: 'PORTAL-5050',
+      shortLabel: 'agenda50-50.sea.gob.bo',
+      title: 'Portal Oficial Agenda 50/50 — Servicio Estatal de Autonomías',
+      subtitle: 'https://agenda50-50.sea.gob.bo · Plataforma institucional de monitoreo, pilares y repositorio documental',
+      date: 'Activo · 2026',
+      entity: 'Servicio Estatal de Autonomías (SEA)',
+      levels: ['NCE', 'GAD', 'GAM', 'GAR', 'GAIOC'],
+      fileType: 'portal',
+      externalUrl: 'https://agenda50-50.sea.gob.bo',
+      description: 'Portal oficial del proceso de co-construcción 50/50 con cronología verificada, acuerdos, actas, trazabilidad normativa y cobertura territorial.'
+    },
+    {
+      id: 'PORTAL-CEDIA',
+      category: 'Portales Oficiales',
+      code: 'CEDIA-SEA',
+      shortLabel: 'cedia.sea.gob.bo',
+      title: 'Centro de Datos e Información Autonómica (CEDIA)',
+      subtitle: 'https://cedia.sea.gob.bo · Cumplimiento del Compromiso #07 de Información Fiscal y Diagnósticos ETA',
+      date: 'Continuo · 2026',
+      entity: 'Servicio Estatal de Autonomías (SEA) · MEFP',
+      levels: ['NCE', 'GAD', 'GAM', 'GAR', 'GAIOC'],
+      fileType: 'portal',
+      externalUrl: 'https://cedia.sea.gob.bo',
+      description: 'Plataforma abierta con sistematización de diagnósticos, reportes periódicos de transferencias, ejecución presupuestaria y datos territoriales.'
+    },
+    {
+      id: 'PORTAL-MEFP',
+      category: 'Portales Oficiales',
+      code: 'PRESUPUESTO-MEFP',
+      shortLabel: 'Presupuesto Abierto MEFP',
+      title: 'Portal de Presupuesto Abierto y Finanzas Territoriales',
+      subtitle: 'https://abierto.economiayfinanzas.gob.bo · Datos fiscales abiertos del Ministerio de Economía',
+      date: 'Continuo · 2026',
+      entity: 'Ministerio de Economía y Finanzas Públicas (MEFP)',
+      levels: ['NCE', 'GAD', 'GAM', 'GAR', 'GAIOC'],
+      fileType: 'portal',
+      externalUrl: 'https://abierto.economiayfinanzas.gob.bo',
+      description: 'Consulta pública de presupuestos institucionales, techos fiscales, coparticipación tributaria y transferencias intergubernamentales.'
+    }
+  ];
+
+  const SOURCES_BY_ID = SOURCES_CATALOG.reduce((acc, doc) => {
+    acc[doc.id] = doc;
+    return acc;
+  }, {});
+
+  function getDocIdsForCommitmentNum(num) {
+    const ids = ['DOC-COMPROMISOS-DOCX'];
+    if (num >= 1 && num <= 5) ids.unshift('DOC-ACTA-SAM-1611', 'DOC-ACTA-FAM-2309');
+    else if (num === 6) ids.unshift('DOC-ACUERDO-001', 'DOC-ACUERDO-002');
+    else if (num === 7) ids.unshift('PORTAL-CEDIA', 'PORTAL-MEFP');
+    else if (num === 8) ids.unshift('PORTAL-AGENDA5050');
+    else if (num >= 9 && num <= 15) ids.unshift('DOC-ACUERDO-002');
+    else if (num === 16) ids.unshift('DOC-DS-5686');
+    else if (num === 18 || num === 19 || num === 22 || num === 23 || num === 24) ids.unshift('DOC-ACUERDO-001');
+    else if (num === 20) ids.unshift('DOC-ACTA-CONAIOC-1209');
+    else if (num === 21 || num === 26) ids.unshift('DOC-ACTA-FAM-2309');
+    else if ((num >= 27 && num <= 30) || num === 32) ids.unshift('DOC-ACTA-SAM-1611');
+    else if (num >= 33 && num <= 36) ids.unshift('DOC-ACTA-COBIJA-1210', 'DOC-ACUERDO-001');
+    else if (num >= 37 && num <= 47) ids.unshift('DOC-ACUERDO-002', 'DOC-ACTA-SAM-1611');
+    else if (num >= 48 && num <= 51) ids.unshift('DOC-ACTA-CONAIOC-1209');
+    else if (num >= 52 && num <= 54) ids.unshift('DOC-ACTA-GAR-0611');
+    return ids;
+  }
+
+  const ITEM_DOC_IDS_MAP = {
+    'NCE-REU-01': ['DOC-ACUERDO-001'],
+    'NCE-REU-02': ['DOC-ACTA-FAM-2309'],
+    'NCE-REU-03': ['DOC-ACTA-CONAIOC-1209'],
+    'NCE-REU-04': ['DOC-ACUERDO-002'],
+    'NCE-REU-05': ['DOC-ACTA-COBIJA-1210', 'DOC-ACTA-GAR-0611', 'DOC-ACTA-SAM-1611'],
+    'LEYES-1755-1763-1771': ['DOC-LEY-1755', 'DOC-LEY-1763', 'DOC-LEY-1771'],
+    'DS-5686-5738-5716': ['DOC-DS-5686', 'DOC-DS-5738', 'DOC-COMPROMISOS-DOCX'],
+    'PL-154-699-COND': ['DOC-ACUERDO-001', 'DOC-ACUERDO-002', 'DOC-COMPROMISOS-DOCX'],
+    'CEDIA-PORTALES': ['PORTAL-AGENDA5050', 'PORTAL-CEDIA', 'PORTAL-MEFP'],
+    'NCE-ACT-01': ['DOC-ACTA-SAM-1611', 'DOC-COMPROMISOS-DOCX'],
+    'NCE-ACT-02': ['DOC-COMPROMISOS-DOCX'],
+    'NCE-ACT-03': ['DOC-COMPROMISOS-DOCX'],
+    'NCE-ACT-04': ['PORTAL-AGENDA5050'],
+
+    'GAD-REU-01': ['PORTAL-CEDIA', 'PORTAL-MEFP'],
+    'GAD-REU-02': ['DOC-ACUERDO-001'],
+    'GAD-REU-03': ['DOC-ACUERDO-001', 'DOC-COMPROMISOS-DOCX'],
+    'GAD-REU-04': ['DOC-ACTA-COBIJA-1210'],
+    'LEY-1771': ['DOC-LEY-1771'],
+    'DS-5738': ['DOC-DS-5738'],
+    'DS-5686': ['DOC-DS-5686', 'DOC-COMPROMISOS-DOCX'],
+    'LEY-1755-1763': ['DOC-LEY-1755', 'DOC-LEY-1763'],
+    'COMP-06-11-18': ['DOC-ACUERDO-001', 'DOC-COMPROMISOS-DOCX'],
+    'GAD-ACT-01': ['DOC-ACTA-COBIJA-1210', 'DOC-COMPROMISOS-DOCX'],
+    'GAD-ACT-02': ['DOC-ACUERDO-001', 'DOC-COMPROMISOS-DOCX'],
+    'GAD-ACT-03': ['DOC-COMPROMISOS-DOCX'],
+    'GAD-ACT-04': ['PORTAL-AGENDA5050'],
+
+    'GAM-REU-01': ['PORTAL-AGENDA5050'],
+    'GAM-REU-02': ['PORTAL-AGENDA5050'],
+    'GAM-REU-03': ['DOC-ACTA-FAM-2309'],
+    'GAM-REU-04': ['DOC-ACUERDO-002'],
+    'GAM-REU-05': ['DOC-ACTA-SAM-1611'],
+    'COMP-21 · CUMPLIDO': ['DOC-ACTA-FAM-2309', 'DOC-COMPROMISOS-DOCX'],
+    'COMP-26 · CUMPLIDO': ['DOC-ACTA-FAM-2309', 'DOC-COMPROMISOS-DOCX'],
+    'COMP-42 · CUMPLIDO': ['DOC-ACUERDO-002', 'DOC-COMPROMISOS-DOCX'],
+    'COMP-45 · ENTREGADO': ['DOC-ACUERDO-002', 'DOC-COMPROMISOS-DOCX'],
+    'COMP-06-11-16-18': ['DOC-DS-5686', 'DOC-COMPROMISOS-DOCX'],
+    'SALUD-27-28-29': ['DOC-ACTA-SAM-1611', 'DOC-COMPROMISOS-DOCX'],
+    'SEG-30': ['DOC-ACTA-SAM-1611', 'DOC-COMPROMISOS-DOCX'],
+    'FPIEEH-01-04': ['DOC-ACTA-FAM-2309', 'DOC-ACTA-SAM-1611', 'DOC-COMPROMISOS-DOCX'],
+    'FISC-14-46': ['DOC-ACUERDO-002', 'DOC-COMPROMISOS-DOCX'],
+
+    'GAR-REU-01': ['DOC-ACTA-GAR-0611'],
+    'GAR-REU-02': ['DOC-ACTA-GAR-0611'],
+    'GAR-RES-01': ['DOC-ACTA-GAR-0611'],
+    'GAR-RES-02': ['DOC-ACTA-GAR-0611', 'DOC-COMPROMISOS-DOCX'],
+    'GAR-RES-03': ['DOC-LEY-1755', 'DOC-LEY-1763', 'DOC-COMPROMISOS-DOCX'],
+    'GAR-ACT-01': ['DOC-ACTA-GAR-0611', 'DOC-COMPROMISOS-DOCX'],
+    'GAR-ACT-02': ['DOC-ACTA-GAR-0611', 'DOC-COMPROMISOS-DOCX'],
+    'GAR-ACT-03': ['DOC-COMPROMISOS-DOCX'],
+
+    'GAIOC-REU-01': ['DOC-ACTA-CONAIOC-1209'],
+    'GAIOC-REU-02': ['DOC-ACTA-CONAIOC-1209'],
+    'GAIOC-RES-01': ['DOC-ACTA-CONAIOC-1209'],
+    'GAIOC-RES-02': ['DOC-ACTA-CONAIOC-1209', 'DOC-COMPROMISOS-DOCX'],
+    'GAIOC-RES-03': ['DOC-LEY-1755', 'DOC-LEY-1763', 'DOC-COMPROMISOS-DOCX'],
+    'GAIOC-ACT-01': ['DOC-ACTA-CONAIOC-1209', 'DOC-COMPROMISOS-DOCX'],
+    'GAIOC-ACT-02': ['DOC-ACTA-CONAIOC-1209', 'DOC-COMPROMISOS-DOCX'],
+    'GAIOC-ACT-03': ['DOC-ACTA-CONAIOC-1209', 'DOC-COMPROMISOS-DOCX']
+  };
+
+  let activeSourcesCatalog = SOURCES_CATALOG.slice();
+  let activeSourcesById = Object.assign({}, SOURCES_BY_ID);
+  let activeCommitmentExtraDocs = {};
+  let activeItemExtraDocs = {};
+
+  function resolveItemDocuments(item) {
+    if (!item) return [];
+    const baseIds = item.docIds || ITEM_DOC_IDS_MAP[item.id] || [];
+    const extraByNum = item.commitmentNum ? (activeCommitmentExtraDocs[String(item.commitmentNum)] || []) : [];
+    const extraById = activeItemExtraDocs[item.id] || [];
+    const combinedIds = Array.from(new Set([...extraByNum, ...extraById, ...baseIds]));
+    return combinedIds.map((id) => activeSourcesById[id]).filter(Boolean);
+  }
+
+  /**
+   * ==========================================================================
    * TRANSCRIPCIÓN ÍNTEGRA Y LITERAL DE `Compromisos.docx` (56 FILAS EN 6 TABLAS)
    * ==========================================================================
    */
@@ -613,6 +972,7 @@
   function buildLevelCommitments(levelCode, ownBlockLabel) {
     const directRows = (COMMITMENTS_DOCX[levelCode] || []).map((r) => ({
       id: `#${String(r.num).padStart(2, '0')} · ${r.tematica}`,
+      commitmentNum: r.num,
       tematica: r.tematica,
       title: r.entregable,
       subtitle: `Temática: ${r.tematica}`,
@@ -621,7 +981,8 @@
       status: r.estado,
       tone: r.tone,
       progress: r.progress,
-      docRef: `Compromisos.docx · Tabla ${levelCode}`
+      docRef: `Compromisos.docx · Tabla ${levelCode}`,
+      docIds: getDocIdsForCommitmentNum(r.num)
     }));
 
     const nceRows =
@@ -629,6 +990,7 @@
         ? []
         : COMMITMENTS_DOCX.NCE.filter((r) => r.levels.includes(levelCode)).map((r) => ({
             id: `#${String(r.num).padStart(2, '0')} · ${r.tematica}`,
+            commitmentNum: r.num,
             tematica: r.tematica,
             title: r.entregable,
             subtitle: `Temática: ${r.tematica}`,
@@ -637,11 +999,13 @@
             status: r.estado,
             tone: r.tone,
             progress: r.progress,
-            docRef: 'Compromisos.docx · Tabla NCE'
+            docRef: 'Compromisos.docx · Tabla NCE',
+            docIds: getDocIdsForCommitmentNum(r.num)
           }));
 
     const jointRows = COMMITMENTS_DOCX.CONJUNTOS.map((r) => ({
       id: `#${String(r.num).padStart(2, '0')} · ${r.tematica}`,
+      commitmentNum: r.num,
       tematica: r.tematica,
       title: r.entregable,
       subtitle: `Temática: ${r.tematica}`,
@@ -650,7 +1014,8 @@
       status: r.estado,
       tone: r.tone,
       progress: r.progress,
-      docRef: 'Compromisos.docx · Tabla Conjuntos'
+      docRef: 'Compromisos.docx · Tabla Conjuntos',
+      docIds: getDocIdsForCommitmentNum(r.num)
     }));
 
     return [...directRows, ...nceRows, ...jointRows];
@@ -1666,12 +2031,692 @@
     return levelData[eje];
   }
 
-  global.AGENDA_5050_STORE = {
+  /* @AUTO-SYNC-START */
+  const AUTO_SYNC_SNAPSHOT = {
+    "version": "9a72105b2680",
+    "syncedAt": "2026-12-02T12:30:41",
+    "syncedAtHuman": "02/12/2026 12:30",
+    "totalSources": 20,
+    "sourcesCatalog": [
+      {
+        "id": "DOC-COMPROMISOS-DOCX",
+        "category": "Matriz Base",
+        "code": "COMPROMISOS-DOCX",
+        "shortLabel": "Matriz Compromisos.docx",
+        "title": "Matriz Oficial de Seguimiento — Compromisos Agenda 50/50 (Compromisos.docx)",
+        "subtitle": "56 compromisos desagregados en 6 tablas: NCE (32), GAD (4), AMB/FAM/AMDE (11), CONAIOC (4), GAR Gran Chaco (3) y Conjuntos (2)",
+        "date": "01/12/2026",
+        "entity": "Servicio Estatal de Autonomías (SEA) · Ministerio de la Presidencia · MEFP",
+        "levels": [
+          "NCE",
+          "GAD",
+          "GAM",
+          "GAR",
+          "GAIOC"
+        ],
+        "fileType": "docx",
+        "fileSize": "29 KB",
+        "fileUrl": "Compromisos.docx",
+        "downloadName": "Compromisos-Agenda-5050.docx",
+        "description": "Fuente matriz íntegra que estructura literalmente las columnas Temática, ¿Qué debe hacerse / entregarse?, ¿Quién(es)? y Estado para los cinco niveles."
+      },
+      {
+        "id": "DOC-REPO-BV8T842O",
+        "repoId": "cmx69pm3g000ljuzgbv8t842o",
+        "category": "Actas",
+        "code": "ACTA-27/11/2026",
+        "shortLabel": "Acta SAM Seguridad (PDF)",
+        "title": "ACTA TÉCNICA SAM - SEGURIDAD CIUDADANA",
+        "subtitle": "Mesas Técnicas 50/50 SAM · Condicionalidad IDH, alcance competencial y Consejo Sectorial",
+        "date": "27/11/2026",
+        "entity": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Gobierno · SEA",
+        "levels": [
+          "NCE",
+          "GAM"
+        ],
+        "fileType": "pdf",
+        "fileSize": "840 KB",
+        "fileUrl": "docs/2026-11-27-acta-tecnica-sam-seguridad-ciudadana.pdf",
+        "downloadName": "2026-11-27-acta-tecnica-sam-seguridad-ciudadana.pdf",
+        "description": "Acuerdos temáticos entre el Sistema Asociativo Municipal y el Nivel Central para evaluar la condicionalidad de gasto en seguridad ciudadana financiada con IDH, delimitar competencias concurrentes y reactivar el Consejo de Coordinación Sectorial de Seguridad Ciudadana.",
+        "isRecentRepoUpload": true
+      },
+      {
+        "id": "DOC-REPO-GRBYFCMI",
+        "repoId": "cmx69ndej000ijuzggrbyfcmi",
+        "category": "Actas",
+        "code": "ACTA-27/11/2026",
+        "shortLabel": "Acta SAM Laboral (PDF)",
+        "title": "ACTA TÉCNICA SAM - RÉGIMEN LABORAL MUNICIPAL",
+        "subtitle": "Mesas Técnicas 50/50 SAM · Anteproyecto de Ley del Servidor Público Municipal",
+        "date": "27/11/2026",
+        "entity": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Trabajo · SEA",
+        "levels": [
+          "NCE",
+          "GAM"
+        ],
+        "fileType": "pdf",
+        "fileSize": "551 KB",
+        "fileUrl": "docs/2026-11-27-acta-tecnica-sam-regimen-laboral-municipal.pdf",
+        "downloadName": "2026-11-27-acta-tecnica-sam-regimen-laboral-municipal.pdf",
+        "description": "Acuerdos técnicos para precisar jurisdicciones con el Ministerio de Trabajo y desarrollar el Anteproyecto de Ley del Servidor Público Municipal bajo un régimen laboral municipal único y sostenible.",
+        "isRecentRepoUpload": true
+      },
+      {
+        "id": "DOC-REPO-AAZ1U538",
+        "repoId": "cmx69hg93000fjuzgaaz1u538",
+        "category": "Actas",
+        "code": "ACTA-27/11/2026",
+        "shortLabel": "Acta SAM ITV (PDF)",
+        "title": "ACTA TÉCNICA SAM - INSPECCIÓN TÉCNICA VEHICULAR",
+        "subtitle": "Mesas Técnicas 50/50 SAM · Coexistencia institucional GAM – Policía y Certificado Nacional (Roseta)",
+        "date": "27/11/2026",
+        "entity": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Gobierno · SEA",
+        "levels": [
+          "NCE",
+          "GAM"
+        ],
+        "fileType": "pdf",
+        "fileSize": "564 KB",
+        "fileUrl": "docs/2026-11-27-acta-tecnica-sam-inspeccion-tecnica-vehicular.pdf",
+        "downloadName": "2026-11-27-acta-tecnica-sam-inspeccion-tecnica-vehicular.pdf",
+        "description": "Evalúa la participación operativa y ambiental de los GAM junto a la Policía Boliviana en la Inspección Técnica Vehicular (ITV), relevamiento de centros municipales y Certificado Nacional interoperable bajo la Ley N° 165.",
+        "isRecentRepoUpload": true
+      },
+      {
+        "id": "DOC-REPO-6PI9PJ58",
+        "repoId": "cmx69esqn000bjuzg6pi9pj58",
+        "category": "Actas",
+        "code": "ACTA-27/11/2026",
+        "shortLabel": "Acta SAM Contrataciones (PDF)",
+        "title": "ACTA TÉCNICA SAM - CONTRATACIONES PÚBLICAS",
+        "subtitle": "Mesas Técnicas 50/50 SAM · Alcances de los D.S. N° 5772 y N° 5775 y nueva norma autonómica",
+        "date": "27/11/2026",
+        "entity": "Sistema Asociativo Municipal (SAM) · MEFP · ABC · SEA",
+        "levels": [
+          "NCE",
+          "GAM"
+        ],
+        "fileType": "pdf",
+        "fileSize": "773 KB",
+        "fileUrl": "docs/2026-11-27-acta-tecnica-sam-contrataciones-publicas.pdf",
+        "downloadName": "2026-11-27-acta-tecnica-sam-contrataciones-publicas.pdf",
+        "description": "Socialización de los D.S. N° 5772 (empresas públicas subnacionales) y D.S. N° 5775 (ajuste de precios y continuidad de obras públicas) con MEFP y ABC, y hoja de ruta hacia una nueva norma de contrataciones adecuada al régimen autonómico.",
+        "isRecentRepoUpload": true
+      },
+      {
+        "id": "DOC-ACTA-SAM-1611",
+        "repoId": "cmwl6ipxf0001itilg3ifuqw0",
+        "category": "Actas",
+        "code": "ACTA-16/11/2026",
+        "shortLabel": "Acta SAM 16/11/2026 (PDF)",
+        "title": "AGENDA 50/50 ACTA REUNIÓN CON EL SISTEMA ASOCIATIVO MUNICIPAL",
+        "subtitle": "Acuerdos pactados el 16 de noviembre de 2026 entre varios ministerios del Estado y el Sistema Asociativo Municipal",
+        "date": "16/11/2026",
+        "entity": "Gobierno Nacional · AMB · FAM-Bolivia · AMDEs · SEA",
+        "levels": [
+          "NCE",
+          "GAM"
+        ],
+        "fileType": "pdf",
+        "fileSize": "1.1 MB",
+        "fileUrl": "docs/Acta-SAM-Gobierno-16-11-2026.pdf",
+        "downloadName": "Acta-SAM-Gobierno-16-11-2026.pdf",
+        "description": "Acuerdos pactados el 16 de noviembre de 2026 entre varios ministerios del Estado y el Sistema Asociativo Municipal. El acta establece compromisos clave para analizar una nueva distribución equitativa de recursos públicos, gestionar ítems y deudas de salud, y conformar mesas técnicas de trabajo para abordar reformas normativas, financieras y de seguridad ciudadana en el marco de la implementación y respaldo jurídico de la Agenda 50/50",
+        "isRecentRepoUpload": false
+      },
+      {
+        "id": "DOC-ACTA-GAR-0611",
+        "repoId": "cmwl6bpfd0000itil4vh9awka",
+        "category": "Actas",
+        "code": "ACTA-06/11/2026",
+        "shortLabel": "Acta GAR Gran Chaco (PDF)",
+        "title": "ACTA DE REUNIÓN TÉCNICA - AGENDA 50/50 GOBIERNO AUTÓNOMO REGIONAL DEL GRAN CHACO – NIVEL CENTRAL DEL ESTADO",
+        "subtitle": "En el marco del proceso de co-construcción de la Agenda 50/50, el Gobierno Autónomo Regional del Gran Chaco presentó un diagnóstico y p",
+        "date": "06/11/2026",
+        "entity": "Viceministerio de Autonomías · SEA · GAR Gran Chaco",
+        "levels": [
+          "NCE",
+          "GAR"
+        ],
+        "fileType": "pdf",
+        "fileSize": "1.6 MB",
+        "fileUrl": "docs/Acta-Tecnica-GAR-Gran-Chaco-06-11-2026.pdf",
+        "downloadName": "Acta-Tecnica-GAR-Gran-Chaco-06-11-2026.pdf",
+        "description": "En el marco del proceso de co-construcción de la Agenda 50/50, el Gobierno Autónomo Regional del Gran Chaco presentó un diagnóstico y propuestas orlentadas al fortalecimiento de su autonomía financiera, la asignación directa de recursos, la gestión de servicios públicos y la adecuación del marco normativo vigente. Las propuestas se organizan en cuatro ejes temáticos, conforme al diagnóstico técnico remitido por el Gobierno Autónomo Regional del Gran Chaco al Servicio Estatal de Autonomías (SEA) y a los planteamientos expuestos durante la reunión técnica desarrollada en el municipio de Yacuiba.",
+        "isRecentRepoUpload": false
+      },
+      {
+        "id": "DOC-ACTA-COBIJA-1210",
+        "repoId": "cmv5qsmn900019rjpk9ung5dm",
+        "category": "Actas",
+        "code": "ACTA-12/10/2026",
+        "shortLabel": "Conclusiones Cobija (PDF)",
+        "title": "CONCLUSIONES – REUNIÓN DE COBIJA, PANDO",
+        "subtitle": "En el marco del Acuerdo 001/2026, de 05 de agosto de 2026, firmado entre el Presidente del Estado Plurinacional de Bolivia, Rodrigo Paz",
+        "date": "12/10/2026",
+        "entity": "Presidencia · Ministerios del NCE · 9 Gobiernos Autónomos Departamentales · SEA",
+        "levels": [
+          "NCE",
+          "GAD"
+        ],
+        "fileType": "pdf",
+        "fileSize": "2.4 MB",
+        "fileUrl": "docs/Conclusiones-Reunion-Cobija-GAD-12-10-2026.pdf",
+        "downloadName": "Conclusiones-Reunion-Cobija-GAD-12-10-2026.pdf",
+        "description": "En el marco del Acuerdo 001/2026, de 05 de agosto de 2026, firmado entre el Presidente del Estado Plurinacional de Bolivia, Rodrigo Paz Pereira, y las Gobernadoras y los Gobernadores de los Gobiernos Autónomos Departamentales, se reunieron en la ciudad de Cobija autoridades de los citados gobiernos subnacionales y de ministerios del nivel central del Estado.",
+        "isRecentRepoUpload": false
+      },
+      {
+        "id": "DOC-ACTA-CONAIOC-1209",
+        "repoId": "cmv5pp52u00009rjp1di5qodv",
+        "category": "Actas",
+        "code": "ACTA-12/09/2026",
+        "shortLabel": "Acta VAT – CONAIOC (PDF)",
+        "title": "Acta de reunión entre el Viceministerio de Autonomías y Tierras con la Coordinadora Nacional de Autonomías Indígena Originaria Campesinas CONAIOC",
+        "subtitle": "La Coordinadora Nacional de Autonomías Indígenas Originarias Campesinas (CONAIOC), junto con representantes de los nueve Gobiernos Autó",
+        "date": "12/09/2026",
+        "entity": "Viceministerio de Autonomías y Tierras (VAT) · SEA · CONAIOC · 9 GAIOCs",
+        "levels": [
+          "NCE",
+          "GAIOC"
+        ],
+        "fileType": "pdf",
+        "fileSize": "1.8 MB",
+        "fileUrl": "docs/Acta-VAT-CONAIOC-12-09-2026.pdf",
+        "downloadName": "Acta-VAT-CONAIOC-12-09-2026.pdf",
+        "description": "La Coordinadora Nacional de Autonomías Indígenas Originarias Campesinas (CONAIOC), junto con representantes de los nueve Gobiernos Autónomos Indígenas Originarios Campesinos (GAIOC) consolidados y de organizaciones que se encuentran en proceso de acceso y consolidación de la autonomía, avanzó en la construcción de una posición conjunta frente a los principales desafíos institucionales, normativos y financieros que enfrentan las autonomías indígenas en Bolivia. El proceso desarrollado durante la reunión técnica del 11 de septiembre en Cochabamba y el encuentro con autoridades nacionales realizado el 12 de septiembre en Vinto permitió consolidar propuestas en torno a la denominada Agenda 50-50, la modificación de la Ley N.º 031, Ley Marco de Autonomías y Descentralización “Andrés Ibáñez”, la gestión pública de los GAIOC, el financiamiento de las autonomías y el ejercicio efectivo de derechos colectivos, entre ellos la consulta previa, libre e informada. La reunión contó con la participación de representantes de Charagua Iyambae, Uru Chipaya, Kereimba Iyambae, Salinas, Raqaypampa, Jatun Ayllu Yura, Territorio Indígena Multiétnico (TIM), Challa y Lomerío, además de instituciones de apoyo. Uno de los principales resultados del proceso fue la identificación y priorización de cambios normativos y mecanismos institucionales que, desde la perspectiva de las autonomías indígenas, permitirían superar obstáculos que actualmente dificultan su acceso, consolidación y funcionamiento efectivo.",
+        "isRecentRepoUpload": false
+      },
+      {
+        "id": "DOC-ACTA-FAM-2309",
+        "repoId": "cmuzjj5mu0000dpvbiyb6hjhh",
+        "category": "Acuerdos",
+        "code": "ACU-23/09/2026",
+        "shortLabel": "Acta FAM-AMDEs 23/09 (PDF)",
+        "title": "ACTA DE REUNIÓN INFORMATIVA, EVALUACIÓN Y DETERMINACIÓN DE LA FAM-BOLIVIA, LAS AMDEs y GOBIERNO NACIONAL - MESA TÉCNICA sobre el Acuerdo 50/50",
+        "subtitle": "El acta de la reunión del 23 de septiembre de 2026 entre la FAM-Bolivia y el Gobierno Nacional detalla acuerdos clave para aliviar la s",
+        "date": "23/09/2026",
+        "entity": "Gobierno Nacional · AMB · FAM-Bolivia · AMDEs · SEA",
+        "levels": [
+          "NCE",
+          "GAM"
+        ],
+        "fileType": "pdf",
+        "fileSize": "1.5 MB",
+        "fileUrl": "docs/Acta-FAM-AMDEs-Gobierno-23-09-2026.pdf",
+        "downloadName": "Acta-FAM-AMDEs-Gobierno-23-09-2026.pdf",
+        "description": "El acta de la reunión del 23 de septiembre de 2026 entre la FAM-Bolivia y el Gobierno Nacional detalla acuerdos clave para aliviar la situación financiera de los municipios, incluyendo la reprogramación de deudas mediante el D.S. 5686 y la solicitud de condonación de multas con las Cajas de Salud. Asimismo, se establece el compromiso de gestionar la suspensión del débito y posterior devolución del 12% del fondo FPIEEH a partir de 2027, junto con la ratificación de avanzar hacia una distribución equitativa de recursos estructurales bajo la Agenda 50/50. Finalmente, frente al incremento del precio de los hidrocarburos (D.S. 5716), el Gobierno acordó implementar medidas de mitigación que incluyen la asignación de presupuestos adicionales, fideicomisos de operaciones, 100 millones de dólares para obras de inversión municipal y programas de protección social, mientras que los municipios se comprometieron a controlar los precios de la canasta familiar para evitar la especulación.",
+        "isRecentRepoUpload": false
+      },
+      {
+        "id": "DOC-ACUERDO-002",
+        "repoId": "doc-2",
+        "category": "Acuerdos",
+        "code": "ACU-002/2026",
+        "shortLabel": "Acuerdo N° 002/2026 (PDF)",
+        "title": "Acuerdo N° 002/2026 - GAM de Capitales y El Alto",
+        "subtitle": "Acuerdo técnico suscrito entre el Gobierno Nacional y los Gobiernos Autónomos Municipales de Ciudades Capitales y El Alto en torno a li",
+        "date": "29/09/2026",
+        "entity": "Gobierno Nacional · AMB · FAM-Bolivia · AMDEs · SEA",
+        "levels": [
+          "NCE",
+          "GAM"
+        ],
+        "fileType": "pdf",
+        "fileSize": "600 KB",
+        "fileUrl": "docs/Acuerdo-002-2026-Capitales-El-Alto-GAM.pdf",
+        "downloadName": "Acuerdo-002-2026-Capitales-El-Alto-GAM.pdf",
+        "description": "Acuerdo técnico suscrito entre el Gobierno Nacional y los Gobiernos Autónomos Municipales de Ciudades Capitales y El Alto en torno a libertades autonómicas, reformas normativas y sostenibilidad fiscal municipal.",
+        "isRecentRepoUpload": false
+      },
+      {
+        "id": "DOC-ACUERDO-001",
+        "repoId": "doc-1",
+        "category": "Acuerdos",
+        "code": "ACU-001/2026",
+        "shortLabel": "Acuerdo N° 001/2026 (PDF)",
+        "title": "Acuerdo N° 001/2026 - Firma de Sucre (5 de Agosto de 2026)",
+        "subtitle": "Acuerdo firmado en Sucre que establece la ruta técnica para avanzar en autonomía fiscal, alivio financiero, distribución equitativa de",
+        "date": "05/08/2026",
+        "entity": "Presidencia · Ministerios del NCE · 9 Gobiernos Autónomos Departamentales · SEA",
+        "levels": [
+          "NCE",
+          "GAD"
+        ],
+        "fileType": "pdf",
+        "fileSize": "1.4 MB",
+        "fileUrl": "docs/Acuerdo-001-2026-Sucre-GAD.pdf",
+        "downloadName": "Acuerdo-001-2026-Sucre-GAD.pdf",
+        "description": "Acuerdo firmado en Sucre que establece la ruta técnica para avanzar en autonomía fiscal, alivio financiero, distribución equitativa de recursos y competencias para los 9 Gobiernos Autónomos Departamentales.",
+        "isRecentRepoUpload": false
+      },
+      {
+        "id": "DOC-LEY-1771",
+        "category": "Leyes y Decretos",
+        "code": "LEY-1771",
+        "shortLabel": "Ley N° 1771 (PDF)",
+        "title": "Ley N° 1771 — Adecuación del Financiamiento de Obligaciones Públicas",
+        "subtitle": "Gaceta Oficial de Bolivia · Libera Bs. 228 millones anuales a las Gobernaciones",
+        "date": "30/09/2026",
+        "entity": "Asamblea Legislativa Plurinacional · Órgano Ejecutivo",
+        "levels": [
+          "NCE",
+          "GAD"
+        ],
+        "fileType": "pdf",
+        "fileSize": "764 KB",
+        "description": "El Nivel Central del Estado asume el financiamiento de prediarios penitenciarios y bonos de vacunación, liberando recursos directos a los 9 GAD.",
+        "fileUrl": "docs/Ley-1771-Financiamiento-Obligaciones-Publicas.pdf",
+        "downloadName": "Ley-1771-Financiamiento-Obligaciones-Publicas.pdf"
+      },
+      {
+        "id": "DOC-DS-5738",
+        "category": "Leyes y Decretos",
+        "code": "DS-5738",
+        "shortLabel": "D.S. N° 5738 (PDF)",
+        "title": "Decreto Supremo N° 5738 — Diploma de Bachiller en Formato Digital y Gratuito",
+        "subtitle": "Gaceta Oficial de Bolivia · Libera Bs. 48 millones anuales a las Gobernaciones",
+        "date": "05/10/2026",
+        "entity": "Órgano Ejecutivo Nacional",
+        "levels": [
+          "NCE",
+          "GAD"
+        ],
+        "fileType": "pdf",
+        "fileSize": "811 KB",
+        "description": "Regula la emisión digital gratuita con código QR del Diploma de Bachiller, liberando a las Gobernaciones del pago de Bs. 48 millones.",
+        "fileUrl": "docs/DS-5738-Diploma-Bachiller-Digital.pdf",
+        "downloadName": "DS-5738-Diploma-Bachiller-Digital.pdf"
+      },
+      {
+        "id": "DOC-LEY-1763",
+        "category": "Leyes y Decretos",
+        "code": "LEY-1763",
+        "shortLabel": "Ley N° 1763 (PDF)",
+        "title": "Ley N° 1763 — Modificaciones a la Ley N° 492 de Acuerdos y Convenios Intergubernativos",
+        "subtitle": "Gaceta Oficial de Bolivia · Destrabe y optimización de inversión concurrente NCE – ETA",
+        "date": "17/09/2026",
+        "entity": "Asamblea Legislativa Plurinacional · Órgano Ejecutivo",
+        "levels": [
+          "NCE",
+          "GAD",
+          "GAM",
+          "GAR",
+          "GAIOC"
+        ],
+        "fileType": "pdf",
+        "fileSize": "1.0 MB",
+        "description": "Introduce reformas clave orientadas a destrabar, ordenar y optimizar la suscripción y ejecución de proyectos concurrentes entre niveles de gobierno.",
+        "fileUrl": "docs/Ley-1763-Modificaciones-Ley-492.pdf",
+        "downloadName": "Ley-1763-Modificaciones-Ley-492.pdf"
+      },
+      {
+        "id": "DOC-DS-5686",
+        "category": "Leyes y Decretos",
+        "code": "DS-5686",
+        "shortLabel": "D.S. N° 5686 PRFT (PDF)",
+        "title": "Decreto Supremo N° 5686 — Programa de Readecuación Financiera Territorial (PRFT)",
+        "subtitle": "Gaceta Oficial de Bolivia · Reprogramación de obligaciones y saneamiento fiscal subnacional",
+        "date": "31/08/2026",
+        "entity": "Ministerio de Economía y Finanzas Públicas (MEFP)",
+        "levels": [
+          "NCE",
+          "GAD",
+          "GAM"
+        ],
+        "fileType": "pdf",
+        "fileSize": "806 KB",
+        "description": "Crea el PRFT para permitir a gobernaciones y municipios con iliquidez reprogramar obligaciones financieras y ordenar sus balances fiscales.",
+        "fileUrl": "docs/DS-5686-Programa-Readecuacion-Financiera-PRFT.pdf",
+        "downloadName": "DS-5686-Programa-Readecuacion-Financiera-PRFT.pdf"
+      },
+      {
+        "id": "DOC-LEY-1755",
+        "category": "Leyes y Decretos",
+        "code": "LEY-1755",
+        "shortLabel": "Ley N° 1755 PGE (PDF)",
+        "title": "Ley N° 1755 — Modificaciones al Presupuesto General del Estado (Gestión 2026)",
+        "subtitle": "Gaceta Oficial de Bolivia · Flexibilidad presupuestaria e inyección de recursos a las ETA",
+        "date": "30/07/2026",
+        "entity": "Asamblea Legislativa Plurinacional · MEFP",
+        "levels": [
+          "NCE",
+          "GAD",
+          "GAM",
+          "GAR",
+          "GAIOC"
+        ],
+        "fileType": "pdf",
+        "fileSize": "988 KB",
+        "description": "Otorga flexibilidad financiera e inyección de liquidez a las Entidades Territoriales Autónomas en el PGE Reformulado 2026.",
+        "fileUrl": "docs/Ley-1755-Modificaciones-PGE-2026.pdf",
+        "downloadName": "Ley-1755-Modificaciones-PGE-2026.pdf"
+      },
+      {
+        "id": "PORTAL-AGENDA5050",
+        "category": "Portales Oficiales",
+        "code": "PORTAL-5050",
+        "shortLabel": "agenda50-50.sea.gob.bo",
+        "title": "Portal Oficial Agenda 50/50 — Servicio Estatal de Autonomías",
+        "subtitle": "https://agenda50-50.sea.gob.bo · Plataforma institucional de monitoreo, pilares y repositorio documental",
+        "date": "Activo · 2026",
+        "entity": "Servicio Estatal de Autonomías (SEA)",
+        "levels": [
+          "NCE",
+          "GAD",
+          "GAM",
+          "GAR",
+          "GAIOC"
+        ],
+        "fileType": "portal",
+        "externalUrl": "https://agenda50-50.sea.gob.bo",
+        "description": "Portal oficial del proceso de co-construcción 50/50 con cronología verificada, acuerdos, actas, trazabilidad normativa y cobertura territorial."
+      },
+      {
+        "id": "PORTAL-CEDIA",
+        "category": "Portales Oficiales",
+        "code": "CEDIA-SEA",
+        "shortLabel": "cedia.sea.gob.bo",
+        "title": "Centro de Datos e Información Autonómica (CEDIA)",
+        "subtitle": "https://cedia.sea.gob.bo · Cumplimiento del Compromiso #07 de Información Fiscal y Diagnósticos ETA",
+        "date": "Continuo · 2026",
+        "entity": "Servicio Estatal de Autonomías (SEA) · MEFP",
+        "levels": [
+          "NCE",
+          "GAD",
+          "GAM",
+          "GAR",
+          "GAIOC"
+        ],
+        "fileType": "portal",
+        "externalUrl": "https://cedia.sea.gob.bo",
+        "description": "Plataforma abierta con sistematización de diagnósticos, reportes periódicos de transferencias, ejecución presupuestaria y datos territoriales."
+      },
+      {
+        "id": "PORTAL-MEFP",
+        "category": "Portales Oficiales",
+        "code": "PRESUPUESTO-MEFP",
+        "shortLabel": "Presupuesto Abierto MEFP",
+        "title": "Portal de Presupuesto Abierto y Finanzas Territoriales",
+        "subtitle": "https://abierto.economiayfinanzas.gob.bo · Datos fiscales abiertos del Ministerio de Economía",
+        "date": "Continuo · 2026",
+        "entity": "Ministerio de Economía y Finanzas Públicas (MEFP)",
+        "levels": [
+          "NCE",
+          "GAD",
+          "GAM",
+          "GAR",
+          "GAIOC"
+        ],
+        "fileType": "portal",
+        "externalUrl": "https://abierto.economiayfinanzas.gob.bo",
+        "description": "Consulta pública de presupuestos institucionales, techos fiscales, coparticipación tributaria y transferencias intergubernamentales."
+      }
+    ],
+    "dynamicItems": {
+      "NCE": {
+        "reuniones": [
+          {
+            "id": "REPO · 27/11/2026",
+            "title": "ACTA TÉCNICA SAM - SEGURIDAD CIUDADANA",
+            "subtitle": "Acuerdos temáticos entre el Sistema Asociativo Municipal y el Nivel Central para evaluar la condicionalidad de gasto en seguridad ciudadana financiada con IDH, delimitar competencias concurrentes y reactivar el Consejo de Coordinación Sectorial de Seguridad Ciudadana.",
+            "responsible": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Gobierno · SEA",
+            "date": "27/11/2026",
+            "status": "Cumplido",
+            "tone": "verde",
+            "docRef": "Actas · Repositorio Oficial (840 KB)",
+            "docIds": [
+              "DOC-REPO-BV8T842O"
+            ],
+            "isDynamicRepoItem": true
+          },
+          {
+            "id": "REPO · 27/11/2026",
+            "title": "ACTA TÉCNICA SAM - RÉGIMEN LABORAL MUNICIPAL",
+            "subtitle": "Acuerdos técnicos para precisar jurisdicciones con el Ministerio de Trabajo y desarrollar el Anteproyecto de Ley del Servidor Público Municipal bajo un régimen laboral municipal único y sostenible.",
+            "responsible": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Trabajo · SEA",
+            "date": "27/11/2026",
+            "status": "Cumplido",
+            "tone": "verde",
+            "docRef": "Actas · Repositorio Oficial (551 KB)",
+            "docIds": [
+              "DOC-REPO-GRBYFCMI"
+            ],
+            "isDynamicRepoItem": true
+          },
+          {
+            "id": "REPO · 27/11/2026",
+            "title": "ACTA TÉCNICA SAM - INSPECCIÓN TÉCNICA VEHICULAR",
+            "subtitle": "Evalúa la participación operativa y ambiental de los GAM junto a la Policía Boliviana en la Inspección Técnica Vehicular (ITV), relevamiento de centros municipales y Certificado Nacional interoperable bajo la Ley N° 165.",
+            "responsible": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Gobierno · SEA",
+            "date": "27/11/2026",
+            "status": "Cumplido",
+            "tone": "verde",
+            "docRef": "Actas · Repositorio Oficial (564 KB)",
+            "docIds": [
+              "DOC-REPO-AAZ1U538"
+            ],
+            "isDynamicRepoItem": true
+          },
+          {
+            "id": "REPO · 27/11/2026",
+            "title": "ACTA TÉCNICA SAM - CONTRATACIONES PÚBLICAS",
+            "subtitle": "Socialización de los D.S. N° 5772 (empresas públicas subnacionales) y D.S. N° 5775 (ajuste de precios y continuidad de obras públicas) con MEFP y ABC, y hoja de ruta hacia una nueva norma de contrataciones adecuada al régimen autonómico.",
+            "responsible": "Sistema Asociativo Municipal (SAM) · MEFP · ABC · SEA",
+            "date": "27/11/2026",
+            "status": "Cumplido",
+            "tone": "verde",
+            "docRef": "Actas · Repositorio Oficial (773 KB)",
+            "docIds": [
+              "DOC-REPO-6PI9PJ58"
+            ],
+            "isDynamicRepoItem": true
+          }
+        ],
+        "compromisos": [],
+        "resultados": [],
+        "proximasActividades": []
+      },
+      "GAD": {
+        "reuniones": [],
+        "compromisos": [],
+        "resultados": [],
+        "proximasActividades": []
+      },
+      "GAM": {
+        "reuniones": [
+          {
+            "id": "REPO · 27/11/2026",
+            "title": "ACTA TÉCNICA SAM - SEGURIDAD CIUDADANA",
+            "subtitle": "Acuerdos temáticos entre el Sistema Asociativo Municipal y el Nivel Central para evaluar la condicionalidad de gasto en seguridad ciudadana financiada con IDH, delimitar competencias concurrentes y reactivar el Consejo de Coordinación Sectorial de Seguridad Ciudadana.",
+            "responsible": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Gobierno · SEA",
+            "date": "27/11/2026",
+            "status": "Cumplido",
+            "tone": "verde",
+            "docRef": "Actas · Repositorio Oficial (840 KB)",
+            "docIds": [
+              "DOC-REPO-BV8T842O"
+            ],
+            "isDynamicRepoItem": true
+          },
+          {
+            "id": "REPO · 27/11/2026",
+            "title": "ACTA TÉCNICA SAM - RÉGIMEN LABORAL MUNICIPAL",
+            "subtitle": "Acuerdos técnicos para precisar jurisdicciones con el Ministerio de Trabajo y desarrollar el Anteproyecto de Ley del Servidor Público Municipal bajo un régimen laboral municipal único y sostenible.",
+            "responsible": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Trabajo · SEA",
+            "date": "27/11/2026",
+            "status": "Cumplido",
+            "tone": "verde",
+            "docRef": "Actas · Repositorio Oficial (551 KB)",
+            "docIds": [
+              "DOC-REPO-GRBYFCMI"
+            ],
+            "isDynamicRepoItem": true
+          },
+          {
+            "id": "REPO · 27/11/2026",
+            "title": "ACTA TÉCNICA SAM - INSPECCIÓN TÉCNICA VEHICULAR",
+            "subtitle": "Evalúa la participación operativa y ambiental de los GAM junto a la Policía Boliviana en la Inspección Técnica Vehicular (ITV), relevamiento de centros municipales y Certificado Nacional interoperable bajo la Ley N° 165.",
+            "responsible": "Sistema Asociativo Municipal (FAM · AMB · ACOBOL · AMDEs) · Min. Gobierno · SEA",
+            "date": "27/11/2026",
+            "status": "Cumplido",
+            "tone": "verde",
+            "docRef": "Actas · Repositorio Oficial (564 KB)",
+            "docIds": [
+              "DOC-REPO-AAZ1U538"
+            ],
+            "isDynamicRepoItem": true
+          },
+          {
+            "id": "REPO · 27/11/2026",
+            "title": "ACTA TÉCNICA SAM - CONTRATACIONES PÚBLICAS",
+            "subtitle": "Socialización de los D.S. N° 5772 (empresas públicas subnacionales) y D.S. N° 5775 (ajuste de precios y continuidad de obras públicas) con MEFP y ABC, y hoja de ruta hacia una nueva norma de contrataciones adecuada al régimen autonómico.",
+            "responsible": "Sistema Asociativo Municipal (SAM) · MEFP · ABC · SEA",
+            "date": "27/11/2026",
+            "status": "Cumplido",
+            "tone": "verde",
+            "docRef": "Actas · Repositorio Oficial (773 KB)",
+            "docIds": [
+              "DOC-REPO-6PI9PJ58"
+            ],
+            "isDynamicRepoItem": true
+          }
+        ],
+        "compromisos": [],
+        "resultados": [],
+        "proximasActividades": []
+      },
+      "GAR": {
+        "reuniones": [],
+        "compromisos": [],
+        "resultados": [],
+        "proximasActividades": []
+      },
+      "GAIOC": {
+        "reuniones": [],
+        "compromisos": [],
+        "resultados": [],
+        "proximasActividades": []
+      }
+    },
+    "commitmentExtraDocs": {
+      "30": [
+        "DOC-REPO-BV8T842O",
+        "DOC-REPO-AAZ1U538"
+      ],
+      "37": [
+        "DOC-REPO-BV8T842O"
+      ],
+      "44": [
+        "DOC-REPO-GRBYFCMI"
+      ],
+      "26": [
+        "DOC-REPO-6PI9PJ58"
+      ],
+      "43": [
+        "DOC-REPO-6PI9PJ58"
+      ]
+    },
+    "itemExtraDocs": {
+      "NCE-ACT-01": [
+        "DOC-REPO-BV8T842O",
+        "DOC-REPO-AAZ1U538"
+      ],
+      "SEG-30": [
+        "DOC-REPO-BV8T842O",
+        "DOC-REPO-AAZ1U538"
+      ],
+      "COMP-26 · CUMPLIDO": [
+        "DOC-REPO-6PI9PJ58"
+      ],
+      "DS-5686-5738-5716": [
+        "DOC-REPO-6PI9PJ58"
+      ]
+    }
+  };
+  /* @AUTO-SYNC-END */
+
+  const STORE_OBJ = {
     LEVELS_META,
     AXES_META,
+    SOURCES_CATALOG: activeSourcesCatalog,
+    SOURCES_BY_ID: activeSourcesById,
+    SYNC_META: {
+      version: 'base',
+      syncedAt: null,
+      syncedAtHuman: 'Base local',
+      totalSources: activeSourcesCatalog.length
+    },
     COMMITMENTS_DOCX,
     DATA: AGENDA_5050_DATA,
     API_CONFIG: AGENDA_5050_API_CONFIG,
-    getSectionData: getAgendaSectionData
+    getSectionData: getAgendaSectionData,
+    resolveItemDocuments,
+    refreshLiveSync
   };
+
+  function applyLiveSyncPayload(payload) {
+    if (!payload || !Array.isArray(payload.sourcesCatalog)) return;
+
+    activeSourcesCatalog = payload.sourcesCatalog;
+    activeSourcesById = activeSourcesCatalog.reduce((acc, doc) => {
+      acc[doc.id] = doc;
+      return acc;
+    }, {});
+
+    activeCommitmentExtraDocs = payload.commitmentExtraDocs || {};
+    activeItemExtraDocs = payload.itemExtraDocs || {};
+
+    STORE_OBJ.SOURCES_CATALOG = activeSourcesCatalog;
+    STORE_OBJ.SOURCES_BY_ID = activeSourcesById;
+    STORE_OBJ.SYNC_META = {
+      version: payload.version || 'live',
+      syncedAt: payload.syncedAt || null,
+      syncedAtHuman: payload.syncedAtHuman || 'Reciente',
+      totalSources: activeSourcesCatalog.length
+    };
+
+    const dynByLevel = payload.dynamicItems || {};
+    Object.keys(AGENDA_5050_DATA).forEach((lv) => {
+      const levelObj = AGENDA_5050_DATA[lv];
+      const dynLevel = dynByLevel[lv] || {};
+      Object.keys(AXES_META).forEach((ax) => {
+        const sec = levelObj[ax];
+        if (!sec || !Array.isArray(sec.items)) return;
+        const baseItems = sec.items.filter((it) => !it.isDynamicRepoItem);
+        const incomingDyn = Array.isArray(dynLevel[ax]) ? dynLevel[ax] : [];
+        sec.items = [...incomingDyn, ...baseItems];
+      });
+    });
+  }
+
+  if (AUTO_SYNC_SNAPSHOT) {
+    applyLiveSyncPayload(AUTO_SYNC_SNAPSHOT);
+  }
+
+  async function refreshLiveSync() {
+    try {
+      const res = await fetch(`data/live-sync.json?t=${Date.now()}`, {
+        cache: 'no-store',
+        headers: { Accept: 'application/json' }
+      });
+      if (!res.ok) return STORE_OBJ.SYNC_META;
+      const payload = await res.json();
+      if (payload && Array.isArray(payload.sourcesCatalog)) {
+        const prevVersion = STORE_OBJ.SYNC_META && STORE_OBJ.SYNC_META.version;
+        applyLiveSyncPayload(payload);
+        if (payload.version !== prevVersion && typeof global.dispatchEvent === 'function') {
+          global.dispatchEvent(
+            new CustomEvent('agenda5050:live-synced', { detail: STORE_OBJ.SYNC_META })
+          );
+        }
+      }
+      return STORE_OBJ.SYNC_META;
+    } catch (_err) {
+      return STORE_OBJ.SYNC_META;
+    }
+  }
+
+  global.AGENDA_5050_STORE = STORE_OBJ;
 })(window);
